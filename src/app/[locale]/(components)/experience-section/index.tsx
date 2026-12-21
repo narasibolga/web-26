@@ -1,20 +1,16 @@
 import { Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
 
 import { SectionHeading } from "../_primitives/section-heading";
 
-type Props = { locale: Locale };
-
-export async function ExperienceSection({ locale }: Props) {
-  setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "experience-section" });
+export async function ExperienceSection() {
+  const t = await getTranslations("experience-section");
 
   return (
     <section className="relative overflow-hidden">

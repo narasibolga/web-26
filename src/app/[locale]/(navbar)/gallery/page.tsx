@@ -3,11 +3,12 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { getClientMessages } from "@/i18n/client-messages";
+import type { Locale } from "@/i18n/routing";
 import { buildLocalePageMetadata, localeStaticParams } from "@/lib/metadata";
 
 import { GalleryClient } from "./components/gallery-client";
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = { params: Promise<{ locale: Locale }> };
 
 export const generateStaticParams = localeStaticParams;
 

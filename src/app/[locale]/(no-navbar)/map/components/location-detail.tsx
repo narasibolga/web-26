@@ -12,7 +12,7 @@ import {
   CarouselIndicatorGroup,
 } from "@ui-sdk/react/carousel";
 import { cn } from "cn";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -27,35 +27,37 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Separator } from "@/components/ui/separator";
+import type { Earthquake } from "@/lib/bmkg";
 import { formatLocaleDate } from "@/lib/datetime";
-import { formatCoord, type LocalizedText } from "@/lib/locations";
+import {
+  formatCoord,
+  type LocalizedText,
+  type VisitInformation,
+} from "@/lib/locations";
 
-import { type MapItem } from "../lib/hazard";
+import { type MapItem, quakeMagnitude, type TourismItem } from "../lib/hazard";
 
 type LocationDetailProps = {
   item: MapItem;
   onBack: () => void;
-  locale: "en" | "id";
 };
 
 const ACTION_TILE =
   "h-auto flex-col gap-1.5 rounded-xl py-3 [&_svg:not([class*='size-'])]:size-5";
 
-export function LocationDetail({ item, onBack, locale }: LocationDetailProps) {
+export function LocationDetail({ item, onBack }: LocationDetailProps) {
   const t = useTranslations("map");
+  const locale = useLocale();
   const [copied, setCopied] = useState(false);
   const destination = `${item.lat},${item.lng}`;
 
   const heading =
-    item.mode === "hazard" && item.quake
-      ? `M${item.quake.magnitude.toFixed(1)}`
-      : item.label[locale];
+    item.mode === "hazard" ? quakeMagnitude(item.quake) : item.label[locale];
 
-  const tag = item.category
-    ? t(`kategori.${item.category}`)
-    : item.severity
-      ? t(`severity.${item.severity}`)
-      : undefined;
+  const tag =
+    item.mode === "tourism"
+      ? t(`kategori.${item.category}`)
+      : t(`severity.${item.severity}`);
 
   function share() {
     const url = window.location.href;
@@ -80,15 +82,13 @@ export function LocationDetail({ item, onBack, locale }: LocationDetailProps) {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pb-6">
-        {item.mode === "tourism" && <DetailMedia item={item} locale={locale} />}
+        {item.mode === "tourism" && <DetailMedia item={item} />}
 
         <header className="flex flex-col gap-2">
           <h2 className="font-serif text-3xl leading-tight wrap-break-word text-foreground tabular-nums">
             {heading}
           </h2>
-          {tag && (
-            <span className="font-sans text-sm text-foreground/80">{tag}</span>
-          )}
+          <span className="font-sans text-sm text-foreground/80">{tag}</span>
         </header>
 
         <div className="grid grid-cols-2 gap-2">
@@ -127,19 +127,20 @@ export function LocationDetail({ item, onBack, locale }: LocationDetailProps) {
           </Button>
         </div>
 
-        {item.mode === "hazard" && item.quake ? (
-          <HazardDetailBody quake={item.quake} locale={locale} />
+        {item.mode === "hazard" ? (
+          <HazardDetailBody quake={item.quake} />
         ) : (
-          <TourismDetailBody item={item} locale={locale} />
+          <TourismDetailBody item={item} />
         )}
       </div>
     </div>
   );
 }
 
-function DetailMedia({ item, locale }: { item: MapItem; locale: "en" | "id" }) {
+function DetailMedia({ item }: { item: TourismItem }) {
   const t = useTranslations("map");
-  if (item.images && item.images.length > 0) {
+  const locale = useLocale();
+  if (item.images.length > 0) {
     return (
       <div className="shrink-0 overflow-hidden rounded-xl bg-muted">
         <Carousel loop aria-label={item.label[locale]}>
@@ -186,7 +187,6 @@ function DetailMedia({ item, locale }: { item: MapItem; locale: "en" | "id" }) {
       </div>
     );
   }
-  if (!item.category) return null;
   return (
     <LocationImagePlaceholder
       category={item.category}
@@ -196,14 +196,9 @@ function DetailMedia({ item, locale }: { item: MapItem; locale: "en" | "id" }) {
   );
 }
 
-function HazardDetailBody({
-  quake,
-  locale,
-}: {
-  quake: NonNullable<MapItem["quake"]>;
-  locale: "en" | "id";
-}) {
+function HazardDetailBody({ quake }: { quake: Earthquake }) {
   const t = useTranslations("map");
+  const locale = useLocale();
   return (
     <dl className="flex flex-col gap-3 font-sans text-base text-muted-foreground tabular-nums">
       <Row label={t("quake.region")} value={quake.region} />
@@ -228,21 +223,14 @@ function HazardDetailBody({
   );
 }
 
-function TourismDetailBody({
-  item,
-  locale,
-}: {
-  item: MapItem;
-  locale: "en" | "id";
-}) {
+function TourismDetailBody({ item }: { item: TourismItem }) {
   const t = useTranslations("map");
+  const locale = useLocale();
   return (
     <>
-      {item.description && (
-        <p className="font-sans text-base leading-relaxed text-foreground/80">
-          {item.description[locale]}
-        </p>
-      )}
+      <p className="font-sans text-base leading-relaxed text-foreground/80">
+        {item.description[locale]}
+      </p>
 
       {item.address && (
         <DetailSection title={t("detail.address")}>
@@ -252,24 +240,14 @@ function TourismDetailBody({
         </DetailSection>
       )}
 
-      {item.visitInfo && (
-        <VisitInfoSection visitInfo={item.visitInfo} locale={locale} />
-      )}
+      {item.visitInfo && <VisitInfoSection visitInfo={item.visitInfo} />}
 
       {item.activities && item.activities.length > 0 && (
-        <ChipList
-          title={t("detail.activities")}
-          items={item.activities}
-          locale={locale}
-        />
+        <ChipList title={t("detail.activities")} items={item.activities} />
       )}
 
       {item.facilities && item.facilities.length > 0 && (
-        <ChipList
-          title={t("detail.facilities")}
-          items={item.facilities}
-          locale={locale}
-        />
+        <ChipList title={t("detail.facilities")} items={item.facilities} />
       )}
 
       {item.notes && item.notes.length > 0 && (
@@ -309,13 +287,7 @@ const visitInfoKeys = [
   "advantages",
 ] as const;
 
-function VisitInfoSection({
-  visitInfo,
-  locale,
-}: {
-  visitInfo: NonNullable<MapItem["visitInfo"]>;
-  locale: "en" | "id";
-}) {
+function VisitInfoSection({ visitInfo }: { visitInfo: VisitInformation }) {
   const t = useTranslations("map");
   return (
     <DetailSection title={t("detail.plan")}>
@@ -325,7 +297,6 @@ function VisitInfoSection({
             key={key}
             label={t(`detail.${key}`)}
             value={visitInfo[key]}
-            locale={locale}
           />
         ))}
         {visitInfo.contact && (
@@ -354,15 +325,8 @@ function DetailSection({
   );
 }
 
-function ChipList({
-  title,
-  items,
-  locale,
-}: {
-  title: string;
-  items: LocalizedText[];
-  locale: "en" | "id";
-}) {
+function ChipList({ title, items }: { title: string; items: LocalizedText[] }) {
+  const locale = useLocale();
   return (
     <DetailSection title={title}>
       <ul className="flex flex-wrap gap-2">
@@ -382,12 +346,11 @@ function ChipList({
 function LocalizedRow({
   label,
   value,
-  locale,
 }: {
   label: string;
   value?: LocalizedText;
-  locale: "en" | "id";
 }) {
+  const locale = useLocale();
   if (!value) return null;
   return <Row label={label} value={value[locale]} />;
 }

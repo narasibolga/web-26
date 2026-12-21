@@ -1,13 +1,9 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/layout/container";
-import type { Locale } from "@/i18n/routing";
 
-type Props = { locale: Locale };
-
-export async function Hero({ locale }: Props) {
-  setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "hero-section" });
+export async function Hero() {
+  const t = await getTranslations("hero-section");
 
   return (
     <section className="relative">

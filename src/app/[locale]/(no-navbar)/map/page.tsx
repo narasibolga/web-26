@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 
 import { getClientMessages } from "@/i18n/client-messages";
+import type { Locale } from "@/i18n/routing";
 import { locations } from "@/lib/locations";
 import {
   buildLocalePageMetadata,
@@ -15,7 +16,7 @@ import { SITE_URL } from "@/lib/site";
 import { MapPageClient } from "./components/map-page-client";
 import { MapQueryProvider } from "./components/map-query-provider";
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = { params: Promise<{ locale: Locale }> };
 
 export const generateStaticParams = localeStaticParams;
 

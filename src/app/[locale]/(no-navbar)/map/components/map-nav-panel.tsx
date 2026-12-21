@@ -19,39 +19,65 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useMediaQuery } from "@/hooks/use-media-query";
 
+export type NavSnap = "collapsed" | "middle" | "full";
+
 type MapNavPanelProps = {
   children: React.ReactNode;
   searchQuery: string;
   onSearchChange: (value: string) => void;
   showSearch: boolean;
-  snapPoint: SnapPoint | null;
-  onSnapPointChange: (snapPoint: SnapPoint) => void;
-  desktopHeader: React.ReactNode;
+  snap: NavSnap;
+  onSnapChange: (snap: NavSnap) => void;
+  collapsedHeight: number;
+  onCollapsedHeightChange: (height: number) => void;
+  homeButton: React.ReactNode;
+  modeSwitch: React.ReactNode;
 };
 
 export const DESKTOP_QUERY = "(min-width: 1024px)";
-export const COLLAPSED_SNAP_POINT = 110;
 export const MIDDLE_SNAP_POINT = 0.5;
+// Collapsed drawer height before its header is measured.
+export const INITIAL_COLLAPSED_HEIGHT = 128;
 // left-4 + w-[360px] of the desktop panel below.
 export const DESKTOP_PANEL_INSET = 376;
 
-const SNAP_POINTS: SnapPoint[] = [
-  `${COLLAPSED_SNAP_POINT}px`,
-  MIDDLE_SNAP_POINT,
-  1,
-];
+const SNAPS: NavSnap[] = ["collapsed", "middle", "full"];
 
 export function MapNavPanel({
   children,
   searchQuery,
   onSearchChange,
   showSearch,
-  snapPoint,
-  onSnapPointChange,
-  desktopHeader,
+  snap,
+  onSnapChange,
+  collapsedHeight,
+  onCollapsedHeightChange,
+  homeButton,
+  modeSwitch,
 }: MapNavPanelProps) {
   const t = useTranslations("map");
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
+
+  const snapPoints: SnapPoint[] = [
+    `${collapsedHeight}px`,
+    MIDDLE_SNAP_POINT,
+    1,
+  ];
+
+  // The collapsed drawer shows exactly its header (handle, mode switch and
+  // search), whichever of them the current mode renders.
+  const measureHeader = (header: HTMLDivElement | null) => {
+    const popup = header?.closest('[role="dialog"]');
+    if (!header || !popup) return;
+    const observer = new ResizeObserver(() => {
+      const height =
+        header.getBoundingClientRect().bottom -
+        popup.getBoundingClientRect().top;
+      onCollapsedHeightChange(Math.ceil(height));
+    });
+    observer.observe(header);
+    return () => observer.disconnect();
+  };
 
   const searchInput = showSearch && (
     <InputGroup className="border-foreground/30 bg-background shadow-xs">
@@ -83,7 +109,8 @@ export function MapNavPanel({
       <div className="pointer-events-none absolute top-4 bottom-4 left-4 z-20 w-[360px]">
         <div className="pointer-events-auto flex h-full flex-col overflow-hidden rounded-2xl border border-foreground/15 bg-background shadow-md">
           <div className="flex shrink-0 items-center justify-between gap-2 p-3">
-            {desktopHeader}
+            {homeButton}
+            {modeSwitch}
           </div>
           {searchInput && (
             <div className="shrink-0 px-3 pb-3">{searchInput}</div>
@@ -106,23 +133,29 @@ export function MapNavPanel({
       }}
       dismissible={false}
       swipeDirection="down"
-      snapPoints={SNAP_POINTS}
-      snapPoint={snapPoint}
-      onSnapPointChange={onSnapPointChange}
+      snapPoints={snapPoints}
+      snapPoint={snapPoints[SNAPS.indexOf(snap)]}
+      onSnapPointChange={(point) => {
+        const next = SNAPS[snapPoints.indexOf(point)];
+        if (next) onSnapChange(next);
+      }}
       showSwipeHandle
       modal={false}
+      // "auto" picks native scroll-snap on touch screens, which lays a
+      // full-screen scroll layer over the map and blocks panning and filters.
+      driver="pointer"
     >
       <DrawerContent
         className="border-border bg-background text-foreground"
         handleLabel={t("resizeDrawer")}
+        // Rendered open beside the map, so it shouldn't pull focus (and a
+        // focus ring) onto its handle.
+        initialFocus="none"
         dragArea={
-          searchInput ? (
-            <DrawerHeader className="pb-2 text-left">
-              {searchInput}
-            </DrawerHeader>
-          ) : (
-            <div className="h-2" />
-          )
+          <DrawerHeader ref={measureHeader} className="gap-2 pt-2 pb-3">
+            <div className="flex">{modeSwitch}</div>
+            {searchInput}
+          </DrawerHeader>
         }
       >
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">

@@ -15,13 +15,13 @@ export default async function NavbarLayout({
   params,
 }: NavbarLayoutProps) {
   const { locale } = await params;
-  setRequestLocale(locale);
+  setRequestLocale(verifyLocale(locale));
 
   return (
     <>
       <Navbar />
       {children}
-      <Footer locale={verifyLocale(locale)} />
+      <Footer />
     </>
   );
 }

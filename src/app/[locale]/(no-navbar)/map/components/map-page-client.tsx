@@ -1,23 +1,37 @@
 "use client";
 
-import { Home01Icon, Loading01Icon } from "@hugeicons/core-free-icons";
+import {
+  FilterHorizontalIcon,
+  Home01Icon,
+  Tick02Icon,
+} from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useQuery } from "@tanstack/react-query";
 import { cn } from "cn";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import type { SnapPoint } from "@/components/ui/drawer";
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuItem,
+  MenuItemIcon,
+  MenuItemIndicator,
+  MenuSeparator,
+  MenuTrigger,
+} from "@/components/ui/menu";
 import {
   SegmentedControl,
   SegmentedControlIndicator,
   SegmentedControlItem,
 } from "@/components/ui/segmented-control";
+import { Spinner } from "@/components/ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Link, useTypedLocale } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { useUpdateSearchParams } from "@/i18n/search-params";
 import type { Earthquake } from "@/lib/bmkg";
 import {
@@ -35,9 +49,9 @@ import {
 } from "../lib/hazard";
 import { LocationDetail } from "./location-detail";
 import {
-  COLLAPSED_SNAP_POINT,
+  INITIAL_COLLAPSED_HEIGHT,
   MapNavPanel,
-  MIDDLE_SNAP_POINT,
+  type NavSnap,
 } from "./map-nav-panel";
 import { HazardPanel, TourismPanel } from "./map-panels";
 
@@ -47,7 +61,7 @@ const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), {
 });
 
 export function MapPageClient() {
-  const locale = useTypedLocale();
+  const locale = useLocale();
   const searchParams = useSearchParams();
   const selectedId = searchParams.get("location");
   const updateSearchParams = useUpdateSearchParams();
@@ -56,11 +70,12 @@ export function MapPageClient() {
   >(new Set());
   const [mode, setMode] = useState<MapMode>("tourism");
   const [searchQuery, setSearchQuery] = useState("");
-  const [navSnapPoint, setNavSnapPoint] = useState<SnapPoint | null>(
-    `${COLLAPSED_SNAP_POINT}px`,
+  const [navSnap, setNavSnap] = useState<NavSnap>("collapsed");
+  const [collapsedHeight, setCollapsedHeight] = useState(
+    INITIAL_COLLAPSED_HEIGHT,
   );
 
-  const { data, isPending, isError, refetch } = useQuery({
+  const { data, isPending, isError, isFetching, refetch } = useQuery({
     queryKey: ["bmkg-hazards"],
     queryFn: async () => {
       const res = await fetch("/api/bmkg/hazards");
@@ -90,7 +105,7 @@ export function MapPageClient() {
 
   const selectAndExpand = (id: string | null) => {
     selectLocation(id);
-    if (id) setNavSnapPoint(MIDDLE_SNAP_POINT);
+    if (id) setNavSnap("middle");
   };
 
   const switchMode = (next: MapMode) => {
@@ -110,9 +125,7 @@ export function MapPageClient() {
   const filteredTourism = useMemo(() => {
     let items = tourismItems;
     if (activeCategories.size > 0) {
-      items = items.filter(
-        (i) => i.category && activeCategories.has(i.category),
-      );
+      items = items.filter((i) => activeCategories.has(i.category));
     }
     if (searchQuery.trim()) {
       const q = searchQuery.trim().toLocaleLowerCase(locale);
@@ -134,25 +147,42 @@ export function MapPageClient() {
   const selectedItem = items.find((i) => i.id === selectedId) ?? null;
 
   return (
-    <main className="relative flex min-h-0 flex-1 flex-col overflow-hidden [&_.maplibregl-ctrl-attrib]:mt-4! [&_.maplibregl-ctrl-group]:overflow-hidden [&_.maplibregl-ctrl-group]:rounded-xl! [&_.maplibregl-ctrl-group]:border [&_.maplibregl-ctrl-group]:border-foreground/10 [&_.maplibregl-ctrl-group]:bg-background! [&_.maplibregl-ctrl-group]:shadow-md! [&_.maplibregl-ctrl-group_button]:size-9!">
+    <main
+      // Lifts the map credits above the collapsed drawer on mobile.
+      style={{ "--map-bottom-inset": `${collapsedHeight}px` }}
+      className="relative flex min-h-0 flex-1 flex-col overflow-hidden [&_.maplibregl-ctrl-attrib]:mt-4! max-lg:[&_.maplibregl-ctrl-bottom-right]:bottom-(--map-bottom-inset)! [&_.maplibregl-ctrl-group]:overflow-hidden [&_.maplibregl-ctrl-group]:rounded-xl! [&_.maplibregl-ctrl-group]:border [&_.maplibregl-ctrl-group]:border-foreground/10 [&_.maplibregl-ctrl-group]:bg-background! [&_.maplibregl-ctrl-group]:shadow-md! [&_.maplibregl-ctrl-group_button]:size-9!"
+    >
       <MapView
         items={items}
         mode={mode}
         selectedId={selectedId}
         onSelect={selectAndExpand}
-        locale={locale}
+        bottomInset={collapsedHeight}
       />
 
-      {/* On desktop the home button and mode switch live in the panel header,
-          so the row starts right of the panel (left-4 + w-[360px]); its fade
-          would otherwise wash over the panel header. */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center gap-2 bg-linear-to-b from-background from-30% via-background/80 to-transparent pt-[calc(env(safe-area-inset-top)+1rem)] pr-[calc(env(safe-area-inset-right)+1rem)] pb-10 pl-[calc(env(safe-area-inset-left)+1rem)] lg:left-[376px] lg:pt-[calc(env(safe-area-inset-top)+2rem)] lg:pl-4">
+      {/* Full-width fade under the top controls; it sits below the desktop
+          panel (z-20), so it runs behind it instead of stopping at its edge. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[calc(env(safe-area-inset-top)+6.25rem)] bg-linear-to-b from-background from-30% via-background/80 to-transparent lg:h-[calc(env(safe-area-inset-top)+7.25rem)]"
+      />
+
+      {/* On desktop the home button lives in the panel header, so the row
+          starts right of the panel (left-4 + w-[360px]). */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center gap-2 pt-[calc(env(safe-area-inset-top)+1rem)] pr-[calc(env(safe-area-inset-right)+1rem)] pl-[calc(env(safe-area-inset-left)+1rem)] lg:left-[376px] lg:pt-[calc(env(safe-area-inset-top)+2rem)] lg:pl-4">
         <BackHomeButton className="lg:hidden" />
         {mode === "tourism" && (
-          <FilterBar
-            activeCategories={activeCategories}
-            onChangeCategories={setCategories}
-          />
+          <>
+            <FilterBar
+              activeCategories={activeCategories}
+              onChangeCategories={setCategories}
+            />
+            <FilterMenu
+              activeCategories={activeCategories}
+              onChangeCategories={setCategories}
+              onReset={resetCategories}
+            />
+          </>
         )}
       </div>
 
@@ -160,17 +190,17 @@ export function MapPageClient() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         showSearch={mode === "tourism" && !selectedItem}
-        snapPoint={navSnapPoint}
-        onSnapPointChange={setNavSnapPoint}
-        desktopHeader={
-          <>
-            <BackHomeButton />
-            <ModeSwitch
-              mode={mode}
-              onSwitch={switchMode}
-              className="flex-1 [&_[role=radio]]:flex-1"
-            />
-          </>
+        snap={navSnap}
+        onSnapChange={setNavSnap}
+        collapsedHeight={collapsedHeight}
+        onCollapsedHeightChange={setCollapsedHeight}
+        homeButton={<BackHomeButton />}
+        modeSwitch={
+          <ModeSwitch
+            mode={mode}
+            onSwitch={switchMode}
+            className="flex-1 shadow-none [&_[role=radio]]:flex-1"
+          />
         }
       >
         <div className="flex h-full min-w-0 flex-col bg-background text-foreground">
@@ -179,7 +209,6 @@ export function MapPageClient() {
               key={selectedItem.id}
               item={selectedItem}
               onBack={() => selectLocation(null)}
-              locale={locale}
             />
           ) : (
             <div className="flex-1 overflow-y-auto">
@@ -188,17 +217,16 @@ export function MapPageClient() {
                   filteredTourism={filteredTourism}
                   selectedId={selectedId}
                   onSelect={selectAndExpand}
-                  locale={locale}
                   onResetCategories={resetCategories}
                 />
               ) : (
                 <HazardPanel
                   isPending={isPending}
                   isError={isError}
+                  isFetching={isFetching}
                   hazardItems={hazardItems}
                   selectedId={selectedId}
                   onSelect={selectAndExpand}
-                  locale={locale}
                   onRetry={() => refetch()}
                 />
               )}
@@ -206,10 +234,6 @@ export function MapPageClient() {
           )}
         </div>
       </MapNavPanel>
-
-      <div className="absolute top-[calc(env(safe-area-inset-top)+4rem)] left-1/2 z-30 -translate-x-1/2 lg:hidden">
-        <ModeSwitch mode={mode} onSwitch={switchMode} />
-      </div>
     </main>
   );
 }
@@ -237,6 +261,81 @@ type FilterBarProps = {
   onChangeCategories: (categories: LocationCategory[]) => void;
 };
 
+// Phones get a menu instead of the chip row, which would need sideways
+// scrolling to reach most categories.
+function FilterMenu({
+  activeCategories,
+  onChangeCategories,
+  onReset,
+}: FilterBarProps & { onReset: () => void }) {
+  const t = useTranslations("map");
+  const count = activeCategories.size;
+
+  return (
+    <Menu
+      onCheckedChange={(checked, { value }) => {
+        const category = categoryOrder.find((cat) => cat === value);
+        if (!category) return;
+        const next = new Set(activeCategories);
+        if (checked) next.add(category);
+        else next.delete(category);
+        onChangeCategories(Array.from(next));
+      }}
+    >
+      <MenuTrigger
+        render={
+          <Button
+            variant="outline-foreground"
+            size="icon"
+            aria-label={t("filterLabel", { count })}
+            className="pointer-events-auto relative ml-auto size-11 shrink-0 rounded-full border-border bg-background shadow-sm lg:hidden"
+          />
+        }
+      >
+        <HugeiconsIcon icon={FilterHorizontalIcon} size={18} />
+        {count > 0 && (
+          <span
+            aria-hidden="true"
+            className="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-foreground font-sans text-[0.6875rem] font-semibold text-background tabular-nums"
+          >
+            {count}
+          </span>
+        )}
+      </MenuTrigger>
+      <MenuContent align="end">
+        {categoryOrder.map((cat) => (
+          <MenuCheckboxItem
+            key={cat}
+            value={cat}
+            checked={activeCategories.has(cat)}
+          >
+            <MenuItemIcon>
+              <span
+                className="flex size-6 items-center justify-center rounded-full text-background"
+                style={{ backgroundColor: categoryColor[cat] }}
+              >
+                <HugeiconsIcon icon={categoryIcon[cat]} size={14} />
+              </span>
+            </MenuItemIcon>
+            {t(`kategori.${cat}`)}
+            <MenuItemIndicator>
+              <HugeiconsIcon icon={Tick02Icon} size={16} />
+            </MenuItemIndicator>
+          </MenuCheckboxItem>
+        ))}
+        {count > 0 && (
+          <>
+            <MenuSeparator />
+            <MenuItem value="reset" onSelect={onReset}>
+              {t("resetFilter")}
+            </MenuItem>
+          </>
+        )}
+      </MenuContent>
+    </Menu>
+  );
+}
+
 function FilterBar({ activeCategories, onChangeCategories }: FilterBarProps) {
   const t = useTranslations("map");
   return (
@@ -245,7 +344,7 @@ function FilterBar({ activeCategories, onChangeCategories }: FilterBarProps) {
       spacing={1}
       value={Array.from(activeCategories)}
       onValueChange={onChangeCategories}
-      className="pointer-events-auto min-w-0 touch-pan-x [scrollbar-width:none] overflow-x-auto overscroll-x-contain mask-r-from-[calc(100%-4rem)] p-1 pr-16"
+      className="pointer-events-auto min-w-0 touch-pan-x [scrollbar-width:none] overflow-x-auto overscroll-x-contain mask-r-from-[calc(100%-4rem)] p-1 pr-16 max-lg:hidden"
     >
       {categoryOrder.map((cat) => {
         const isActive = activeCategories.has(cat);
@@ -292,13 +391,13 @@ function ModeSwitch({ mode, onSwitch, className }: ModeSwitchProps) {
   return (
     <SegmentedControl
       value={mode}
-      onValueChange={(value) => onSwitch(value as MapMode)}
+      onValueChange={(value) => value && onSwitch(value)}
       aria-label={t("mode.label")}
       className={className}
     >
       <SegmentedControlIndicator />
       {(["tourism", "hazard"] as const).map((m) => (
-        <SegmentedControlItem key={m} value={m}>
+        <SegmentedControlItem key={m} value={m} className="normal-case">
           {t(`mode.${m}`)}
         </SegmentedControlItem>
       ))}
@@ -309,11 +408,8 @@ function ModeSwitch({ mode, onSwitch, className }: ModeSwitchProps) {
 function MapLoading() {
   const t = useTranslations("map");
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-muted text-muted-foreground">
-      <HugeiconsIcon icon={Loading01Icon} className="animate-spin" />
-      <p className="font-sans text-sm text-muted-foreground uppercase">
-        {t("mapLoading")}
-      </p>
+    <div className="flex h-full w-full items-center justify-center bg-muted text-muted-foreground">
+      <Spinner aria-label={t("mapLoading")} className="size-6" />
     </div>
   );
 }

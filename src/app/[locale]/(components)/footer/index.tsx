@@ -1,14 +1,11 @@
 import { ExternalLinkIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
-
-type Props = { locale: Locale };
 
 const pageLinks = [
   { key: "home", href: "/" },
@@ -21,9 +18,8 @@ const pageLinks = [
   { key: "gallery", href: "/gallery" },
 ] as const;
 
-export async function Footer({ locale }: Props) {
-  setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "footer" });
+export async function Footer() {
+  const t = await getTranslations("footer");
 
   return (
     <footer id="footer" className="bg-primary text-primary-foreground">

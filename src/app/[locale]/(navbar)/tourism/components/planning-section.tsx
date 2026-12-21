@@ -8,12 +8,11 @@ import { SectionHeading } from "../../../(components)/_primitives/section-headin
 import { planningStopImageSources } from "../tourism-images";
 import { PlanningStopsCarousel } from "./planning-stops-carousel";
 
-type PlanningSectionProps = { locale: string };
 type CostItem = { name: string; detail: string; price: string };
 type MapItem = { name: string; href: string };
 
-export async function PlanningSection({ locale }: PlanningSectionProps) {
-  const t = await getTranslations({ locale, namespace: "tourism" });
+export async function PlanningSection() {
+  const t = await getTranslations("tourism");
   const costs = t.raw("cost.items") as CostItem[];
   const maps = t.raw("maps.items") as MapItem[];
   const stops = maps.map((map, index) => ({

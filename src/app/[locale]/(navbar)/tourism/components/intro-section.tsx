@@ -5,14 +5,10 @@ import { PageBreadcrumb } from "@/components/page-breadcrumb";
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 
-type IntroSectionProps = {
-  locale: string;
-};
-
-export async function IntroSection({ locale }: IntroSectionProps) {
+export async function IntroSection() {
   const [t, tNav] = await Promise.all([
-    getTranslations({ locale, namespace: "tourism" }),
-    getTranslations({ locale, namespace: "navbar" }),
+    getTranslations("tourism"),
+    getTranslations("navbar"),
   ]);
 
   return (

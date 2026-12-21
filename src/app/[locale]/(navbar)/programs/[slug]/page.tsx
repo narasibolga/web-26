@@ -27,7 +27,7 @@ import {
 import { getRelatedPrograms } from "@/lib/related-programs";
 import { SITE_URL } from "@/lib/site";
 
-type Props = { params: Promise<{ locale: string; slug: string }> };
+type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
 export const dynamicParams = false;
 
@@ -208,7 +208,7 @@ export default async function ProgramPage({ params }: Props) {
                       >
                         {formatLocaleDate(
                           relatedProgram.date,
-                          locale as Locale,
+                          locale,
                           "programDate",
                         )}
                       </time>

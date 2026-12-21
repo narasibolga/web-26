@@ -1,9 +1,8 @@
 "use client";
 
-import { Loading01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { Spinner } from "@/components/ui/spinner";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import {
   matchArchetype,
@@ -99,8 +98,8 @@ export function PathfinderClient() {
 
   if (!hydrated) {
     return (
-      <div className="flex min-h-[80svh] w-full flex-col items-center justify-center gap-2 text-muted-foreground">
-        <HugeiconsIcon icon={Loading01Icon} className="animate-spin" />
+      <div className="flex min-h-[80svh] w-full items-center justify-center text-muted-foreground">
+        <Spinner className="size-6" />
       </div>
     );
   }

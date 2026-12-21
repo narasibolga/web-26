@@ -68,6 +68,9 @@
 }
 
 :root {
+  /* One switch for the hover cursor of every link and button. */
+  --cursor-interactive: pointer;
+  --cursor-disabled: not-allowed;
   --background: oklch(0.985 0.03 80);
   --foreground: oklch(0.148 0.004 228.8);
   --card: oklch(0.99 0.02 80);
@@ -156,6 +159,24 @@
   [role="tab"],
   [role="radio"] {
     touch-action: manipulation;
+  }
+  a[href],
+  button,
+  select,
+  summary,
+  label[for],
+  [role="button"],
+  [role="tab"],
+  [role="radio"],
+  [role="checkbox"],
+  [role="switch"],
+  [role="option"],
+  [role="menuitem"] {
+    cursor: var(--cursor-interactive);
+  }
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: var(--cursor-disabled);
   }
   .font-heading,
   .font-serif {

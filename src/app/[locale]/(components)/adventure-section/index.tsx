@@ -1,15 +1,12 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
 import { type LocationCategory, locations } from "@/lib/locations";
 
 import { SectionHeading } from "../_primitives/section-heading";
 import { AdventureCarousel } from "./components/adventure-carousel";
-
-type Props = { locale: Locale };
 
 const adventureCategories = new Set<LocationCategory>([
   "bahari",
@@ -18,9 +15,9 @@ const adventureCategories = new Set<LocationCategory>([
   "sejarah-rekreasi",
 ]);
 
-export async function AdventureSection({ locale }: Props) {
-  setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "adventure-section" });
+export async function AdventureSection() {
+  const locale = await getLocale();
+  const t = await getTranslations("adventure-section");
 
   const items = locations.flatMap((location) => {
     if (!adventureCategories.has(location.category)) return [];

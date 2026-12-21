@@ -12,7 +12,6 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 
-type UsefulContactsSectionProps = { locale: string };
 type Contact = {
   name: string;
   number: string;
@@ -27,10 +26,8 @@ const contactIcons = {
   tourism: CustomerService01Icon,
 };
 
-export async function UsefulContactsSection({
-  locale,
-}: UsefulContactsSectionProps) {
-  const t = await getTranslations({ locale, namespace: "tourism" });
+export async function UsefulContactsSection() {
+  const t = await getTranslations("tourism");
   const contacts = t.raw("contacts.items") as Contact[];
 
   return (

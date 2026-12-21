@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import {
-  buildLocalePageMetadata,
-  localeStaticParams,
-  verifyLocale,
-} from "@/lib/metadata";
+import type { Locale } from "@/i18n/routing";
+import { buildLocalePageMetadata, localeStaticParams } from "@/lib/metadata";
 
 import { AdventureSection } from "../(components)/adventure-section";
 import { CheckboardSection } from "../(components)/checkboard-section";
@@ -15,7 +12,7 @@ import { HistorySection } from "../(components)/history-section";
 import { InstagramSection } from "../(components)/instagram-section";
 import { SponsorsSection } from "../(components)/sponsors-section";
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = { params: Promise<{ locale: Locale }> };
 
 export const generateStaticParams = localeStaticParams;
 
@@ -32,17 +29,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Home({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const verified = verifyLocale(locale);
 
   return (
     <>
-      <Hero locale={verified} />
-      <ExperienceSection locale={verified} />
-      <CheckboardSection locale={verified} />
-      <SponsorsSection locale={verified} />
-      <AdventureSection locale={verified} />
-      <HistorySection locale={verified} />
-      <InstagramSection locale={verified} />
+      <Hero />
+      <ExperienceSection />
+      <CheckboardSection />
+      <SponsorsSection />
+      <AdventureSection />
+      <HistorySection />
+      <InstagramSection />
     </>
   );
 }

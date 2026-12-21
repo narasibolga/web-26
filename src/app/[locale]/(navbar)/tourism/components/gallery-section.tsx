@@ -5,12 +5,8 @@ import { SectionHeading } from "../../../(components)/_primitives/section-headin
 import { galleryImages } from "../tourism-images";
 import { GalleryCarousel } from "./gallery-carousel";
 
-type GallerySectionProps = {
-  locale: string;
-};
-
-export async function GallerySection({ locale }: GallerySectionProps) {
-  const t = await getTranslations({ locale, namespace: "tourism" });
+export async function GallerySection() {
+  const t = await getTranslations("tourism");
   const images = galleryImages.map(({ src, altKey }) => ({
     src,
     alt: t(`gallery.images.${altKey}`),

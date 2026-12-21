@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
 
 import { type Locale, routing } from "@/i18n/routing";
 
@@ -58,7 +59,5 @@ export function buildLocalePageMetadata({
 }
 
 export function verifyLocale(locale: string): Locale {
-  return (routing.locales as readonly string[]).includes(locale)
-    ? (locale as Locale)
-    : routing.defaultLocale;
+  return hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
 }

@@ -40,7 +40,7 @@ export const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const t = useTranslations("navbar");
-  const locale = useLocale() as Locale;
+  const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -153,7 +153,7 @@ export const Navbar = () => {
 
         <SegmentedControl
           value={locale}
-          onValueChange={(value) => switchLocale(value as Locale)}
+          onValueChange={(value) => value && switchLocale(value)}
           aria-label={t("accessibility.language")}
           className="border-background/25 bg-transparent shadow-none"
         >

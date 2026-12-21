@@ -11,11 +11,12 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import type { Locale } from "@/i18n/routing";
 import { buildLocalePageMetadata, localeStaticParams } from "@/lib/metadata";
 
 import { ProgramsComingSoonIllustration } from "./(components)/programs-coming-soon-illustration";
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = { params: Promise<{ locale: Locale }> };
 
 export const generateStaticParams = localeStaticParams;
 

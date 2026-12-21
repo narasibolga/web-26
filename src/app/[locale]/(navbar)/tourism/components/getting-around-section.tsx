@@ -5,7 +5,6 @@ import { getTranslations } from "next-intl/server";
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 
-type GettingAroundSectionProps = { locale: string };
 type Transport = {
   name: string;
   coverage: string;
@@ -15,10 +14,8 @@ type Transport = {
 
 const transportIcons = [Taxi02Icon, Bus01Icon, Car01Icon, Car01Icon];
 
-export async function GettingAroundSection({
-  locale,
-}: GettingAroundSectionProps) {
-  const t = await getTranslations({ locale, namespace: "tourism" });
+export async function GettingAroundSection() {
+  const t = await getTranslations("tourism");
   const transports = t.raw("transport.items") as Transport[];
 
   return (

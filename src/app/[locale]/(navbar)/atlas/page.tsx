@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import type { Locale } from "@/i18n/routing";
 import { buildLocalePageMetadata, localeStaticParams } from "@/lib/metadata";
 
 import { AtlasContent } from "./(components)/atlas-content";
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = { params: Promise<{ locale: Locale }> };
 
 export const generateStaticParams = localeStaticParams;
 
@@ -27,7 +28,7 @@ export default async function AtlasPage({ params }: Props) {
 
   return (
     <main>
-      <AtlasContent locale={locale} />
+      <AtlasContent />
     </main>
   );
 }

@@ -29,7 +29,10 @@ export async function generateMetadata({
   params,
 }: LocaleParams): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "layout" });
+  const t = await getTranslations({
+    locale: verifyLocale(locale),
+    namespace: "layout",
+  });
   return buildLocalePageMetadata({
     locale,
     title: t("title"),

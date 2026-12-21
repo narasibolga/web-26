@@ -2,15 +2,16 @@
 
 import { ExternalLinkIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { useLocale } from "next-intl";
 import Image from "next/image";
 
 import { LocationImagePlaceholder } from "@/components/location-image-placeholder";
-import { Link, useTypedLocale } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { locations } from "@/lib/locations";
 import type { ScoredLocation } from "@/lib/pathfinder";
 
 export function PathfinderLocationCard({ result }: { result: ScoredLocation }) {
-  const locale = useTypedLocale();
+  const locale = useLocale();
 
   const location = locations.find((l) => l.id === result.locationId);
   if (!location) return null;

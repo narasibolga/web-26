@@ -1,16 +1,12 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
 
-type Props = { locale: Locale };
-
-export async function HistorySection({ locale }: Props) {
-  setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "history-section" });
+export async function HistorySection() {
+  const t = await getTranslations("history-section");
 
   return (
     <Container className="relative min-h-[50vh] items-center justify-center overflow-hidden">

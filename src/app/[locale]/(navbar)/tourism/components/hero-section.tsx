@@ -3,12 +3,8 @@ import Image from "next/image";
 
 import { Section } from "../../../(components)/_primitives/section";
 
-type HeroSectionProps = {
-  locale: string;
-};
-
-export async function HeroSection({ locale }: HeroSectionProps) {
-  const t = await getTranslations({ locale, namespace: "tourism" });
+export async function HeroSection() {
+  const t = await getTranslations("tourism");
   const facts = t.raw("hero.facts") as string[];
 
   return (

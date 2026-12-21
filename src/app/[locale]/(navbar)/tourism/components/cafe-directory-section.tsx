@@ -5,8 +5,6 @@ import { getTranslations } from "next-intl/server";
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 
-type CafeDirectorySectionProps = { locale: string };
-
 type Cafe = {
   name: string;
   address: string;
@@ -17,10 +15,8 @@ type Cafe = {
   social?: { label: string; href: string };
 };
 
-export async function CafeDirectorySection({
-  locale,
-}: CafeDirectorySectionProps) {
-  const t = await getTranslations({ locale, namespace: "tourism" });
+export async function CafeDirectorySection() {
+  const t = await getTranslations("tourism");
   const cafes = t.raw("cafes.items") as Cafe[];
 
   return (

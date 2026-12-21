@@ -1,17 +1,13 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
 
 import { SectionHeading } from "../_primitives/section-heading";
 
-type Props = { locale: Locale };
-
-export async function CheckboardSection({ locale }: Props) {
-  setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "checkboard-section" });
+export async function CheckboardSection() {
+  const t = await getTranslations("checkboard-section");
 
   return (
     <section className="grid min-h-screen grid-cols-1 md:grid-cols-2">

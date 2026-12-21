@@ -3,12 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 
-type TipsSectionProps = {
-  locale: string;
-};
-
-export async function TipsSection({ locale }: TipsSectionProps) {
-  const t = await getTranslations({ locale, namespace: "tourism" });
+export async function TipsSection() {
+  const t = await getTranslations("tourism");
   const tips = t.raw("tips.items") as string[];
 
   return (

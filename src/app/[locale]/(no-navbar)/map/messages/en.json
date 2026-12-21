@@ -8,6 +8,7 @@
   "resizeDrawer": "Resize panel",
   "noMatchesTitle": "No places match",
   "noMatchesDescription": "Try another category, or clear the filters.",
+  "filterLabel": "{count, plural, =0 {Filter places} other {Filter places, # selected}}",
   "resetFilter": "Clear filters",
   "mapLoading": "Loading map…",
   "mapError": "The map couldn’t load. Check your internet connection.",
@@ -21,11 +22,12 @@
   "hazardsErrorTitle": "Couldn’t load earthquakes",
   "hazardsErrorDescription": "BMKG’s feed couldn’t be reached. Try again in a moment.",
   "hazardsRetry": "Try again",
-  "noQuakes": "No recent earthquakes to show.",
+  "noQuakesTitle": "No recent earthquakes",
+  "noQuakesDescription": "BMKG hasn’t reported any earthquakes recently.",
   "mode": {
     "label": "Map mode",
     "tourism": "Tourism",
-    "hazard": "Disasters"
+    "hazard": "Earthquakes"
   },
   "severity": {
     "red": "High impact",

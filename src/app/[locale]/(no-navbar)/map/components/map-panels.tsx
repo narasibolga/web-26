@@ -1,7 +1,11 @@
 "use client";
 
-import { Loading01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  CheckmarkCircle02Icon,
+  SearchRemoveIcon,
+  WifiError01Icon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -10,17 +14,40 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
+  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { Spinner } from "@/components/ui/spinner";
 
-import type { MapItem } from "../lib/hazard";
-import { LocationCard } from "./location-card";
+import type { HazardItem, TourismItem } from "../lib/hazard";
+import { LocationCard, LocationCardSkeleton } from "./location-card";
+
+type PanelEmptyProps = {
+  icon: IconSvgElement;
+  title: string;
+  description: string;
+  action?: React.ReactNode;
+};
+
+function PanelEmpty({ icon, title, description, action }: PanelEmptyProps) {
+  return (
+    <Empty className="px-6 py-10 font-sans">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <HugeiconsIcon icon={icon} />
+        </EmptyMedia>
+        <EmptyTitle className="font-sans text-base">{title}</EmptyTitle>
+        <EmptyDescription>{description}</EmptyDescription>
+      </EmptyHeader>
+      {action && <EmptyContent>{action}</EmptyContent>}
+    </Empty>
+  );
+}
 
 type TourismPanelProps = {
-  filteredTourism: MapItem[];
+  filteredTourism: TourismItem[];
   selectedId: string | null;
   onSelect: (id: string | null) => void;
-  locale: "en" | "id";
   onResetCategories: () => void;
 };
 
@@ -28,23 +55,17 @@ export function TourismPanel({
   filteredTourism,
   selectedId,
   onSelect,
-  locale,
   onResetCategories,
 }: TourismPanelProps) {
   const t = useTranslations("map");
 
   if (filteredTourism.length === 0) {
     return (
-      <Empty className="border-border p-6 text-muted-foreground">
-        <EmptyHeader>
-          <EmptyTitle className="font-sans text-foreground">
-            {t("noMatchesTitle")}
-          </EmptyTitle>
-          <EmptyDescription className="font-sans text-muted-foreground">
-            {t("noMatchesDescription")}
-          </EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
+      <PanelEmpty
+        icon={SearchRemoveIcon}
+        title={t("noMatchesTitle")}
+        description={t("noMatchesDescription")}
+        action={
           <Button
             variant="outline-foreground"
             size="sm"
@@ -52,8 +73,8 @@ export function TourismPanel({
           >
             {t("resetFilter")}
           </Button>
-        </EmptyContent>
-      </Empty>
+        }
+      />
     );
   }
 
@@ -65,72 +86,77 @@ export function TourismPanel({
           item={item}
           selected={item.id === selectedId}
           onSelect={onSelect}
-          locale={locale}
         />
       ))}
     </div>
   );
 }
 
+const HAZARD_SKELETON_ROWS = 6;
+
 type HazardPanelProps = {
   isPending: boolean;
   isError: boolean;
-  hazardItems: MapItem[];
+  isFetching: boolean;
+  hazardItems: HazardItem[];
   selectedId: string | null;
   onSelect: (id: string | null) => void;
-  locale: "en" | "id";
   onRetry: () => void;
 };
 
 export function HazardPanel({
   isPending,
   isError,
+  isFetching,
   hazardItems,
   selectedId,
   onSelect,
-  locale,
   onRetry,
 }: HazardPanelProps) {
   const t = useTranslations("map");
 
-  if (isPending) {
+  if (isError) {
     return (
-      <div className="flex items-center gap-2 px-4 py-6 font-sans text-sm text-muted-foreground">
-        <HugeiconsIcon
-          icon={Loading01Icon}
-          className="animate-spin"
-          size={16}
-        />
-        {t("hazardsLoading")}
-      </div>
+      <PanelEmpty
+        icon={WifiError01Icon}
+        title={t("hazardsErrorTitle")}
+        description={t("hazardsErrorDescription")}
+        action={
+          <Button
+            variant="outline-foreground"
+            size="sm"
+            disabled={isFetching}
+            onClick={onRetry}
+          >
+            {isFetching && <Spinner aria-hidden="true" />}
+            {t("hazardsRetry")}
+          </Button>
+        }
+      />
     );
   }
 
-  if (isError) {
+  if (isPending) {
     return (
-      <Empty className="border-border p-6 text-muted-foreground">
-        <EmptyHeader>
-          <EmptyTitle className="font-sans text-foreground">
-            {t("hazardsErrorTitle")}
-          </EmptyTitle>
-          <EmptyDescription className="font-sans text-muted-foreground">
-            {t("hazardsErrorDescription")}
-          </EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
-          <Button variant="outline" size="sm" onClick={onRetry}>
-            {t("hazardsRetry")}
-          </Button>
-        </EmptyContent>
-      </Empty>
+      <div
+        aria-busy="true"
+        aria-label={t("hazardsLoading")}
+        className="flex flex-col px-2 pb-2"
+      >
+        {Array.from({ length: HAZARD_SKELETON_ROWS }, (_, i) => (
+          <LocationCardSkeleton key={i} />
+        ))}
+      </div>
     );
   }
 
   if (hazardItems.length === 0) {
     return (
-      <p className="px-4 py-4 font-sans text-sm text-muted-foreground">
-        {t("noQuakes")}
-      </p>
+      <PanelEmpty
+        icon={CheckmarkCircle02Icon}
+        title={t("noQuakesTitle")}
+        description={t("noQuakesDescription")}
+      />
     );
   }
 
@@ -142,7 +168,6 @@ export function HazardPanel({
           item={item}
           selected={item.id === selectedId}
           onSelect={onSelect}
-          locale={locale}
         />
       ))}
     </div>

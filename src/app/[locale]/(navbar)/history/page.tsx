@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import type { Locale } from "@/i18n/routing";
 import { buildLocalePageMetadata, localeStaticParams } from "@/lib/metadata";
 
 import { HistoryContent } from "./(components)/history-content";
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = { params: Promise<{ locale: Locale }> };
 
 export const generateStaticParams = localeStaticParams;
 
@@ -26,7 +27,7 @@ export default async function HistoryPage({ params }: Props) {
 
   return (
     <main>
-      <HistoryContent locale={locale} />
+      <HistoryContent />
     </main>
   );
 }

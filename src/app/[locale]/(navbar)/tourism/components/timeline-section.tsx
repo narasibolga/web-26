@@ -15,10 +15,6 @@ import {
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 
-type TimelineSectionProps = {
-  locale: string;
-};
-
 const indicators = {
   signup: { icon: ClipboardPenIcon, labelKey: "signup" },
   recreation: { icon: RunningShoesIcon, labelKey: "recreation" },
@@ -85,8 +81,8 @@ const itinerary = [
   }>;
 }>;
 
-export async function TimelineSection({ locale }: TimelineSectionProps) {
-  const t = await getTranslations({ locale, namespace: "tourism" });
+export async function TimelineSection() {
+  const t = await getTranslations("tourism");
   return (
     <Section
       className="bg-primary"

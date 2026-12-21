@@ -29,27 +29,53 @@ export function ProgramsComingSoonIllustration() {
       className="size-24"
       aria-hidden="true"
     >
-      <m.path d="M26 22h54l14 14v62H26z" {...motionProps} custom={0} />
-      <m.path d="M80 22v14h14" {...motionProps} custom={0.15} />
-      <m.path d="M39 50h32" {...motionProps} custom={0.25} />
-      <m.path d="M39 62h42" {...motionProps} custom={0.35} />
-      <m.path d="M39 74h25" {...motionProps} custom={0.45} />
-      <m.circle
-        cx="82"
-        cy="79"
-        r="18"
+      <m.rect
+        x="32"
+        y="14"
+        width="64"
+        height="80"
+        rx="8"
+        className="opacity-40"
+        {...motionProps}
+        custom={0}
+      />
+      <m.rect
+        x="22"
+        y="22"
+        width="64"
+        height="80"
+        rx="8"
         className="fill-background"
         {...motionProps}
-        custom={0.5}
+        custom={0.1}
       />
-      <m.path d="M82 69v11l7 4" {...motionProps} custom={0.65} />
-      <m.path
-        d="M48 92c4-10 13-15 23-13-2 10-10 16-23 13Z"
+      <m.rect
+        x="32"
+        y="34"
+        width="26"
+        height="10"
+        rx="3"
         className="fill-primary/20"
+        {...motionProps}
+        custom={0.25}
+      />
+      <m.path d="M32 56h44" {...motionProps} custom={0.35} />
+      <m.path d="M32 66h44" {...motionProps} custom={0.42} />
+      <m.path d="M32 76h24" {...motionProps} custom={0.49} />
+      <m.circle
+        cx="88"
+        cy="94"
+        r="16"
+        className="fill-primary"
+        {...motionProps}
+        custom={0.6}
+      />
+      <m.path
+        d="M88 85v9l6 4"
+        className="stroke-primary-foreground"
         {...motionProps}
         custom={0.75}
       />
-      <m.path d="M48 92c7-5 13-8 23-13" {...motionProps} custom={0.85} />
     </svg>
   );
 }

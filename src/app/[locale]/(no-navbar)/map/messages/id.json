@@ -8,6 +8,7 @@
   "resizeDrawer": "Ubah ukuran panel",
   "noMatchesTitle": "Tidak ada tempat yang cocok",
   "noMatchesDescription": "Coba kategori lain, atau hapus filter.",
+  "filterLabel": "{count, plural, =0 {Filter tempat} other {Filter tempat, # dipilih}}",
   "resetFilter": "Hapus filter",
   "mapLoading": "Memuat peta…",
   "mapError": "Peta tidak dapat dimuat. Periksa koneksi internetmu.",
@@ -21,11 +22,12 @@
   "hazardsErrorTitle": "Data gempa tidak dapat dimuat",
   "hazardsErrorDescription": "Sumber data BMKG tidak dapat dijangkau. Coba lagi sebentar lagi.",
   "hazardsRetry": "Coba lagi",
-  "noQuakes": "Tidak ada gempa terbaru untuk ditampilkan.",
+  "noQuakesTitle": "Tidak ada gempa terbaru",
+  "noQuakesDescription": "BMKG belum melaporkan gempa baru-baru ini.",
   "mode": {
     "label": "Mode peta",
     "tourism": "Wisata",
-    "hazard": "Bencana"
+    "hazard": "Gempa bumi"
   },
   "severity": {
     "red": "Dampak tinggi",

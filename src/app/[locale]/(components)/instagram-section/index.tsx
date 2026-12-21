@@ -1,11 +1,10 @@
 import { Copy01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
 
 import { Section } from "../_primitives/section";
 import { SectionHeading } from "../_primitives/section-heading";
@@ -31,9 +30,8 @@ const posts = [
   },
 ];
 
-export async function InstagramSection({ locale }: { locale: Locale }) {
-  setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "instagram-section" });
+export async function InstagramSection() {
+  const t = await getTranslations("instagram-section");
 
   return (
     <Section containerClassName="gap-12">

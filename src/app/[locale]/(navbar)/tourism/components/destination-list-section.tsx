@@ -5,10 +5,6 @@ import Image from "next/image";
 import { Section } from "../../../(components)/_primitives/section";
 import { destinationImageSources } from "../tourism-images";
 
-type DestinationListSectionProps = {
-  locale: string;
-};
-
 type Destination = {
   name: string;
   label: string;
@@ -16,10 +12,8 @@ type Destination = {
   description: string;
 };
 
-export async function DestinationListSection({
-  locale,
-}: DestinationListSectionProps) {
-  const t = await getTranslations({ locale, namespace: "tourism" });
+export async function DestinationListSection() {
+  const t = await getTranslations("tourism");
   const destinations = t.raw("destinations.items") as Destination[];
 
   return (

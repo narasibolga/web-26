@@ -1,6 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { SearchRemoveIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 
 import { Badge } from "@/components/ui/badge";
@@ -10,10 +12,11 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
+  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Link, useTypedLocale } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { useUpdateSearchParams } from "@/i18n/search-params";
 import { formatLocaleDate } from "@/lib/datetime";
 import type { ProgramMeta } from "@/lib/programs";
@@ -63,7 +66,7 @@ export function ProgramTagFilter() {
 
 export function ProgramList({ programs }: ProgramListProps) {
   const t = useTranslations("programs");
-  const locale = useTypedLocale();
+  const locale = useLocale();
   const activeTag = useActiveTag();
   const updateSearchParams = useUpdateSearchParams();
 
@@ -77,6 +80,9 @@ export function ProgramList({ programs }: ProgramListProps) {
       {filtered.length === 0 ? (
         <Empty>
           <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <HugeiconsIcon icon={SearchRemoveIcon} />
+            </EmptyMedia>
             <EmptyTitle>{t("tags.empty.title")}</EmptyTitle>
             <EmptyDescription>{t("tags.empty.description")}</EmptyDescription>
           </EmptyHeader>

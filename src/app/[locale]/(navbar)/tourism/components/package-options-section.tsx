@@ -8,8 +8,6 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 
-type PackageOptionsSectionProps = { locale: string };
-
 type TourPackage = {
   name: string;
   duration: string;
@@ -18,10 +16,8 @@ type TourPackage = {
   href: string;
 };
 
-export async function PackageOptionsSection({
-  locale,
-}: PackageOptionsSectionProps) {
-  const t = await getTranslations({ locale, namespace: "tourism" });
+export async function PackageOptionsSection() {
+  const t = await getTranslations("tourism");
   const packages = t.raw("packages.items") as TourPackage[];
 
   return (

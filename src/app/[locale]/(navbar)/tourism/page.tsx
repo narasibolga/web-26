@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import type { Locale } from "@/i18n/routing";
 import { buildLocalePageMetadata, localeStaticParams } from "@/lib/metadata";
 
 import { CafeDirectorySection } from "./components/cafe-directory-section";
@@ -15,7 +16,7 @@ import { TimelineSection } from "./components/timeline-section";
 import { TipsSection } from "./components/tips-section";
 import { UsefulContactsSection } from "./components/useful-contacts-section";
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = { params: Promise<{ locale: Locale }> };
 
 export const generateStaticParams = localeStaticParams;
 
@@ -37,17 +38,17 @@ export default async function TourismPage({ params }: Props) {
 
   return (
     <main>
-      <HeroSection locale={locale} />
-      <IntroSection locale={locale} />
-      <DestinationListSection locale={locale} />
-      <TimelineSection locale={locale} />
-      <PlanningSection locale={locale} />
-      <PackageOptionsSection locale={locale} />
-      <CafeDirectorySection locale={locale} />
-      <GettingAroundSection locale={locale} />
-      <TipsSection locale={locale} />
-      <UsefulContactsSection locale={locale} />
-      <GallerySection locale={locale} />
+      <HeroSection />
+      <IntroSection />
+      <DestinationListSection />
+      <TimelineSection />
+      <PlanningSection />
+      <PackageOptionsSection />
+      <CafeDirectorySection />
+      <GettingAroundSection />
+      <TipsSection />
+      <UsefulContactsSection />
+      <GallerySection />
     </main>
   );
 }

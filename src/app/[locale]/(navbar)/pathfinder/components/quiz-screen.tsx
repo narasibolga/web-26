@@ -6,11 +6,10 @@ import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import { cn } from "cn";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
-import { useTypedLocale } from "@/i18n/navigation";
 import type { QuizQuestion } from "@/lib/pathfinder";
 
 type QuizScreenProps = {
@@ -37,7 +36,7 @@ export function QuizScreen({
   isFirst,
 }: QuizScreenProps) {
   const t = useTranslations("pathfinder");
-  const locale = useTypedLocale();
+  const locale = useLocale();
   const reducedMotion = useReducedMotion();
 
   return (
