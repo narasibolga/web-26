@@ -1,11 +1,13 @@
 import { Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
+
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+
 import { SectionHeading } from "../_primitives/section-heading";
 
 type Props = { locale: Locale };
@@ -36,11 +38,7 @@ export async function ExperienceSection({ locale }: Props) {
             <HugeiconsIcon icon={Moon02Icon} className="size-8" />
             <h3 className="font-serif text-3xl">{t("cards.0.title")}</h3>
             <p>{t("cards.0.description")}</p>
-            <Button
-              className="mt-auto"
-              nativeButton={false}
-              render={<Link href="/tourism" />}
-            >
+            <Button className="mt-auto" render={<Link href="/tourism" />}>
               {t("cards.0.cta")}
             </Button>
           </div>
@@ -52,7 +50,6 @@ export async function ExperienceSection({ locale }: Props) {
             <Button
               className="mt-auto"
               variant="outline-foreground"
-              nativeButton={false}
               render={<Link href="/pathfinder" />}
             >
               {t("cards.1.cta")}

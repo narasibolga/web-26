@@ -42,11 +42,11 @@
   .typeset
     *:not(
       :where(
-          .not-typeset,
-          [data-not-typeset],
-          .not-typeset *,
-          [data-not-typeset] *
-        )
+        .not-typeset,
+        [data-not-typeset],
+        .not-typeset *,
+        [data-not-typeset] *
+      )
     ) {
     /* Paragraphs. */
     &:where(p) {
@@ -444,7 +444,6 @@
 
     /* Forced colors strips the code background, so give it a border. */
     @media (forced-colors: active) {
-      /* biome-ignore lint/style/noDescendingSpecificity: forced-colors override needs to win over inline code styles above */
       &:where(:not(pre) > code) {
         border: 1px solid;
       }
@@ -453,23 +452,23 @@
 
   /* First child adds no space above. Last so it wins ties. */
   .typeset
-  > :where(:first-child):not(
-    :where(
+    > :where(:first-child):not(
+      :where(
         .not-typeset,
         [data-not-typeset],
         .not-typeset *,
         [data-not-typeset] *
       )
-  ),
+    ),
   .typeset
     > :where(:first-child)
     > :where(:first-child):not(
       :where(
-          .not-typeset,
-          [data-not-typeset],
-          .not-typeset *,
-          [data-not-typeset] *
-        )
+        .not-typeset,
+        [data-not-typeset],
+        .not-typeset *,
+        [data-not-typeset] *
+      )
     ),
   .typeset
     :where(
@@ -482,11 +481,11 @@
       figure > picture > img
     ):not(
       :where(
-          .not-typeset,
-          [data-not-typeset],
-          .not-typeset *,
-          [data-not-typeset] *
-        )
+        .not-typeset,
+        [data-not-typeset],
+        .not-typeset *,
+        [data-not-typeset] *
+      )
     ) {
     margin-block-start: 0;
   }

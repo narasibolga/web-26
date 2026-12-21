@@ -4,8 +4,9 @@ import {
   MoneyBag02Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { cn } from "cn";
 import { getTranslations } from "next-intl/server";
-import { cn } from "@/lib/utils";
+
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 import { planningStopImageSources } from "../tourism-images";
@@ -42,7 +43,7 @@ export async function PlanningSection({ locale }: PlanningSectionProps) {
         <SectionHeading id="planning-heading" className="text-balance">
           {t("planning.heading")}
         </SectionHeading>
-        <p className="mt-4 text-pretty text-foreground/75 leading-7 sm:mt-5 sm:text-lg sm:leading-8">
+        <p className="mt-4 leading-7 text-pretty text-foreground/75 sm:mt-5 sm:text-lg sm:leading-8">
           {t("planning.description")}
         </p>
       </div>
@@ -71,14 +72,14 @@ export async function PlanningSection({ locale }: PlanningSectionProps) {
                   {item.name}
                 </dt>
                 <dd className="max-w-sm leading-7 opacity-75">{item.detail}</dd>
-                <dd className="mt-auto w-full border-current/15 border-t pt-4 font-heading text-lg">
+                <dd className="mt-auto w-full border-t border-current/15 pt-4 font-heading text-lg">
                   {item.price}
                 </dd>
               </div>
             ))}
           </dl>
 
-          <p className="mt-6 max-w-lg text-center text-foreground/75 leading-7">
+          <p className="mt-6 max-w-lg text-center leading-7 text-foreground/75">
             {t("cost.summary")}
           </p>
         </section>

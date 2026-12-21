@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { cn } from "cn";
+import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import {
   getMessages,
   getTranslations,
   setRequestLocale,
 } from "next-intl/server";
+import { notFound } from "next/navigation";
+
 import { Providers } from "@/components/providers";
 import { brandon, notoSerif } from "@/lib/fonts";
 import {
@@ -14,12 +16,17 @@ import {
   verifyLocale,
 } from "@/lib/metadata";
 import { OG_LOCALE_MAP, SITE_URL } from "@/lib/site";
-import { cn } from "@/lib/utils";
 import "../globals.css";
 
 type LocaleParams = { params: Promise<{ locale: string }> };
 
 export const generateStaticParams = localeStaticParams;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export async function generateMetadata({
   params,
@@ -74,7 +81,6 @@ export default async function LocaleLayout({
             <script
               type="application/ld+json"
               // JSON-LD built from developer-authored site metadata and i18n translations, not user/request-derived input; no untrusted data reaches the sink.
-              // biome-ignore lint/security/noDangerouslySetInnerHtml: serialised JSON-LD, no user input
               dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
             {children}

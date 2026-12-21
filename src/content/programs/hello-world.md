@@ -25,11 +25,11 @@ at build time into a static HTML page.
 
 ### A table
 
-| Tool       | Role                  |
-| ---------- | --------------------- |
-| gray-matter | Parse frontmatter     |
-| remark      | Markdown → HTML       |
-| remark-gfm  | Tables, task lists    |
+| Tool        | Role               |
+| ----------- | ------------------ |
+| gray-matter | Parse frontmatter  |
+| remark      | Markdown → HTML    |
+| remark-gfm  | Tables, task lists |
 
 ### Inline code and a code block
 

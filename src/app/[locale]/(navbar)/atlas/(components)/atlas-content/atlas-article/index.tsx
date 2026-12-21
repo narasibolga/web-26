@@ -1,18 +1,12 @@
-import { ArrowRight02Icon, FileViewIcon } from "@hugeicons/core-free-icons";
+import { FileViewIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import Image from "next/image";
+
 import { Container } from "@/components/layout/container";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
+
+import { ArticleIntroSection } from "../../../../../(components)/_primitives/article-intro-section";
 import { SectionHeading } from "../../../../../(components)/_primitives/section-heading";
 
 const maps = [
@@ -52,45 +46,20 @@ export async function AtlasArticle() {
 
   return (
     <article>
-      <section className="bg-background text-foreground">
-        <Container className="items-center gap-6 pt-8 text-center">
-          <Breadcrumb
-            aria-label={tNav("accessibility.breadcrumb")}
-            className="mb-8 flex justify-center uppercase"
-          >
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink render={<Link href="/" />}>
-                  {tNav("links.home")}
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator>
-                <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
-              </BreadcrumbSeparator>
-              <BreadcrumbItem>
-                <BreadcrumbPage>{tNav("links.atlas")}</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-
-          <SectionHeading className="max-w-lg">
-            {t("intro.heading")}
-          </SectionHeading>
-          <p className="max-w-md text-muted-foreground text-xs uppercase tracking-wide">
-            {t("intro.subheading")}
-          </p>
-          <div className="mt-6 flex max-w-lg flex-col gap-6 text-left leading-relaxed">
-            <p>{t("intro.paragraphs.0")}</p>
-            <p>{t("intro.paragraphs.1")}</p>
-          </div>
-        </Container>
-      </section>
+      <ArticleIntroSection
+        breadcrumbAriaLabel={tNav("accessibility.breadcrumb")}
+        homeLabel={tNav("links.home")}
+        currentLabel={tNav("links.atlas")}
+        heading={t("intro.heading")}
+        subheading={t("intro.subheading")}
+        paragraphs={[t("intro.paragraphs.0"), t("intro.paragraphs.1")]}
+      />
 
       {maps.map(({ index, image, pdf, className, buttonVariant }) => (
         <section className={className} key={index}>
           <Container className="items-center gap-8 py-24 text-center md:py-32">
             <div className="flex max-w-xl flex-col items-center gap-3">
-              <p className="text-sm uppercase tracking-widest">
+              <p className="text-sm tracking-widest uppercase">
                 {t(`maps.${index}.eyebrow`)}
               </p>
               <SectionHeading>{t(`maps.${index}.title`)}</SectionHeading>
@@ -118,11 +87,15 @@ export async function AtlasArticle() {
               <Button
                 variant={buttonVariant}
                 size="lg"
-                nativeButton={false}
                 render={
-                  // The Button supplies the anchor's rendered text through Base UI's render prop.
-                  // biome-ignore lint/a11y/useAnchorContent: Content is provided by the Button children below.
-                  <a href={pdf} target="_blank" rel="noopener noreferrer" />
+                  // The Button supplies the anchor's rendered text through UI SDK's render prop.
+                  // react-doctor-disable-next-line react-doctor/anchor-has-content
+                  <a
+                    href={pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t("actions.viewPdf")}
+                  />
                 }
               >
                 {t("actions.viewPdf")}

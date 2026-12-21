@@ -3,13 +3,20 @@
 import { Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
-import { Drawer, DrawerContent, DrawerHeader } from "@/components/ui/drawer";
+
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  type SnapPoint,
+} from "@/components/ui/drawer";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { useMediaQuery } from "@/hooks/use-media-query";
 
 type MapNavPanelProps = {
@@ -17,11 +24,11 @@ type MapNavPanelProps = {
   searchQuery: string;
   onSearchChange: (value: string) => void;
   showSearch: boolean;
-  snapPoint: string | number | null;
-  onSnapPointChange: (snapPoint: string | number | null) => void;
+  snapPoint: SnapPoint | null;
+  onSnapPointChange: (snapPoint: SnapPoint) => void;
 };
 
-const SNAP_POINTS = ["110px", 0.5, 1];
+const SNAP_POINTS: SnapPoint[] = ["110px", 0.5, 1];
 
 export function MapNavPanel({
   children,
@@ -48,6 +55,7 @@ export function MapNavPanel({
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             size="icon-xs"
+            data-drawer-no-drag
             aria-label={t("clearSearch")}
             onClick={() => onSearchChange("")}
           >
@@ -65,7 +73,7 @@ export function MapNavPanel({
           {searchInput && (
             <div className="shrink-0 p-4 pb-2">{searchInput}</div>
           )}
-          <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+          <ScrollArea className="min-h-0 flex-1">{children}</ScrollArea>
         </div>
       </div>
     );
@@ -74,11 +82,12 @@ export function MapNavPanel({
   return (
     <Drawer
       defaultOpen
-      onOpenChange={(next, eventDetails) => {
+      onOpenChange={(next, details) => {
         if (!next) {
-          eventDetails.cancel();
+          details.cancel();
         }
       }}
+      dismissible={false}
       swipeDirection="down"
       snapPoints={SNAP_POINTS}
       snapPoint={snapPoint}
@@ -88,6 +97,7 @@ export function MapNavPanel({
     >
       <DrawerContent
         className="border-border bg-background text-foreground"
+        handleLabel={t("resizeDrawer")}
         dragArea={
           searchInput ? (
             <DrawerHeader className="pb-2 text-left">
@@ -98,7 +108,7 @@ export function MapNavPanel({
           )
         }
       >
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
           {children}
         </div>
       </DrawerContent>

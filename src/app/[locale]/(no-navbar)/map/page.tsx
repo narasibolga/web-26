@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
+
 import { locations } from "@/lib/locations";
 import {
   buildLocalePageMetadata,
@@ -8,6 +9,7 @@ import {
   verifyLocale,
 } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
+
 import { MapPageClient } from "./components/map-page-client";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -46,12 +48,11 @@ export default async function MapPage({ params }: Props) {
     : null;
 
   return (
-    <div className="flex h-svh flex-col">
+    <div className="flex h-dvh flex-col overflow-hidden overscroll-none">
       {jsonLd && (
         <script
           type="application/ld+json"
           // JSON-LD built from developer-authored location data and i18n translations, not user/request-derived input; no untrusted data reaches the sink.
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: serialised JSON-LD, no user input
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+
 import { buildLocalePageMetadata, localeStaticParams } from "@/lib/metadata";
+
 import { CafeDirectorySection } from "./components/cafe-directory-section";
 import { DestinationListSection } from "./components/destination-list-section";
 import { GallerySection } from "./components/gallery-section";

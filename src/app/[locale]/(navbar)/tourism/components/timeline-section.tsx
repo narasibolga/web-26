@@ -6,11 +6,13 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations } from "next-intl/server";
+
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 
@@ -95,7 +97,7 @@ export async function TimelineSection({ locale }: TimelineSectionProps) {
       <SectionHeading className="max-w-2xl text-balance">
         {t("timeline.heading")}
       </SectionHeading>
-      <p className="max-w-xl text-pretty text-secondary-foreground/80 leading-7">
+      <p className="max-w-xl leading-7 text-pretty text-secondary-foreground/80">
         {t("timeline.description")}
       </p>
 
@@ -104,14 +106,14 @@ export async function TimelineSection({ locale }: TimelineSectionProps) {
           <section key={period.periodKey}>
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-5">
               <span
-                className="w-full border-secondary-foreground/40 border-t"
+                className="w-full border-t border-secondary-foreground/40"
                 aria-hidden="true"
               />
               <h3 className="font-serif text-2xl italic opacity-70 sm:text-3xl">
                 {t(`timeline.periods.${period.periodKey}`)}
               </h3>
               <span
-                className="w-full border-secondary-foreground/40 border-t"
+                className="w-full border-t border-secondary-foreground/40"
                 aria-hidden="true"
               />
             </div>
@@ -121,7 +123,7 @@ export async function TimelineSection({ locale }: TimelineSectionProps) {
                   key={item.activityKey}
                   className="grid gap-3 border-secondary-foreground/25 py-4 sm:grid-cols-[12rem_1fr_auto] sm:items-center sm:gap-8"
                 >
-                  <time className="font-sans text-sm tracking-widest opacity-70">
+                  <time className="font-sans text-sm tracking-widest tabular-nums opacity-70">
                     {item.time}
                   </time>
                   <p className="font-heading text-base leading-tight sm:text-2xl">

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+
 import { type Locale, routing } from "@/i18n/routing";
+
 import { OG_LOCALE_MAP, SITE_URL } from "./site";
 
 export const SOCIAL_IMAGE = {

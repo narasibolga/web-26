@@ -3,6 +3,7 @@
 import { Loading01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
+
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -11,6 +12,7 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
+
 import type { MapItem } from "../lib/hazard";
 import { LocationCard } from "./location-card";
 
@@ -93,7 +95,7 @@ export function HazardPanel({
 
   if (isPending) {
     return (
-      <div className="flex items-center gap-2 px-4 py-6 font-sans text-muted-foreground text-sm">
+      <div className="flex items-center gap-2 px-4 py-6 font-sans text-sm text-muted-foreground">
         <HugeiconsIcon
           icon={Loading01Icon}
           className="animate-spin"
@@ -126,7 +128,7 @@ export function HazardPanel({
 
   if (hazardItems.length === 0) {
     return (
-      <p className="px-4 py-4 font-sans text-muted-foreground text-sm">
+      <p className="px-4 py-4 font-sans text-sm text-muted-foreground">
         {t("noQuakes")}
       </p>
     );

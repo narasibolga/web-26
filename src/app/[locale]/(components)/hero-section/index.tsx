@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+
 import { Container } from "@/components/layout/container";
 import type { Locale } from "@/i18n/routing";
 
@@ -22,14 +23,14 @@ export async function Hero({ locale }: Props) {
             loop
             playsInline
             preload="auto"
-            className="pointer-events-none h-full w-full select-none object-cover"
+            className="pointer-events-none h-full w-full object-cover select-none"
           >
             <source src="/hero.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-black/40" />
         </div>
 
-        <h1 className="z-10 mt-auto text-center font-serif text-5xl text-shadow-2xs text-white tracking-tighter">
+        <h1 className="z-10 mt-auto text-center font-serif text-5xl tracking-tighter text-white text-shadow-2xs">
           {t("heading")}
         </h1>
       </Container>

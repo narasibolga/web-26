@@ -1,8 +1,10 @@
 import { ExternalLinkIcon, Ticket02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { cn } from "cn";
 import { getTranslations } from "next-intl/server";
+
 import { buttonVariants } from "@/components/ui/button-variants";
-import { cn } from "@/lib/utils";
+
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 
@@ -38,27 +40,27 @@ export async function PackageOptionsSection({
             {t("packages.heading")}
           </SectionHeading>
         </div>
-        <p className="max-w-2xl text-pretty text-background/70 leading-7 md:justify-self-end md:text-lg md:leading-8">
+        <p className="max-w-2xl leading-7 text-pretty text-background/70 md:justify-self-end md:text-lg md:leading-8">
           {t("packages.description")}
         </p>
       </div>
 
-      <div className="border-background/20 border-t">
+      <div className="border-t border-background/20">
         {packages.map((item, index) => (
           <article
             key={`${item.provider}-${item.name}`}
-            className="grid gap-5 border-background/20 border-b py-7 md:grid-cols-[3rem_1.4fr_0.7fr_0.8fr_auto] md:items-center"
+            className="grid gap-5 border-b border-background/20 py-7 md:grid-cols-[3rem_1.4fr_0.7fr_0.8fr_auto] md:items-center"
           >
-            <span className="font-heading text-background/40 text-sm">
+            <span className="font-heading text-sm text-background/40 tabular-nums">
               {String(index + 1).padStart(2, "0")}
             </span>
             <div>
               <h3 className="font-serif text-2xl leading-tight md:text-3xl">
                 {item.name}
               </h3>
-              <p className="mt-1 text-background/60 text-sm">{item.provider}</p>
+              <p className="mt-1 text-sm text-background/60">{item.provider}</p>
             </div>
-            <p className="font-heading text-background/70 text-sm uppercase">
+            <p className="font-heading text-sm text-background/70 uppercase">
               {item.duration}
             </p>
             <p className="font-heading text-lg">{item.price}</p>
@@ -78,7 +80,7 @@ export async function PackageOptionsSection({
         ))}
       </div>
 
-      <p className="max-w-3xl text-background/55 text-sm leading-6">
+      <p className="max-w-3xl text-sm leading-6 text-background/55">
         {t("packages.disclaimer")}
       </p>
     </Section>

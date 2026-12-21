@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+
 import {
   buildLocalePageMetadata,
   localeStaticParams,
   verifyLocale,
 } from "@/lib/metadata";
+
 import { AdventureSection } from "../(components)/adventure-section";
 import { CheckboardSection } from "../(components)/checkboard-section";
 import { ExperienceSection } from "../(components)/experience-section";

@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -35,7 +36,6 @@ export default async function NotFound() {
               const outer = i % 3 === 0 ? 68 : 74;
               return (
                 <line
-                  // biome-ignore lint/suspicious/noArrayIndexKey: static fixed-length array, index is stable identity
                   key={i}
                   x1={100 + Math.cos(angle) * inner}
                   y1={100 + Math.sin(angle) * inner}
@@ -116,7 +116,7 @@ export default async function NotFound() {
         </svg>
       </div>
 
-      <h1 className="font-serif text-5xl text-foreground leading-tight tracking-tight">
+      <h1 className="font-serif text-5xl leading-tight tracking-tight text-foreground">
         {t("heading")}
       </h1>
 
@@ -124,13 +124,13 @@ export default async function NotFound() {
 
       <Button
         variant="secondary"
-        className="mt-6 rounded-full border-0 px-8 font-medium text-sm tracking-wide"
+        render={<Link href="/" />}
+        className="mt-6 rounded-full border-0 px-8 text-sm font-medium tracking-wide"
       >
-        <Link href="/">{t("backHome")}</Link>
+        {t("backHome")}
       </Button>
 
       <style
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: we need styles
         dangerouslySetInnerHTML={{
           __html: `
         @keyframes compass-ring-spin {
@@ -155,6 +155,13 @@ export default async function NotFound() {
         }
         .compass-float {
           animation: compass-float 4s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .compass-ring,
+          .compass-needle,
+          .compass-float {
+            animation: none;
+          }
         }
       `,
         }}

@@ -16,6 +16,7 @@ import type { Variants } from "motion/react";
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useTranslations } from "next-intl";
+
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type {
@@ -23,6 +24,7 @@ import type {
   ResolvedArchetype,
   ScoredLocation,
 } from "@/lib/pathfinder";
+
 import { PathfinderLocationCard } from "./location-card";
 
 const archetypeIcons: Record<ArchetypeCode, IconSvgElement> = {
@@ -42,44 +44,39 @@ type ResultScreenProps = {
   onRetake: () => void;
 };
 
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
 const itemVariants: Variants = {
   hidden: { opacity: 0, y: 8 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.35, ease: "easeOut" },
+    transition: { duration: 0.25, ease: EASE_OUT },
   },
 };
-
-const blockVariants = (stagger: number): Variants => ({
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: stagger },
-  },
-});
 
 const rootVariants: Variants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.12 },
+    transition: { staggerChildren: 0.04 },
   },
 };
 
 const sectionVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: "easeOut", staggerChildren: 0.08 },
+    transition: { duration: 0.28, ease: EASE_OUT },
   },
 };
 
 const asideVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: "easeOut", staggerChildren: 0.06 },
+    transition: { duration: 0.28, ease: EASE_OUT },
   },
 };
 
@@ -88,7 +85,7 @@ const retakeVariants: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut" },
+    transition: { duration: 0.25, ease: EASE_OUT },
   },
 };
 
@@ -116,7 +113,7 @@ export function ResultScreen({
       <HugeiconsIcon
         icon={archetypeIcons[resolved.code]}
         aria-hidden
-        className="-right-12 pointer-events-none absolute top-0 size-[420px] rotate-12 select-none text-foreground/[0.04]"
+        className="pointer-events-none absolute top-0 -right-12 size-[420px] rotate-12 text-foreground/[0.04] select-none"
       />
       <m.header variants={retakeVariants} className="flex justify-center">
         <Button
@@ -130,66 +127,37 @@ export function ResultScreen({
         </Button>
       </m.header>
 
-      <m.section
-        initial={initial}
-        animate="visible"
-        variants={sectionVariants}
-        className="flex flex-col gap-6"
-      >
-        <m.div variants={blockVariants(0.04)} className="flex flex-col gap-4">
-          <m.p
-            variants={itemVariants}
-            className="inline-flex w-fit items-center justify-center bg-primary px-4 py-2 text-primary-foreground text-xl md:text-2xl"
-          >
+      <m.section variants={sectionVariants} className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
+          <p className="inline-flex w-fit items-center justify-center bg-primary px-4 py-2 text-xl text-primary-foreground md:text-2xl">
             {resolved.code}
-          </m.p>
-          <m.h2
-            variants={itemVariants}
-            className="font-heading text-4xl text-foreground"
-          >
-            {name}
-          </m.h2>
-          <m.p
-            variants={itemVariants}
-            className="max-w-xl font-sans text-base text-foreground/70 leading-relaxed md:text-lg"
-          >
+          </p>
+          <h2 className="font-heading text-4xl text-foreground">{name}</h2>
+          <p className="max-w-xl font-sans text-base leading-relaxed text-foreground/70 md:text-lg">
             {blurb}
-          </m.p>
-        </m.div>
+          </p>
+        </div>
 
-        <m.div variants={blockVariants(0.05)} className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
           {traits.map((trait) => (
-            <m.span key={trait} variants={itemVariants}>
-              <Badge variant="outline" className="lowercase">
-                {trait}
-              </Badge>
-            </m.span>
+            <Badge key={trait} variant="outline" className="lowercase">
+              {trait}
+            </Badge>
           ))}
-        </m.div>
+        </div>
       </m.section>
 
-      <m.section
-        initial={initial}
-        animate="visible"
-        variants={asideVariants}
-        className="flex flex-col gap-4"
-      >
-        <m.h3
-          variants={itemVariants}
-          className="font-sans text-foreground/60 text-sm"
-        >
+      <m.section variants={asideVariants} className="flex flex-col gap-4">
+        <h3 className="font-sans text-sm text-foreground/60">
           {t("yourPicks")}
-        </m.h3>
-        <m.ul
-          variants={blockVariants(0.06)}
-          className="grid grid-cols-1 gap-4 md:grid-cols-4"
-        >
+        </h3>
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-4">
           {results.map((result) => (
             <m.li key={result.locationId} variants={itemVariants}>
               <PathfinderLocationCard result={result} />
             </m.li>
           ))}
-        </m.ul>
+        </ul>
       </m.section>
     </m.div>
   );

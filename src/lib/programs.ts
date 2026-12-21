@@ -1,6 +1,7 @@
 import "server-only";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+
 import matter from "gray-matter";
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
@@ -12,7 +13,7 @@ function programsDir(): string {
   return join(process.cwd(), "src", "content", "programs");
 }
 
-export type ProgramFrontmatter = {
+type ProgramFrontmatter = {
   title: string;
   date: string;
   summary: string;

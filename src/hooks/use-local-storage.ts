@@ -17,13 +17,14 @@ export function useLocalStorage<T>(
         valueRef.current = parsed;
         // post-mount hydration from localStorage; value cannot exist during SSR render.
         // react-doctor-disable-next-line react-hooks-js/set-state-in-effect
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setStoredValue(parsed);
       }
     } catch (error) {
       console.error(`useLocalStorage: failed to read "${key}"`, error);
     }
     // hydration flag must flip after the read attempt; cannot be derived during SSR render.
-    // react-doctor-disable-next-line react-hooks-js/set-state-in-effect
+    // react-doctor-disable-next-line react-hooks-js/set-state-in-effect, react-doctor/no-adjust-state-on-prop-change
     setHydrated(true);
   }, [key]);
 

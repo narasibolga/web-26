@@ -15,7 +15,9 @@ import {
   Source,
   TerrainControl,
 } from "react-map-gl/maplibre";
+
 import { BAY_CENTER, categoryColor, categoryIcon } from "@/lib/locations";
+
 import {
   hazardColor,
   hazardIcon,
@@ -245,19 +247,19 @@ export function MapView({
             <button
               type="button"
               style={{ backgroundColor: color }}
-              className={`flex cursor-pointer items-center justify-center rounded-full text-background ring-1 ring-background transition-all duration-200 ease-out motion-reduce:transition-none ${
+              className={`flex size-8 cursor-pointer items-center justify-center rounded-full text-background ring-1 ring-background transition-transform duration-150 ease-out motion-reduce:transition-none ${
                 isActive
-                  ? "h-8 w-8 ring-2 ring-background"
-                  : "h-6 w-6 hover:h-7 hover:ring-2"
+                  ? "scale-100 ring-2 ring-background"
+                  : "scale-75 hover:scale-[0.875] hover:ring-2"
               }`}
               aria-label={item.label[locale]}
             >
-              <HugeiconsIcon icon={icon} size={isActive ? 18 : 14} />
+              <HugeiconsIcon icon={icon} size={16} />
               <span
                 aria-hidden="true"
                 style={{ borderColor: color }}
-                className={`absolute rounded-full border motion-reduce:hidden ${
-                  isActive ? "h-11 w-11 animate-ping" : "h-0 w-0"
+                className={`pointer-events-none absolute size-11 rounded-full border motion-reduce:hidden ${
+                  isActive ? "animate-ping" : "hidden"
                 }`}
               />
             </button>
@@ -277,20 +279,20 @@ export function MapView({
         >
           {mode === "hazard" && selected.quake ? (
             <>
-              <p className="font-bold font-sans text-foreground text-sm uppercase leading-snug">
+              <p className="font-sans text-sm leading-snug font-bold text-foreground uppercase tabular-nums">
                 M{selected.quake.magnitude.toFixed(1)}
               </p>
-              <p className="font-sans text-muted-foreground text-xs uppercase">
+              <p className="font-sans text-xs wrap-break-word text-muted-foreground uppercase">
                 {selected.quake.region}
               </p>
             </>
           ) : (
             <>
-              <p className="font-bold font-sans text-foreground text-sm uppercase leading-snug">
+              <p className="font-sans text-sm leading-snug font-bold wrap-break-word text-foreground uppercase">
                 {selected.label[locale]}
               </p>
               {selected.category && (
-                <p className="font-sans text-muted-foreground text-xs uppercase">
+                <p className="font-sans text-xs text-muted-foreground uppercase">
                   {t(`kategori.${selected.category}`)}
                 </p>
               )}

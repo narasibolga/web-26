@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+
 import { HistoryArticle } from "./history-article";
 import { HistoryHeroSection } from "./history-hero-section";
 

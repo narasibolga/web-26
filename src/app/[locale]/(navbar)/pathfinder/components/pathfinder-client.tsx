@@ -3,6 +3,7 @@
 import { Loading01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import {
   matchArchetype,
@@ -10,6 +11,7 @@ import {
   rankLocations,
   tallyScores,
 } from "@/lib/pathfinder";
+
 import { ConfirmScreen } from "./confirm-screen";
 import { IntroScreen } from "./intro-screen";
 import { QuizScreen } from "./quiz-screen";
@@ -37,6 +39,7 @@ export function PathfinderClient() {
     if (hydrated && storedResult) {
       // post-mount hydration from localStorage; value cannot exist during SSR render.
       // react-doctor-disable-next-line react-hooks-js/set-state-in-effect
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSelections(storedResult.selections);
       // post-mount stage transition tied to the hydrated stored result.
       // react-doctor-disable-next-line react-hooks-js/set-state-in-effect
@@ -96,7 +99,7 @@ export function PathfinderClient() {
 
   if (!hydrated) {
     return (
-      <div className="flex min-h-[80vh] w-full flex-col items-center justify-center gap-2 text-muted-foreground">
+      <div className="flex min-h-[80svh] w-full flex-col items-center justify-center gap-2 text-muted-foreground">
         <HugeiconsIcon icon={Loading01Icon} className="animate-spin" />
       </div>
     );

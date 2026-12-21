@@ -1,10 +1,11 @@
 import { HugeiconsIcon } from "@hugeicons/react";
+import { cn } from "cn";
+
 import {
   categoryColor,
   categoryIcon,
   type LocationCategory,
 } from "@/lib/locations";
-import { cn } from "@/lib/utils";
 
 type LocationImagePlaceholderProps = {
   category: LocationCategory;

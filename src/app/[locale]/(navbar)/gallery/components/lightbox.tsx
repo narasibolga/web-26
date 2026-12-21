@@ -6,16 +6,24 @@ import {
   Cancel01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { AnimatePresence, useReducedMotion } from "motion/react";
+import { useShortcut } from "@ui-sdk/react/shortcuts";
+import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { useRef } from "react";
+
 import { Button } from "@/components/ui/button";
 import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  galleryImagePath,
   type GalleryPhoto,
   type GalleryWeekKey,
-  galleryImagePath,
 } from "@/lib/gallery";
 
 type LightboxProps = {
@@ -35,11 +43,12 @@ export function Lightbox({
 }: LightboxProps) {
   const t = useTranslations("gallery.lightbox");
   const reducedMotion = useReducedMotion();
-  const closeBtnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLElement | null>(null);
 
   const isOpen = index !== null && index >= 0 && index < photos.length;
+  const currentPhoto = isOpen && index !== null ? photos[index] : null;
+  const currentSrc =
+    isOpen && currentPhoto ? galleryImagePath(weekKey, currentPhoto.id) : null;
 
   const goPrev = () => {
     if (index === null || photos.length === 0) return;
@@ -51,90 +60,41 @@ export function Lightbox({
     onIndexChange((index + 1) % photos.length);
   };
 
-  // Keyboard nav
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        onClose();
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        if (index === null || photos.length === 0) return;
-        onIndexChange((index - 1 + photos.length) % photos.length);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        if (index === null || photos.length === 0) return;
-        onIndexChange((index + 1) % photos.length);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen, onClose, index, photos.length, onIndexChange]);
+  useShortcut("ArrowLeft", goPrev, {
+    when: () => isOpen && photos.length > 1,
+    layer: panelRef,
+  });
 
-  // Scroll lock + focus management
-  useEffect(() => {
-    if (!isOpen) return;
-
-    triggerRef.current = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeBtnRef.current?.focus();
-
-    const panel = panelRef.current;
-    const handleTab = (e: KeyboardEvent) => {
-      if (e.key !== "Tab" || !panel) return;
-      const focusables = panel.querySelectorAll<HTMLElement>(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-      );
-      if (focusables.length === 0) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    window.addEventListener("keydown", handleTab);
-
-    return () => {
-      window.removeEventListener("keydown", handleTab);
-      document.body.style.overflow = prevOverflow;
-      triggerRef.current?.focus();
-    };
-  }, [isOpen]);
-
-  const currentPhoto = isOpen && index !== null ? photos[index] : null;
-  const currentSrc =
-    isOpen && currentPhoto ? galleryImagePath(weekKey, currentPhoto.id) : null;
+  useShortcut("ArrowRight", goNext, {
+    when: () => isOpen && photos.length > 1,
+    layer: panelRef,
+  });
 
   return (
-    <AnimatePresence>
-      {isOpen && currentPhoto && currentSrc && (
-        <m.div
-          key="lightbox-overlay"
-          initial={reducedMotion ? undefined : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={reducedMotion ? undefined : { opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) onClose();
-          }}
-        >
+    <Dialog
+      open={isOpen}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+    >
+      <DialogContent
+        fullscreen
+        showCloseButton={false}
+        className="items-center justify-center bg-black/90 pt-[calc(env(safe-area-inset-top)+1rem)] pr-[calc(env(safe-area-inset-right)+1rem)] pb-[calc(env(safe-area-inset-bottom)+1rem)] pl-[calc(env(safe-area-inset-left)+1rem)]"
+      >
+        {currentPhoto && currentSrc && (
           <div
             ref={panelRef}
             className="relative flex h-full w-full items-center justify-center"
           >
+            <DialogTitle className="sr-only">{currentPhoto.alt}</DialogTitle>
+
             <m.div
               key={currentSrc}
               onContextMenu={(e) => e.preventDefault()}
-              initial={reducedMotion ? undefined : { opacity: 0, scale: 0.98 }}
+              initial={reducedMotion ? undefined : { opacity: 0, scale: 0.985 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
               className="relative h-full w-full max-w-5xl select-none"
               style={{ aspectRatio: currentPhoto.aspect }}
             >
@@ -144,21 +104,23 @@ export function Lightbox({
                 fill
                 sizes="100vw"
                 draggable={false}
-                className="pointer-events-none select-none object-contain"
+                className="pointer-events-none object-contain select-none"
                 priority
               />
             </m.div>
 
-            <Button
-              ref={closeBtnRef}
-              variant="outline"
-              size="icon-lg"
-              onClick={onClose}
-              aria-label={t("close")}
-              className="absolute top-2 right-2 z-10 rounded-none"
+            <DialogClose
+              render={
+                <Button
+                  variant="outline"
+                  size="icon-lg"
+                  aria-label={t("close")}
+                  className="absolute top-2 right-2 z-10 rounded-none"
+                />
+              }
             >
               <HugeiconsIcon icon={Cancel01Icon} className="size-5" />
-            </Button>
+            </DialogClose>
 
             {photos.length > 1 && (
               <>
@@ -167,7 +129,7 @@ export function Lightbox({
                   size="icon-lg"
                   onClick={goPrev}
                   aria-label={t("previous")}
-                  className="-translate-y-1/2 absolute top-1/2 left-2 z-10 rounded-none"
+                  className="absolute top-1/2 left-2 z-10 -translate-y-1/2 rounded-none"
                 >
                   <HugeiconsIcon icon={ArrowLeft01Icon} className="size-6" />
                 </Button>
@@ -176,15 +138,15 @@ export function Lightbox({
                   size="icon-lg"
                   onClick={goNext}
                   aria-label={t("next")}
-                  className="-translate-y-1/2 absolute top-1/2 right-2 z-10 rounded-none"
+                  className="absolute top-1/2 right-2 z-10 -translate-y-1/2 rounded-none"
                 >
                   <HugeiconsIcon icon={ArrowRight01Icon} className="size-6" />
                 </Button>
               </>
             )}
           </div>
-        </m.div>
-      )}
-    </AnimatePresence>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -2,8 +2,10 @@
 
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
+
 import { formatLocaleDate } from "@/lib/datetime";
 import { categoryColor, categoryIcon } from "@/lib/locations";
+
 import { hazardColor, hazardIcon, type MapItem } from "../lib/hazard";
 
 type LocationCardProps = {
@@ -44,7 +46,7 @@ export function LocationCard({
       aria-pressed={selected}
       aria-label={item.label[locale]}
       onClick={() => onSelect(item.id)}
-      className={`group relative w-full py-3 pr-3 pl-4 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary ${
+      className={`group relative w-full py-3 pr-3 pl-4 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary ${
         selected ? "bg-muted" : "bg-background hover:bg-muted/50"
       }`}
     >
@@ -57,11 +59,11 @@ export function LocationCard({
           <HugeiconsIcon icon={icon} size={22} />
         </span>
         <span className="flex min-w-0 flex-col">
-          <span className="text-base text-foreground leading-snug">
+          <span className="line-clamp-2 text-base leading-snug wrap-break-word text-foreground tabular-nums">
             {label}
           </span>
           {isHazard && item.quake ? (
-            <span className="flex items-center gap-1.5 font-sans text-muted-foreground text-xs uppercase">
+            <span className="flex items-center gap-1.5 font-sans text-xs text-muted-foreground uppercase">
               <span
                 aria-hidden="true"
                 className="h-1.5 w-1.5 rounded-[1px]"
@@ -75,7 +77,7 @@ export function LocationCard({
             </span>
           ) : (
             item.category && (
-              <span className="font-sans text-muted-foreground text-sm">
+              <span className="font-sans text-sm text-muted-foreground">
                 {t(`kategori.${item.category}`)}
               </span>
             )

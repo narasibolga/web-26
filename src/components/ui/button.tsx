@@ -1,6 +1,7 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button";
+import { Button as ButtonPrimitive } from "@ui-sdk/react/button";
+import { cn } from "cn";
+import type * as React from "react";
 
-import { cn } from "@/lib/utils";
 import { type ButtonVariants, buttonVariants } from "./button-variants";
 
 function Button({
@@ -8,10 +9,9 @@ function Button({
   variant = "default",
   size = "default",
   ...props
-}: ButtonPrimitive.Props & ButtonVariants) {
+}: React.ComponentProps<typeof ButtonPrimitive> & ButtonVariants) {
   return (
     <ButtonPrimitive
-      data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />

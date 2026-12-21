@@ -8,7 +8,9 @@
     "indonesian": "Indonesian"
   },
   "accessibility": {
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "closeMenu": "Close menu",
+    "language": "Language"
   },
   "links": {
     "home": "Home",

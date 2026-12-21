@@ -3,12 +3,20 @@
 import { Home01Icon, Loading01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useQuery } from "@tanstack/react-query";
+import { cn } from "cn";
+import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-import { Badge } from "@/components/ui/badge";
+
 import { Button } from "@/components/ui/button";
+import type { SnapPoint } from "@/components/ui/drawer";
+import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Link, useTypedLocale } from "@/i18n/navigation";
 import { useUpdateSearchParams } from "@/i18n/search-params";
 import type { Earthquake } from "@/lib/bmkg";
@@ -19,7 +27,7 @@ import {
   type LocationCategory,
   locations,
 } from "@/lib/locations";
-import { cn } from "@/lib/utils";
+
 import {
   type MapMode,
   normalizeLocations,
@@ -47,7 +55,7 @@ export function MapPageClient() {
   >(new Set());
   const [mode, setMode] = useState<MapMode>("tourism");
   const [searchQuery, setSearchQuery] = useState("");
-  const [navSnapPoint, setNavSnapPoint] = useState<string | number | null>(
+  const [navSnapPoint, setNavSnapPoint] = useState<SnapPoint | null>(
     COLLAPSED_SNAP_POINT,
   );
 
@@ -56,10 +64,15 @@ export function MapPageClient() {
     queryFn: async () => {
       const res = await fetch("/api/bmkg/hazards");
       if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        throw new Error(
-          `bmkg upstream ${res.status}: ${body?.error ?? "unknown"}`,
-        );
+        const body: unknown = await res.json().catch(() => null);
+        const errorMessage =
+          typeof body === "object" &&
+          body !== null &&
+          "error" in body &&
+          typeof body.error === "string"
+            ? body.error
+            : "unknown";
+        throw new Error(`bmkg upstream ${res.status}: ${errorMessage}`);
       }
       return (await res.json()) as { earthquakes: Earthquake[] };
     },
@@ -86,13 +99,8 @@ export function MapPageClient() {
     setSearchQuery("");
   };
 
-  const toggleCategory = (cat: LocationCategory) => {
-    setActiveCategories((prev) => {
-      const next = new Set(prev);
-      if (next.has(cat)) next.delete(cat);
-      else next.add(cat);
-      return next;
-    });
+  const setCategories = (next: LocationCategory[]) => {
+    setActiveCategories(new Set(next));
   };
 
   const resetCategories = () => setActiveCategories(new Set());
@@ -131,11 +139,11 @@ export function MapPageClient() {
         locale={locale}
       />
 
-      <div className="pointer-events-none absolute inset-x-4 top-4 z-30 flex items-center gap-2">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center gap-2 pt-[calc(env(safe-area-inset-top)+1rem)] pr-[calc(env(safe-area-inset-right)+1rem)] pl-[calc(env(safe-area-inset-left)+1rem)]">
         <BackHomeButton />
         <FilterBar
           activeCategories={activeCategories}
-          onToggleCategory={toggleCategory}
+          onChangeCategories={setCategories}
         />
       </div>
 
@@ -193,7 +201,6 @@ function BackHomeButton() {
       size="icon"
       aria-label={t("backHome")}
       render={<Link href="/" />}
-      nativeButton={false}
       className="pointer-events-auto size-10 shrink-0 rounded-full bg-background text-foreground shadow-md"
     >
       <HugeiconsIcon icon={Home01Icon} size={18} />
@@ -203,29 +210,28 @@ function BackHomeButton() {
 
 type FilterBarProps = {
   activeCategories: Set<LocationCategory>;
-  onToggleCategory: (cat: LocationCategory) => void;
+  onChangeCategories: (categories: LocationCategory[]) => void;
 };
 
-function FilterBar({ activeCategories, onToggleCategory }: FilterBarProps) {
+function FilterBar({ activeCategories, onChangeCategories }: FilterBarProps) {
   const t = useTranslations("map");
   return (
-    <div className="pointer-events-auto flex gap-1 overflow-x-auto p-1 lg:ml-auto lg:flex-none">
+    <ToggleGroup
+      multiple
+      spacing={1}
+      value={Array.from(activeCategories)}
+      onValueChange={onChangeCategories}
+      className="pointer-events-auto touch-pan-x overflow-x-auto overscroll-x-contain p-1 lg:ml-auto lg:flex-none"
+    >
       {categoryOrder.map((cat) => {
         const isActive = activeCategories.has(cat);
         return (
-          <Badge
+          <ToggleGroupItem
             key={cat}
-            variant="outline"
-            render={
-              <button
-                type="button"
-                aria-pressed={isActive}
-                aria-label={t(`kategori.${cat}`)}
-                onClick={() => onToggleCategory(cat)}
-              />
-            }
+            value={cat}
+            aria-label={t(`kategori.${cat}`)}
             className={cn(
-              "h-7 shrink-0 gap-1 rounded-full border-border bg-background px-2 text-foreground uppercase shadow-sm",
+              "h-9 shrink-0 gap-1 rounded-full border border-border bg-background px-2.5 text-xs font-medium text-foreground uppercase shadow-sm hover:bg-muted aria-pressed:bg-background sm:h-7 sm:px-2",
               isActive && "ring-1",
             )}
             style={
@@ -244,10 +250,10 @@ function FilterBar({ activeCategories, onToggleCategory }: FilterBarProps) {
               <HugeiconsIcon icon={categoryIcon[cat]} size={10} />
             </span>
             {t(`kategori.${cat}`)}
-          </Badge>
+          </ToggleGroupItem>
         );
       })}
-    </div>
+    </ToggleGroup>
   );
 }
 
@@ -259,34 +265,19 @@ type ModeSwitchProps = {
 function ModeSwitch({ mode, onSwitch }: ModeSwitchProps) {
   const t = useTranslations("map");
   return (
-    <div className="max-lg:-translate-x-1/2 absolute z-30 max-lg:top-16 max-lg:left-1/2 lg:right-4 lg:bottom-4">
-      <div className="flex gap-1 rounded-full border border-border bg-background p-1 shadow-md">
-        {(["tourism", "hazard"] as const).map((m) => {
-          const isActive = m === mode;
-          return (
-            <Badge
-              key={m}
-              variant="outline"
-              render={
-                <button
-                  type="button"
-                  aria-pressed={isActive}
-                  aria-label={t(`mode.${m}`)}
-                  onClick={() => onSwitch(m)}
-                />
-              }
-              className={cn(
-                "h-9 rounded-full border-none px-4 font-medium text-sm uppercase",
-                isActive
-                  ? "bg-foreground text-background"
-                  : "text-foreground hover:bg-muted",
-              )}
-            >
-              {t(`mode.${m}`)}
-            </Badge>
-          );
-        })}
-      </div>
+    <div className="absolute z-30 max-lg:top-[calc(env(safe-area-inset-top)+4rem)] max-lg:left-1/2 max-lg:-translate-x-1/2 lg:right-[calc(env(safe-area-inset-right)+1rem)] lg:bottom-[calc(env(safe-area-inset-bottom)+1rem)]">
+      <SegmentedControl
+        value={mode}
+        onValueChange={(value) => onSwitch(value as MapMode)}
+        aria-label={t("mode.label")}
+      >
+        <SegmentedControlIndicator />
+        {(["tourism", "hazard"] as const).map((m) => (
+          <SegmentedControlItem key={m} value={m}>
+            {t(`mode.${m}`)}
+          </SegmentedControlItem>
+        ))}
+      </SegmentedControl>
     </div>
   );
 }
@@ -296,7 +287,7 @@ function MapLoading() {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-muted text-muted-foreground">
       <HugeiconsIcon icon={Loading01Icon} className="animate-spin" />
-      <p className="font-sans text-muted-foreground text-sm uppercase">
+      <p className="font-sans text-sm text-muted-foreground uppercase">
         {t("mapLoading")}
       </p>
     </div>

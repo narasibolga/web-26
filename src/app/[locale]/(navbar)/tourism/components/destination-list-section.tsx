@@ -1,6 +1,7 @@
-import Image from "next/image";
+import { cn } from "cn";
 import { getTranslations } from "next-intl/server";
-import { cn } from "@/lib/utils";
+import Image from "next/image";
+
 import { Section } from "../../../(components)/_primitives/section";
 import { destinationImageSources } from "../tourism-images";
 
@@ -26,11 +27,11 @@ export async function DestinationListSection({
       {destinations.map((destination, index) => (
         <article
           key={destination.name}
-          className="grid min-h-[50vh] md:grid-cols-2"
+          className="grid min-h-[50svh] md:grid-cols-2"
         >
           <div
             className={cn(
-              "relative min-h-[50vh]",
+              "relative min-h-[50svh]",
               index % 2 === 1 && "md:order-2",
             )}
           >
@@ -38,7 +39,7 @@ export async function DestinationListSection({
               src={destinationImageSources[index]}
               alt={destination.alt}
               fill
-              sizes="100%"
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"
             />
           </div>
@@ -51,7 +52,7 @@ export async function DestinationListSection({
                 : "bg-secondary text-secondary-foreground",
             )}
           >
-            <p className={cn("text-primary-foreground text-sm uppercase")}>
+            <p className={cn("text-sm text-primary-foreground uppercase")}>
               {destination.label}
             </p>
             <h3 className="font-serif text-4xl tracking-tighter md:text-5xl">

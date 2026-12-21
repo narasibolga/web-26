@@ -1,6 +1,7 @@
 import { Bus01Icon, Car01Icon, Taxi02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations } from "next-intl/server";
+
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 
@@ -29,7 +30,7 @@ export async function GettingAroundSection({
         <SectionHeading className="text-balance">
           {t("transport.heading")}
         </SectionHeading>
-        <p className="mt-4 text-pretty text-foreground/70 leading-7 sm:text-lg">
+        <p className="mt-4 leading-7 text-pretty text-foreground/70 sm:text-lg">
           {t("transport.description")}
         </p>
       </div>
@@ -56,7 +57,7 @@ export async function GettingAroundSection({
                 value={item.payment}
               />
             </dl>
-            <p className="mt-auto border-border border-t pt-5 text-foreground/60 text-sm leading-6">
+            <p className="mt-auto border-t border-border pt-5 text-sm leading-6 text-foreground/60">
               {item.note}
             </p>
           </article>
@@ -69,7 +70,7 @@ export async function GettingAroundSection({
 function TransportDetail({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-muted-foreground text-xs uppercase">{label}</dt>
+      <dt className="text-xs text-muted-foreground uppercase">{label}</dt>
       <dd className="mt-1 font-heading leading-6">{value}</dd>
     </div>
   );

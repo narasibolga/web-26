@@ -5,6 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useTranslations } from "next-intl";
+
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 
@@ -17,11 +18,11 @@ export function IntroScreen({ onStart }: IntroScreenProps) {
   const reducedMotion = useReducedMotion();
 
   return (
-    <Container className="min-h-[80vh] items-center gap-4">
+    <Container className="min-h-[80svh] items-center gap-4">
       <m.div
-        initial={reducedMotion ? undefined : { y: 24, opacity: 0 }}
+        initial={reducedMotion ? undefined : { y: 16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         className="flex w-full flex-col items-center gap-4"
       >
         <h2 className="text-center font-heading text-3xl text-foreground italic md:text-4xl">

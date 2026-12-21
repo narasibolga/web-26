@@ -5,6 +5,7 @@
   "noLocations": "No other points yet.",
   "searchPlaceholder": "Search locations...",
   "clearSearch": "Clear search",
+  "resizeDrawer": "Resize panel",
   "noMatchesTitle": "No matches",
   "noMatchesDescription": "Clear the filters to see all locations.",
   "resetFilter": "Reset filter",
@@ -22,6 +23,7 @@
   "hazardsRetry": "Retry",
   "noQuakes": "No recent earthquakes to show.",
   "mode": {
+    "label": "Map mode",
     "tourism": "Tourism",
     "hazard": "Disasters"
   },

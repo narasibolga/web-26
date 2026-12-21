@@ -8,7 +8,7 @@ export type GalleryPhoto = {
 
 export type GalleryWeekKey = `week-${number}`;
 
-export type GalleryWeeks = Record<GalleryWeekKey, GalleryPhoto[]>;
+type GalleryWeeks = Record<GalleryWeekKey, GalleryPhoto[]>;
 
 const weekKey = (n: number): GalleryWeekKey => `week-${n}`;
 

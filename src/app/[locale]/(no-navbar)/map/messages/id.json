@@ -5,6 +5,7 @@
   "noLocations": "Belum ada titik lain.",
   "searchPlaceholder": "Cari lokasi...",
   "clearSearch": "Hapus pencarian",
+  "resizeDrawer": "Ubah ukuran panel",
   "noMatchesTitle": "Tidak ada hasil",
   "noMatchesDescription": "Hapus filter untuk melihat semua lokasi.",
   "resetFilter": "Atur ulang filter",
@@ -22,6 +23,7 @@
   "hazardsRetry": "Coba lagi",
   "noQuakes": "Tidak ada gempa terbaru untuk ditampilkan.",
   "mode": {
+    "label": "Mode peta",
     "tourism": "Wisata",
     "hazard": "Bencana"
   },

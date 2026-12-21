@@ -1,0 +1,23 @@
+[lint]
+typeAware = true
+ignorePatterns = [".next/", "dist/", "build/"]
+
+[lint.categories]
+correctness = "error"
+
+[lint.rules]
+# Preserve previous Biome setting: a11y.useSemanticElements = "off"
+"jsx-a11y/prefer-tag-over-role" = "off"
+
+[[lint.overrides]]
+files = ["**/*.test.ts", "**/*.test.tsx"]
+[lint.overrides.rules]
+# Test files are excluded from tsconfig.json, so bun:test globals resolve as any
+"@typescript-eslint/no-unsafe-call" = "off"
+"@typescript-eslint/no-unsafe-member-access" = "off"
+"@typescript-eslint/no-unsafe-assignment" = "off"
+
+[fmt]
+sortImports = true
+sortTailwindcss = { stylesheet = "./src/app/globals.css" }
+ignorePatterns = [".next/", "dist/", "build/"]

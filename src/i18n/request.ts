@@ -1,6 +1,8 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
+
 import { getRequestConfig } from "next-intl/server";
+
 import { type Locale, routing } from "./routing";
 
 type MessageTree = Record<string, unknown>;
@@ -16,6 +18,7 @@ async function loadMessagesForLocale(locale: string): Promise<MessageTree> {
       } catch (e) {
         throw new Error(
           `i18n: invalid JSON in ${relative(srcDir, path)}: ${(e as Error).message}`,
+          { cause: e },
         );
       }
     }),

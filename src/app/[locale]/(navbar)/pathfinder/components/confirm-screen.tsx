@@ -6,6 +6,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
+
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 
@@ -18,7 +19,7 @@ export function ConfirmScreen({ onBack, onSubmit }: ConfirmScreenProps) {
   const t = useTranslations("pathfinder");
 
   return (
-    <Container className="min-h-[80vh] items-center gap-4">
+    <Container className="min-h-[80svh] items-center gap-4">
       <h2 className="text-center font-heading text-3xl text-foreground italic md:text-4xl">
         {t("submitConfirmTitle")}
       </h2>

@@ -1,7 +1,8 @@
 import { ExternalLinkIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
+
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -44,7 +45,7 @@ export async function Footer({ locale }: Props) {
           </div>
 
           <nav className="md:col-span-3">
-            <h2 className="mb-6 font-semibold text-background/60 text-sm uppercase tracking-wider">
+            <h2 className="mb-6 text-sm font-semibold tracking-wider text-background/60 uppercase">
               {t("headings.navigation")}
             </h2>
             <ul className="flex flex-col gap-3">
@@ -53,8 +54,7 @@ export async function Footer({ locale }: Props) {
                   <Button
                     variant="link"
                     size="xs"
-                    nativeButton={false}
-                    className="h-auto w-fit p-0 text-background text-sm uppercase tracking-wider"
+                    className="h-auto w-fit p-0 text-sm tracking-wider text-background uppercase"
                     render={<Link href={link.href} />}
                   >
                     {t(`links.${link.key}`)}
@@ -65,10 +65,10 @@ export async function Footer({ locale }: Props) {
           </nav>
 
           <address className="not-italic md:col-span-3">
-            <h2 className="mb-6 font-semibold text-background/60 text-sm uppercase tracking-wider">
+            <h2 className="mb-6 text-sm font-semibold tracking-wider text-background/60 uppercase">
               {t("headings.contact")}
             </h2>
-            <div className="flex flex-col gap-3 text-background text-sm uppercase tracking-wider">
+            <div className="flex flex-col gap-3 text-sm tracking-wider text-background uppercase">
               <p className="leading-relaxed">{t("contact.address")}</p>
               <a
                 href="https://instagram.com/narasibolga"
@@ -98,12 +98,12 @@ export async function Footer({ locale }: Props) {
                 src="/images/ugm.jpeg"
                 alt={t("partnerCard.label")}
                 fill
-                sizes="100%"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 25vw"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
               />
             </div>
             <div className="flex items-center justify-between border-t px-4 py-4 transition-colors group-hover:bg-background">
-              <span className="font-medium text-background/80 text-sm uppercase tracking-wider group-hover:text-foreground">
+              <span className="text-sm font-medium tracking-wider text-background/80 uppercase group-hover:text-foreground">
                 {t("partnerCard.label")}
               </span>
               <HugeiconsIcon
@@ -116,8 +116,8 @@ export async function Footer({ locale }: Props) {
           </a>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-6 border-background/10 border-t pt-8 md:flex-row md:items-center">
-          <span className="text-background/60 text-xs uppercase tracking-wider">
+        <div className="flex flex-col items-start justify-between gap-6 border-t border-background/10 pt-8 md:flex-row md:items-center">
+          <span className="text-xs tracking-wider text-background/60 uppercase">
             © 2026 KKN PPM UGM NaraSibolga
           </span>
         </div>

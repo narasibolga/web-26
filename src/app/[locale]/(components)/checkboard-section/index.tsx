@@ -1,8 +1,10 @@
-import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
+
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+
 import { SectionHeading } from "../_primitives/section-heading";
 
 type Props = { locale: Locale };
@@ -26,11 +28,7 @@ export async function CheckboardSection({ locale }: Props) {
       <div className="flex flex-col items-center justify-center gap-6 bg-primary px-4 py-20 text-center text-primary-foreground md:py-24">
         <SectionHeading>{t("panels.0.heading")}</SectionHeading>
         <p className="max-w-md">{t("panels.0.description")}</p>
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={<Link href="/map" />}
-        >
+        <Button variant="outline" render={<Link href="/map" />}>
           {t("panels.0.cta")}
         </Button>
       </div>
@@ -38,11 +36,7 @@ export async function CheckboardSection({ locale }: Props) {
       <div className="flex flex-col items-center justify-center gap-6 bg-secondary px-4 py-20 text-center text-secondary-foreground md:py-24">
         <SectionHeading>{t("panels.1.heading")}</SectionHeading>
         <p className="max-w-md">{t("panels.1.description")}</p>
-        <Button
-          variant="default"
-          nativeButton={false}
-          render={<Link href="/pathfinder" />}
-        >
+        <Button variant="default" render={<Link href="/pathfinder" />}>
           {t("panels.1.cta")}
         </Button>
       </div>

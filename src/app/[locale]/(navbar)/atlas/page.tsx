@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+
 import { buildLocalePageMetadata, localeStaticParams } from "@/lib/metadata";
+
 import { AtlasContent } from "./(components)/atlas-content";
 
 type Props = { params: Promise<{ locale: string }> };

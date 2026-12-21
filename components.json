@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "base-luma",
+  "style": "ui-sdk-luma",
   "rsc": true,
   "tsx": true,
   "tailwind": {
@@ -16,7 +16,7 @@
   "menuAccent": "subtle",
   "aliases": {
     "components": "@/components",
-    "utils": "@/lib/utils",
+    "utils": "cn",
     "ui": "@/components/ui",
     "lib": "@/lib",
     "hooks": "@/hooks"

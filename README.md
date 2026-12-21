@@ -1,12 +1,12 @@
 # NaraSibolga
 
-Bilingual (English / Bahasa Indonesia) marketing site for Sibolga and Tapanuli Bay, North Sumatra. Built with Next.js 16 App Router, React 19, and Base UI.
+Bilingual (English / Bahasa Indonesia) marketing site for Sibolga and Tapanuli Bay, North Sumatra. Built with Next.js 16 App Router, React 19, and UI SDK.
 
 ## Stack
 
 - **Framework**: Next.js 16 (App Router, Proxy, RSC)
 - **i18n**: `next-intl` v4 with locale-prefixed routes (`/en/...`, `/id/...`)
-- **UI primitives**: Base UI (`@base-ui/react`) with `class-variance-authority` variants
+- **UI primitives**: UI SDK (`@ui-sdk/react`) via shadcn/ui (`ui-sdk-luma`) with `class-variance-authority` variants
 - **Styling**: Tailwind CSS v4
 - **Maps**: `maplibre-gl` + `react-map-gl`
 - **Data fetching**: `@tanstack/react-query` for client-side, RSC for server-rendered pages
@@ -49,8 +49,7 @@ src/
     │   ├── scoring.ts             tallyScores / matchArchetype / rankLocations
     │   └── types.ts               Dimension, AnswerScores
     ├── programs.ts                markdown content pipeline (server-only)
-    ├── site.ts                    SITE_URL + OG locale map
-    └── utils.ts                   cn() helper
+    └── site.ts                    SITE_URL + OG locale map
 ```
 
 ## Conventions
@@ -66,13 +65,12 @@ src/
 bun run dev       # dev server
 bun run build     # production build
 bun run start     # serve production build
-bun run lint      # biome check
-bun run lint:fix  # biome check --write --unsafe
-bun run format    # biome format --write
-bun run typecheck # tsgo --noEmit
+bun run lint      # bun lint
+bun run lint:fix  # bun lint --fix
+bun run format    # bun fmt
+bun run typecheck # bun check
 bun test          # bun test runner
+bun run doctor    # react-doctor
+bun run jscpd     # copy-paste detector
+bun run knip      # unused files/exports/deps
 ```
-
-## Architecture decisions
-
-Recorded in `docs/adr/`. See `docs/adr/0001-gallery-from-scratch.md` for the gallery build-vs-adopt decision.

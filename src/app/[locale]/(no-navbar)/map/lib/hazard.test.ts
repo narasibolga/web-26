@@ -1,5 +1,7 @@
 import { describe, expect, it } from "bun:test";
+
 import type { Earthquake } from "@/lib/bmkg";
+
 import {
   normalizeLocations,
   normalizeQuakes,

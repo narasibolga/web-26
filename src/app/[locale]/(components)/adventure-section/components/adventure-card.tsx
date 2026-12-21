@@ -1,4 +1,5 @@
 import Image from "next/image";
+
 import { LocationImagePlaceholder } from "@/components/location-image-placeholder";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -48,7 +49,6 @@ export function AdventureCard({
 
         <Button
           variant="outline"
-          nativeButton={false}
           className="w-fit px-5"
           render={<Link href={href} />}
         >

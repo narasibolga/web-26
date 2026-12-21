@@ -5,15 +5,17 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+
 import { Container } from "@/components/layout/container";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { type Locale, routing } from "@/i18n/routing";
+import { formatLocaleDate } from "@/lib/datetime";
 import { SOCIAL_IMAGE } from "@/lib/metadata";
 import {
   getAllPrograms,
@@ -90,7 +92,7 @@ export default async function ProgramPage({ params }: Props) {
             alt=""
             fill
             priority
-            className="pointer-events-none h-full w-full select-none object-cover"
+            className="pointer-events-none h-full w-full object-cover select-none"
             sizes="100vw"
           />
           <div className="absolute inset-0 bg-linear-to-b from-black/40 via-transparent to-transparent" />
@@ -103,7 +105,6 @@ export default async function ProgramPage({ params }: Props) {
           <Button
             variant="outline-foreground"
             render={<Link href="/programs" />}
-            nativeButton={false}
             className="mb-4 w-fit"
           >
             <HugeiconsIcon
@@ -141,7 +142,7 @@ export default async function ProgramPage({ params }: Props) {
             </Avatar>
             <span>{t("by", { author })}</span>
           </div>
-          <div className="mb-4 flex w-full items-center gap-4 border-border border-y py-2 text-muted-foreground text-xs">
+          <div className="mb-4 flex w-full items-center gap-4 border-y border-border py-2 text-xs text-muted-foreground">
             <div className="inline-flex items-center gap-1.5">
               <HugeiconsIcon
                 icon={Calendar01Icon}
@@ -164,13 +165,12 @@ export default async function ProgramPage({ params }: Props) {
         <article
           className="typeset typeset-docs max-w-none"
           // markdown is sanitized by remark-html's default schema in getProgramHTML (programs.ts); the value reaching this sink is already sanitized.
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: built-time markdown from local files, sanitized via remark-html defaults
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </Container>
 
       {relatedPrograms.length > 0 && (
-        <section className="border-border border-t bg-muted/30">
+        <section className="border-t border-border bg-muted/30">
           <Container className="max-w-5xl py-12 md:py-16">
             <h2 className="mb-6 font-serif text-3xl text-foreground md:text-4xl">
               {t("related.title")}
@@ -204,14 +204,18 @@ export default async function ProgramPage({ params }: Props) {
                     <div className="space-y-2 p-4">
                       <time
                         dateTime={relatedProgram.date}
-                        className="text-muted-foreground text-xs uppercase"
+                        className="text-xs text-muted-foreground uppercase tabular-nums"
                       >
-                        {relatedProgram.date}
+                        {formatLocaleDate(
+                          relatedProgram.date,
+                          locale as Locale,
+                          "programDate",
+                        )}
                       </time>
-                      <h3 className="line-clamp-2 font-heading text-2xl text-foreground">
+                      <h3 className="line-clamp-2 font-heading text-2xl wrap-break-word text-foreground">
                         {relatedProgram.title}
                       </h3>
-                      <p className="line-clamp-2 text-muted-foreground text-sm">
+                      <p className="line-clamp-2 text-sm text-muted-foreground">
                         {relatedProgram.summary}
                       </p>
                     </div>

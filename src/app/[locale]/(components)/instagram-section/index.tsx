@@ -1,10 +1,12 @@
 import { ArrowRight01Icon, Copy01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
+
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+
 import { Section } from "../_primitives/section";
 import { SectionHeading } from "../_primitives/section-heading";
 
@@ -39,7 +41,7 @@ export async function InstagramSection({ locale }: { locale: Locale }) {
         <SectionHeading className="mb-6 text-4xl text-[#1a4d3e] md:text-5xl">
           {t("heading")}
         </SectionHeading>
-        <p className="mb-10 max-w-xl text-[#1a4d3e]/80 text-lg md:text-xl">
+        <p className="mb-10 max-w-xl text-lg text-[#1a4d3e]/80 md:text-xl">
           {t("subtitle")}
           <br className="hidden md:block" />
           {t("subtitleBrand")}
@@ -47,7 +49,6 @@ export async function InstagramSection({ locale }: { locale: Locale }) {
 
         <Button
           variant="outline-foreground"
-          nativeButton={false}
           className="px-8"
           render={
             <Link

@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+
 import { AtlasArticle } from "./atlas-article";
 import { AtlasHeroSection } from "./atlas-hero-section";
 

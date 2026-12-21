@@ -1,9 +1,22 @@
 import { locationScores } from "@/lib/locations";
-import { type AnswerScores, type Dimension, dimensions } from "./types";
 
-export { dimensions, type AnswerScores, type Dimension };
+import { type AnswerScores, type Dimension } from "./types";
 
-export type QuizAnswer = {
+const dimensions: Dimension[] = [
+  "bahari",
+  "alam",
+  "aktif",
+  "santai",
+  "foto",
+  "sejarah",
+  "sunyi",
+  "ramai",
+  "dekat",
+  "sedang",
+  "jauh",
+];
+
+type QuizAnswer = {
   id: string;
   label: { en: string; id: string };
   scores: AnswerScores;
@@ -429,16 +442,9 @@ export const quizQuestions: QuizQuestion[] = [
 ];
 
 export type ArchetypeCode =
-  | "MRN"
-  | "VYG"
-  | "TRK"
-  | "SKR"
-  | "ANC"
-  | "SOC"
-  | "CRO"
-  | "DRF";
+  "MRN" | "VYG" | "TRK" | "SKR" | "ANC" | "SOC" | "CRO" | "DRF";
 
-export type ArchetypeProfile = Record<Dimension, number>;
+type ArchetypeProfile = Record<Dimension, number>;
 
 const archetypes: Record<ArchetypeCode, ArchetypeProfile> = {
   MRN: {

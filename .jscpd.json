@@ -1,0 +1,15 @@
+{
+  "path": ["src"],
+  "minLines": 10,
+  "minTokens": 70,
+  "format": ["typescript", "tsx", "javascript", "jsx"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "src/components/ui/**"
+  ],
+  "noTips": true,
+  "exitCode": 1
+}

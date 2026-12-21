@@ -2,8 +2,10 @@
 
 import { ArrowLeft01Icon, ExternalLinkIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Image from "next/image";
+import { cn } from "cn";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
+
 import { LocationImagePlaceholder } from "@/components/location-image-placeholder";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
@@ -21,7 +23,7 @@ import {
   formatCoord,
   type LocalizedText,
 } from "@/lib/locations";
-import { cn } from "@/lib/utils";
+
 import { hazardColor, type MapItem } from "../lib/hazard";
 
 type LocationDetailProps = {
@@ -47,13 +49,13 @@ export function LocationDetail({ item, onBack, locale }: LocationDetailProps) {
         {t("backToList")}
       </Button>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto">
-        <h2 className="font-serif text-3xl text-foreground leading-tight">
+      <div className="flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain">
+        <h2 className="font-serif text-3xl leading-tight wrap-break-word text-foreground tabular-nums">
           {heading}
         </h2>
 
         {color && (
-          <span className="flex items-center gap-1.5 font-sans text-muted-foreground text-xs uppercase tracking-tight">
+          <span className="flex items-center gap-1.5 font-sans text-xs tracking-tight text-muted-foreground uppercase">
             <span
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-[1px]"
@@ -98,7 +100,7 @@ function HazardDetailBody({
 }) {
   const t = useTranslations("map");
   return (
-    <dl className="flex flex-col gap-3 font-sans text-base text-muted-foreground">
+    <dl className="flex flex-col gap-3 font-sans text-base text-muted-foreground tabular-nums">
       <Row label={t("quake.region")} value={quake.region} />
       <Row label={t("quake.magnitude")} value={quake.magnitude.toFixed(1)} />
       <Row label={t("quake.depth")} value={`${quake.depth} km`} />
@@ -132,11 +134,11 @@ function TourismDetailBody({
   return (
     <>
       {item.images && item.images.length > 0 ? (
-        <div className="overflow-hidden border-border border-b">
-          <Carousel opts={{ loop: true }}>
-            <CarouselContent className="ml-0">
+        <div className="overflow-hidden border-b border-border">
+          <Carousel loop>
+            <CarouselContent className="me-0">
               {item.images.map((src, i) => (
-                <CarouselItem key={src} className="pl-0">
+                <CarouselItem key={src} className="pe-0">
                   <div className="relative aspect-4/3 w-full overflow-hidden bg-muted">
                     <Image
                       src={src}
@@ -165,12 +167,12 @@ function TourismDetailBody({
         <LocationImagePlaceholder
           category={item.category}
           name={item.label[locale]}
-          className="aspect-4/3 w-full border-border border-b"
+          className="aspect-4/3 w-full border-b border-border"
         />
       ) : null}
 
       {item.category && (
-        <span className="flex items-center gap-1.5 font-sans text-muted-foreground text-xs uppercase tracking-tight">
+        <span className="flex items-center gap-1.5 font-sans text-xs tracking-tight text-muted-foreground uppercase">
           <span
             aria-hidden="true"
             className="h-1.5 w-1.5 rounded-[1px]"
@@ -181,92 +183,21 @@ function TourismDetailBody({
       )}
 
       {item.description && (
-        <p className="font-sans text-base text-foreground/80 leading-relaxed">
+        <p className="font-sans text-base leading-relaxed text-foreground/80">
           {item.description[locale]}
         </p>
       )}
 
       {item.address && (
         <DetailSection title={t("detail.address")}>
-          <p className="font-sans text-base text-foreground leading-relaxed">
+          <p className="font-sans text-base leading-relaxed text-foreground">
             {item.address}
           </p>
         </DetailSection>
       )}
 
       {item.visitInfo && (
-        <DetailSection title={t("detail.plan")}>
-          <dl className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
-            <LocalizedRow
-              label={t("detail.admission")}
-              value={item.visitInfo.admission}
-              locale={locale}
-            />
-            <LocalizedRow
-              label={t("detail.openingHours")}
-              value={item.visitInfo.openingHours}
-              locale={locale}
-            />
-            <LocalizedRow
-              label={t("detail.bestTime")}
-              value={item.visitInfo.bestTime}
-              locale={locale}
-            />
-            <LocalizedRow
-              label={t("detail.visitDuration")}
-              value={item.visitInfo.visitDuration}
-              locale={locale}
-            />
-            <LocalizedRow
-              label={t("detail.checkIn")}
-              value={item.visitInfo.checkIn}
-              locale={locale}
-            />
-            <LocalizedRow
-              label={t("detail.checkOut")}
-              value={item.visitInfo.checkOut}
-              locale={locale}
-            />
-            {item.visitInfo.contact && (
-              <Row label={t("detail.contact")} value={item.visitInfo.contact} />
-            )}
-            <LocalizedRow
-              label={t("detail.priceRange")}
-              value={item.visitInfo.priceRange}
-              locale={locale}
-            />
-            <LocalizedRow
-              label={t("detail.suitableFor")}
-              value={item.visitInfo.suitableFor}
-              locale={locale}
-            />
-            <LocalizedRow
-              label={t("detail.menu")}
-              value={item.visitInfo.menu}
-              locale={locale}
-            />
-            <LocalizedRow
-              label={t("detail.flavor")}
-              value={item.visitInfo.flavor}
-              locale={locale}
-            />
-            <LocalizedRow
-              label={t("detail.featuredProduct")}
-              value={item.visitInfo.featuredProduct}
-              locale={locale}
-            />
-            <LocalizedRow
-              label={t("detail.products")}
-              value={item.visitInfo.products}
-              locale={locale}
-            />
-            <LocalizedRow
-              label={t("detail.advantages")}
-              value={item.visitInfo.advantages}
-              locale={locale}
-            />
-          </dl>
-        </DetailSection>
+        <VisitInfoSection visitInfo={item.visitInfo} locale={locale} />
       )}
 
       {item.activities && item.activities.length > 0 && (
@@ -294,11 +225,54 @@ function TourismDetailBody({
       )}
 
       {item.visitInfo && (
-        <p className="font-sans text-muted-foreground text-xs leading-relaxed">
+        <p className="font-sans text-xs leading-relaxed text-muted-foreground">
           {t("detail.disclaimer")}
         </p>
       )}
     </>
+  );
+}
+
+const visitInfoKeys = [
+  "admission",
+  "openingHours",
+  "bestTime",
+  "visitDuration",
+  "checkIn",
+  "checkOut",
+  "priceRange",
+  "suitableFor",
+  "menu",
+  "flavor",
+  "featuredProduct",
+  "products",
+  "advantages",
+] as const;
+
+function VisitInfoSection({
+  visitInfo,
+  locale,
+}: {
+  visitInfo: NonNullable<MapItem["visitInfo"]>;
+  locale: "en" | "id";
+}) {
+  const t = useTranslations("map");
+  return (
+    <DetailSection title={t("detail.plan")}>
+      <dl className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+        {visitInfoKeys.map((key) => (
+          <LocalizedRow
+            key={key}
+            label={t(`detail.${key}`)}
+            value={visitInfo[key]}
+            locale={locale}
+          />
+        ))}
+        {visitInfo.contact && (
+          <Row label={t("detail.contact")} value={visitInfo.contact} />
+        )}
+      </dl>
+    </DetailSection>
   );
 }
 
@@ -312,7 +286,7 @@ function DetailSection({
   return (
     <section className="flex flex-col gap-4">
       <Separator />
-      <h3 className="font-serif text-foreground text-xl">{title}</h3>
+      <h3 className="font-serif text-xl text-foreground">{title}</h3>
       {children}
     </section>
   );
@@ -333,7 +307,7 @@ function TextList({
         {items.map((item) => (
           <li
             key={`${item.en}-${item.id}`}
-            className="flex gap-2 font-sans text-foreground/80 text-sm leading-relaxed"
+            className="flex gap-2 font-sans text-sm leading-relaxed text-foreground/80"
           >
             <span aria-hidden="true" className="text-muted-foreground">
               —
@@ -362,7 +336,7 @@ function LocalizedRow({
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-0.5">
-      <dt className="font-sans text-muted-foreground text-xs uppercase tracking-tight">
+      <dt className="font-sans text-xs tracking-tight text-muted-foreground uppercase">
         {label}
       </dt>
       <dd className="font-sans text-foreground">{value}</dd>

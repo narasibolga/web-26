@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+
 import { usePathname, useRouter } from "./navigation";
 
 export function useUpdateSearchParams() {

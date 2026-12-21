@@ -4,9 +4,11 @@ import {
   PoliceStationIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { cn } from "cn";
 import { getTranslations } from "next-intl/server";
+
 import { buttonVariants } from "@/components/ui/button-variants";
-import { cn } from "@/lib/utils";
+
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 
@@ -40,7 +42,7 @@ export async function UsefulContactsSection({
         <SectionHeading className="max-w-2xl text-balance">
           {t("contacts.heading")}
         </SectionHeading>
-        <p className="max-w-xl text-pretty text-primary-foreground/70 leading-7 md:justify-self-end">
+        <p className="max-w-xl leading-7 text-pretty text-primary-foreground/70 md:justify-self-end">
           {t("contacts.description")}
         </p>
       </div>
@@ -75,7 +77,7 @@ export async function UsefulContactsSection({
         ))}
       </div>
 
-      <p className="max-w-3xl text-primary-foreground/65 text-sm leading-6">
+      <p className="max-w-3xl text-sm leading-6 text-primary-foreground/65">
         {t("contacts.disclaimer")}
       </p>
     </Section>

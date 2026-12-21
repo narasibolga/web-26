@@ -1,11 +1,13 @@
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { type LocationCategory, locations } from "@/lib/locations";
+
 import { SectionHeading } from "../_primitives/section-heading";
 import { AdventureCarousel } from "./components/adventure-carousel";
 
@@ -47,11 +49,7 @@ export async function AdventureSection({ locale }: Props) {
           {t("heading")}
         </SectionHeading>
 
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={<Link href="/map" />}
-        >
+        <Button variant="outline" render={<Link href="/map" />}>
           {t("cta")}
           <HugeiconsIcon
             icon={ArrowRight01Icon}

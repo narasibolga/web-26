@@ -1,11 +1,12 @@
-import type { useRender } from "@base-ui/react/use-render";
+import type { RenderProp } from "@ui-sdk/react/primitive";
 import type { ReactNode } from "react";
+
 import { Container } from "@/components/layout/container";
 
 type SectionProps = {
   className?: string;
   containerClassName?: string;
-  containerRender?: useRender.RenderProp;
+  containerRender?: RenderProp;
   children: ReactNode;
 };
 

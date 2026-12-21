@@ -1,7 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
+
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,11 +12,12 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Link, useTypedLocale } from "@/i18n/navigation";
 import { useUpdateSearchParams } from "@/i18n/search-params";
 import { formatLocaleDate } from "@/lib/datetime";
 import type { ProgramMeta } from "@/lib/programs";
-import { cn } from "@/lib/utils";
+
 import { useActiveTag } from "./use-active-tag";
 
 type ProgramListProps = {
@@ -37,22 +39,25 @@ export function ProgramTagFilter() {
   };
 
   return (
-    <div className="z-10 flex flex-wrap items-center justify-center gap-4">
+    <ToggleGroup
+      deselectable={false}
+      spacing={4}
+      value={[activeTag]}
+      onValueChange={([next]) => {
+        if (next) selectTag(next);
+      }}
+      className="z-10 flex-wrap justify-center"
+    >
       {programTags.map((tag) => (
-        <Button
+        <ToggleGroupItem
           key={tag}
-          variant="link"
-          size="none"
-          onClick={() => selectTag(tag)}
-          className={cn(
-            "text-white uppercase",
-            activeTag === tag && "underline",
-          )}
+          value={tag}
+          className="h-auto min-w-0 rounded-none bg-transparent p-0 text-sm font-medium text-white uppercase underline-offset-4 hover:bg-transparent hover:text-white hover:underline aria-pressed:bg-transparent aria-pressed:underline"
         >
           {t(`tags.${tag}`)}
-        </Button>
+        </ToggleGroupItem>
       ))}
-    </div>
+    </ToggleGroup>
   );
 }
 
@@ -98,9 +103,9 @@ export function ProgramList({ programs }: ProgramListProps) {
                   {program.image && (
                     <Image
                       src={program.image}
-                      alt="Program Cover Image"
+                      alt={program.title}
                       fill
-                      sizes="100%"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       className="object-cover"
                     />
                   )}
@@ -114,14 +119,20 @@ export function ProgramList({ programs }: ProgramListProps) {
                   )}
                 </div>
                 <div className="space-y-1 p-3">
-                  <div className="flex gap-2 text-muted-foreground text-xs uppercase">
-                    <span>{program.author}</span>
-                    {" - "}
-                    <time dateTime={program.date}>
+                  <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-xs text-muted-foreground uppercase">
+                    {program.author && (
+                      <>
+                        <span className="min-w-0 truncate">
+                          {program.author}
+                        </span>
+                        <span aria-hidden="true">-</span>
+                      </>
+                    )}
+                    <time dateTime={program.date} className="tabular-nums">
                       {formatLocaleDate(program.date, locale, "programDate")}
                     </time>
                   </div>
-                  <h2 className="line-clamp-2 font-heading text-2xl text-foreground">
+                  <h2 className="line-clamp-2 font-heading text-2xl wrap-break-word text-foreground">
                     {program.title}
                   </h2>
                 </div>

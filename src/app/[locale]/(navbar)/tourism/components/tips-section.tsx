@@ -1,6 +1,7 @@
 import { InformationCircleIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations } from "next-intl/server";
+
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 
@@ -25,7 +26,7 @@ export async function TipsSection({ locale }: TipsSectionProps) {
         {tips.map((tip, index) => (
           <li
             key={tip}
-            className="flex items-center gap-4 border-primary-foreground/20 border-b py-4 text-left font-heading text-xl leading-7 md:text-2xl"
+            className="flex items-center gap-4 border-b border-primary-foreground/20 py-4 text-left font-heading text-xl leading-7 md:text-2xl"
           >
             <span className="text-primary-foreground/50">0{index + 1}</span>
             <span>{tip}</span>

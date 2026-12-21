@@ -8,7 +8,9 @@
     "indonesian": "Bahasa Indonesia"
   },
   "accessibility": {
-    "breadcrumb": "Jejak navigasi"
+    "breadcrumb": "Jejak navigasi",
+    "closeMenu": "Tutup menu",
+    "language": "Bahasa"
   },
   "links": {
     "home": "Beranda",

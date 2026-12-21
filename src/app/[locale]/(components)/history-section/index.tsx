@@ -1,7 +1,8 @@
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
+
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -32,7 +33,6 @@ export async function HistorySection({ locale }: Props) {
 
         <Button
           variant="secondary"
-          nativeButton={false}
           className="mt-8 border-white bg-transparent px-8 text-white uppercase hover:bg-white/10"
           render={<Link href="/history" />}
         >

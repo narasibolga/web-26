@@ -1,5 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
+
 import { verifyLocale } from "@/lib/metadata";
+
 import { Footer } from "../(components)/footer";
 import { Navbar } from "../(components)/navbar";
 

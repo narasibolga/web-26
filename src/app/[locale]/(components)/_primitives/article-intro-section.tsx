@@ -1,0 +1,44 @@
+import { SectionHeading } from "@/app/[locale]/(components)/_primitives/section-heading";
+import { Container } from "@/components/layout/container";
+import { PageBreadcrumb } from "@/components/page-breadcrumb";
+
+type ArticleIntroSectionProps = {
+  breadcrumbAriaLabel: string;
+  homeLabel: string;
+  currentLabel: string;
+  heading: string;
+  subheading: string;
+  paragraphs: string[];
+};
+
+export function ArticleIntroSection({
+  breadcrumbAriaLabel,
+  homeLabel,
+  currentLabel,
+  heading,
+  subheading,
+  paragraphs,
+}: ArticleIntroSectionProps) {
+  return (
+    <section className="bg-background text-foreground">
+      <Container className="items-center gap-6 pt-8 text-center">
+        <PageBreadcrumb
+          ariaLabel={breadcrumbAriaLabel}
+          homeLabel={homeLabel}
+          currentLabel={currentLabel}
+          className="mb-8"
+        />
+
+        <SectionHeading className="max-w-lg">{heading}</SectionHeading>
+        <p className="max-w-md text-xs tracking-wide text-muted-foreground uppercase">
+          {subheading}
+        </p>
+        <div className="mt-6 flex max-w-lg flex-col gap-6 text-left leading-relaxed">
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}

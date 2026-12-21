@@ -1,5 +1,6 @@
 import { Alert02Icon } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
+
 import type { Earthquake } from "@/lib/bmkg";
 import type {
   LocalizedText,
