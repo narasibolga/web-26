@@ -18,7 +18,6 @@ export async function HistorySection({ locale }: Props) {
         src="/images/sibolga-bay-1880-1910.jpg"
         alt={t("imageAlt")}
         fill
-        priority
         className="object-cover"
         sizes="100vw"
       />

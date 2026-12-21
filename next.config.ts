@@ -6,7 +6,12 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
     remotePatterns: [{ hostname: "images.unsplash.com" }],
+  },
+  experimental: {
+    optimizePackageImports: ["@hugeicons/core-free-icons"],
   },
 };
 

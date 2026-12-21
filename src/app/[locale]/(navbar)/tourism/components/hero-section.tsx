@@ -22,7 +22,7 @@ export async function HeroSection({ locale }: HeroSectionProps) {
           src="/images/tourism-package/cover.webp"
           alt={t("hero.imageAlt")}
           fill
-          priority
+          preload
           className="pointer-events-none object-cover select-none"
           sizes="100vw"
         />

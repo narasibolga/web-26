@@ -1,14 +1,11 @@
 import { cn } from "cn";
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import {
-  getMessages,
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { Providers } from "@/components/providers";
+import { getClientMessages } from "@/i18n/client-messages";
 import { brandon, notoSerif } from "@/lib/fonts";
 import {
   buildLocalePageMetadata,
@@ -52,7 +49,6 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(verified);
-  const messages = await getMessages();
   const t = await getTranslations({ locale: verified, namespace: "layout" });
 
   const jsonLd = {
@@ -63,6 +59,8 @@ export default async function LocaleLayout({
     url: `${SITE_URL}/${verified}`,
     inLanguage: OG_LOCALE_MAP[verified] ?? verified,
   };
+
+  const clientMessages = await getClientMessages(verified, ["navbar"]);
 
   return (
     <html
@@ -76,7 +74,7 @@ export default async function LocaleLayout({
       )}
     >
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider locale={verified} messages={messages}>
+        <NextIntlClientProvider locale={verified} messages={clientMessages}>
           <Providers>
             <script
               type="application/ld+json"

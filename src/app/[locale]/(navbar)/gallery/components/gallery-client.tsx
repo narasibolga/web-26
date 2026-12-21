@@ -60,7 +60,7 @@ export function GalleryClient() {
               src="/images/gallery/cover.webp"
               alt={t("hero.imageAlt")}
               fill
-              priority
+              preload
               className="pointer-events-none h-full w-full object-cover select-none"
               sizes="100vw"
             />

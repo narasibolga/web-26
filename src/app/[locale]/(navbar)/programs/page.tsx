@@ -48,7 +48,7 @@ export default async function ProgramsPage({ params }: Props) {
               src="/images/programs/cover.webp"
               alt={t("hero.imageAlt")}
               fill
-              priority
+              preload
               className="pointer-events-none h-full w-full object-cover select-none"
               sizes="100vw"
             />

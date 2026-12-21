@@ -9,7 +9,7 @@ import { SectionHeading } from "../../../../../(components)/_primitives/section-
 const eras = [
   {
     index: 0,
-    image: "/images/fort-tapanoeli-poncan-ketek.png",
+    image: "/images/fort-tapanoeli-poncan-ketek.webp",
     className: "bg-secondary text-secondary-foreground",
   },
   {

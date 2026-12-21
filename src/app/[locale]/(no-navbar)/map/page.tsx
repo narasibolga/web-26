@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 
+import { getClientMessages } from "@/i18n/client-messages";
 import { locations } from "@/lib/locations";
 import {
   buildLocalePageMetadata,
@@ -11,6 +13,7 @@ import {
 import { SITE_URL } from "@/lib/site";
 
 import { MapPageClient } from "./components/map-page-client";
+import { MapQueryProvider } from "./components/map-query-provider";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -31,6 +34,7 @@ export default async function MapPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const verified = verifyLocale(locale);
+  const messages = await getClientMessages(verified, ["map"]);
 
   const primary = locations[0];
   const jsonLd = primary
@@ -56,9 +60,13 @@ export default async function MapPage({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      <Suspense>
-        <MapPageClient />
-      </Suspense>
+      <NextIntlClientProvider locale={verified} messages={messages}>
+        <MapQueryProvider>
+          <Suspense>
+            <MapPageClient />
+          </Suspense>
+        </MapQueryProvider>
+      </NextIntlClientProvider>
     </div>
   );
 }

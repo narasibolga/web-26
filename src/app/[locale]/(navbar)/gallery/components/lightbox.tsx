@@ -105,7 +105,7 @@ export function Lightbox({
                 sizes="100vw"
                 draggable={false}
                 className="pointer-events-none object-contain select-none"
-                priority
+                preload
               />
             </m.div>
 

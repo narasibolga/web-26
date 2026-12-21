@@ -64,7 +64,7 @@ export const Navbar = () => {
               alt={t("logoAlt")}
               width={40}
               height={40}
-              priority
+              preload
             />
             <m.div
               animate={{
@@ -84,7 +84,7 @@ export const Navbar = () => {
                 alt={t("brand")}
                 width={160}
                 height={29}
-                priority
+                preload
               />
             </m.div>
           </Link>

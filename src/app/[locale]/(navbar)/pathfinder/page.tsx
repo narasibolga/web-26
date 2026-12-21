@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { getClientMessages } from "@/i18n/client-messages";
 import { buildLocalePageMetadata, localeStaticParams } from "@/lib/metadata";
 
 import { PathfinderClient } from "./components/pathfinder-client";
@@ -23,10 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PathfinderPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const messages = await getClientMessages(locale, ["pathfinder"]);
 
   return (
     <main className="bg-background px-6 pt-28 pb-12 md:px-12 md:pt-44 md:pb-20">
-      <PathfinderClient />
+      <NextIntlClientProvider locale={locale} messages={messages}>
+        <PathfinderClient />
+      </NextIntlClientProvider>
     </main>
   );
 }

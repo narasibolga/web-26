@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { getClientMessages } from "@/i18n/client-messages";
 import { buildLocalePageMetadata, localeStaticParams } from "@/lib/metadata";
 
 import { GalleryClient } from "./components/gallery-client";
@@ -23,10 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GalleryPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const messages = await getClientMessages(locale, ["navbar", "gallery"]);
 
   return (
     <main>
-      <GalleryClient />
+      <NextIntlClientProvider locale={locale} messages={messages}>
+        <GalleryClient />
+      </NextIntlClientProvider>
     </main>
   );
 }

@@ -22,7 +22,7 @@ export async function Hero({ locale }: Props) {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             className="pointer-events-none h-full w-full object-cover select-none"
           >
             <source src="/hero.mp4" type="video/mp4" />

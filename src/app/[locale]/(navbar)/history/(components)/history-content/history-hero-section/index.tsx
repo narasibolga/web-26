@@ -17,7 +17,7 @@ export async function HistoryHeroSection() {
             src="/images/sibolga-panorama-1928.jpg"
             alt={t("hero.imageAlt")}
             fill
-            priority
+            preload
             className="pointer-events-none h-full w-full object-cover select-none"
             sizes="100vw"
           />
