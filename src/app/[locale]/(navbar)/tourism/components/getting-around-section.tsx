@@ -26,14 +26,9 @@ export async function GettingAroundSection({
       className="bg-background text-foreground"
       containerClassName="gap-12 md:gap-16"
     >
-      <div className="max-w-3xl">
-        <SectionHeading className="text-balance">
-          {t("transport.heading")}
-        </SectionHeading>
-        <p className="mt-4 leading-7 text-pretty text-foreground/70 sm:text-lg">
-          {t("transport.description")}
-        </p>
-      </div>
+      <SectionHeading className="max-w-3xl text-balance">
+        {t("transport.heading")}
+      </SectionHeading>
 
       <div className="grid gap-px overflow-hidden rounded-3xl bg-border md:grid-cols-2 lg:grid-cols-4">
         {transports.map((item, index) => (

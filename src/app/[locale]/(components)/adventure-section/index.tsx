@@ -1,5 +1,3 @@
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Container } from "@/components/layout/container";
@@ -51,11 +49,6 @@ export async function AdventureSection({ locale }: Props) {
 
         <Button variant="outline" render={<Link href="/map" />}>
           {t("cta")}
-          <HugeiconsIcon
-            icon={ArrowRight01Icon}
-            data-icon="inline-end"
-            strokeWidth={2}
-          />
         </Button>
       </Container>
 

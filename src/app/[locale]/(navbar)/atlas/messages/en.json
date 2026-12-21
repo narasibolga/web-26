@@ -11,8 +11,8 @@
     "heading": "Mapping Angin Nauli",
     "subheading": "A cartographic collection by our team",
     "paragraphs": [
-      "This atlas brings together four thematic maps built from field surveys, satellite imagery, and geospatial analysis. Together, they offer a layered view of Angin Nauli's terrain, land cover, living landscape, and landslide risk.",
-      "Browse the optimized previews for a quick overview, then open the original PDF when you need to inspect the full legend, coordinate grid, scale, or fine map details."
+      "This atlas brings together 4 thematic maps built from field surveys, satellite imagery, and geospatial analysis. They show Angin Nauli's terrain, land cover, plant life, and landslide risk.",
+      "Open the PDF of each map to see the full legend, coordinate grid, and scale."
     ]
   },
   "actions": {
@@ -20,30 +20,26 @@
   },
   "maps": [
     {
-      "eyebrow": "Map 01",
-      "title": "Slope Analysis",
-      "description": "A terrain classification showing slope gradients from 0-8% through areas steeper than 45%. The map makes the sharp transition from the lower settled edge to Angin Nauli's steep interior immediately visible.",
+      "title": "Slope analysis",
+      "description": "A terrain classification showing slope gradients from 0–8% to areas steeper than 45%. It shows the sharp change from the settled lower edge to Angin Nauli's steep interior.",
       "imageAlt": "Thematic slope-gradient map of Angin Nauli with five slope classes",
       "attribution": "KKN PPM UGM NaraSibolga 2026"
     },
     {
-      "eyebrow": "Map 02",
-      "title": "Land Use",
+      "title": "Land use",
       "description": "A land-use interpretation of Angin Nauli grouped into settlement, vegetation, and open soil. It highlights the dense vegetated interior and the pattern of developed areas along the southern and western edges.",
       "imageAlt": "Land-use map of Angin Nauli showing settlement, vegetation, and open soil",
       "attribution": "KKN PPM UGM NaraSibolga 2026"
     },
     {
-      "eyebrow": "Map 03",
-      "title": "Flora Distribution",
-      "description": "A field inventory plotting the observed distribution of eleven flora types, including pine, ketapang, coconut, cacao, breadfruit, waru, areca palm, rubber, mahogany, acacia, and teak across Angin Nauli.",
+      "title": "Flora distribution",
+      "description": "A field inventory of 11 flora types observed across Angin Nauli: pine, ketapang, coconut, cacao, breadfruit, waru, areca palm, rubber, mahogany, acacia, and teak.",
       "imageAlt": "Flora distribution map of Angin Nauli with field observations and species photographs",
       "attribution": "KKN PPM UGM NaraSibolga 2026"
     },
     {
-      "eyebrow": "Map 04",
-      "title": "Landslide Points",
-      "description": "A field-survey map showing four documented landslide points across Angin Nauli, with photographs and locations over satellite imagery. It connects the mapped terrain to places where slope movement has been recorded.",
+      "title": "Landslide points",
+      "description": "A field-survey map showing 4 documented landslide points across Angin Nauli, with photographs and locations over satellite imagery. It connects the mapped terrain to places where slope movement has been recorded.",
       "imageAlt": "Landslide point distribution map of Angin Nauli with four field photographs",
       "attribution": "KKN PPM UGM NaraSibolga 2026"
     }

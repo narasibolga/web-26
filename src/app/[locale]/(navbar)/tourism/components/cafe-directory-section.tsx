@@ -1,4 +1,4 @@
-import { CafeIcon, ExternalLinkIcon } from "@hugeicons/core-free-icons";
+import { ExternalLinkIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations } from "next-intl/server";
 
@@ -28,30 +28,17 @@ export async function CafeDirectorySection({
       className="bg-secondary text-secondary-foreground"
       containerClassName="gap-12 md:gap-16"
     >
-      <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
-        <HugeiconsIcon icon={CafeIcon} className="size-14" strokeWidth={1} />
-        <div>
-          <SectionHeading className="text-balance">
-            {t("cafes.heading")}
-          </SectionHeading>
-          <p className="mt-4 max-w-2xl leading-7 text-pretty text-secondary-foreground/70 sm:text-lg">
-            {t("cafes.description")}
-          </p>
-        </div>
-      </div>
+      <SectionHeading className="text-balance">
+        {t("cafes.heading")}
+      </SectionHeading>
 
       <div className="grid border-t border-secondary-foreground/20 md:grid-cols-2">
-        {cafes.map((cafe, index) => (
+        {cafes.map((cafe) => (
           <article
             key={cafe.name}
             className="flex flex-col gap-5 border-b border-secondary-foreground/20 py-8 md:odd:border-r md:odd:pr-8 md:even:pl-8"
           >
-            <div className="flex items-baseline justify-between gap-4">
-              <h3 className="font-serif text-3xl leading-tight">{cafe.name}</h3>
-              <span className="font-heading text-xs text-secondary-foreground/40 tabular-nums">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-            </div>
+            <h3 className="font-serif text-3xl leading-tight">{cafe.name}</h3>
             <p className="text-sm leading-6 text-secondary-foreground/70">
               {cafe.address}
             </p>
@@ -93,10 +80,6 @@ export async function CafeDirectorySection({
           </article>
         ))}
       </div>
-
-      <p className="max-w-3xl text-sm leading-6 text-secondary-foreground/60">
-        {t("cafes.disclaimer")}
-      </p>
     </Section>
   );
 }

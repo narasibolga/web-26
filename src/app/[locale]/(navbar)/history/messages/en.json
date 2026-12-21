@@ -4,20 +4,20 @@
     "description": "Discover how Sibolga grew from an island trading post into a proud harbor city on the west coast of North Sumatra."
   },
   "hero": {
-    "heading": "Our History",
+    "heading": "Our history",
     "imageAlt": "Panoramic view of Sibolga and Tapanuli Bay, circa 1928"
   },
   "intro": {
-    "heading": "The History of Sibolga",
-    "subheading": "From Poncan Ketek to Modern Sibolga",
+    "heading": "The history of Sibolga",
+    "subheading": "From Poncan Ketek to modern Sibolga",
     "paragraphs": [
       "Before the mainland city existed, the bay was anchored by Poncan Ketek, a small island where Datuk Bandar oversaw trade in camphor, benzoin, spices, and gold.",
-      "In the 19th century, the Dutch moved the port ashore as Bandar Baru and made Sibolga the capital of the Tapanuli Residency, shipping coffee, rubber, and forest resins to Europe.",
-      "After independence, Sibolga became an Autonomous Region in 1946 and a Kotapraja in 1956. Today it is Indonesia's smallest municipality, yet remains a vital gateway to Nias and a home to many cultures."
+      "In the 19th century, the Dutch moved the port ashore as Bandar Baru. Sibolga became the capital of the Tapanuli Residency and shipped coffee, rubber, and forest resins to Europe.",
+      "After independence, Sibolga became an Autonomous Region in 1946 and a Kotapraja in 1956. Today it is Indonesia's smallest municipality, a transit harbor for Nias, and home to many cultures."
     ]
   },
   "timeline": {
-    "heading": "Through the Centuries"
+    "heading": "Through the centuries"
   },
   "eras": [
     {
@@ -36,8 +36,8 @@
     },
     {
       "year": "1900s",
-      "title": "City of Independence",
-      "description": "After Indonesia gained independence, Sibolga was named an Autonomous Region in 1946 and became a Kotapraja under Law No. 8 of 1956. Today it is Indonesia's smallest municipality by land area, yet it remains a vital transit harbor, especially for the island of Nias, and a multi-ethnic home to Batak, Minangkabau, Malay, Nias, Javanese, and Chinese communities.",
+      "title": "City of independence",
+      "description": "After Indonesia gained independence, Sibolga was named an Autonomous Region in 1946. It became a Kotapraja under Law No. 8 of 1956. Today it is Indonesia's smallest municipality by land area. It is still a transit harbor, especially for the island of Nias, and home to Batak, Minangkabau, Malay, Nias, Javanese, and Chinese communities.",
       "imageAlt": "A trading warehouse established in Sibolga in 1950",
       "attribution": "Kompas.com"
     }

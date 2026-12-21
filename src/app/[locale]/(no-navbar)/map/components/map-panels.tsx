@@ -58,7 +58,7 @@ export function TourismPanel({
   }
 
   return (
-    <div className="divide-y divide-border">
+    <div className="flex flex-col px-2 pb-2">
       {filteredTourism.map((item) => (
         <LocationCard
           key={item.id}
@@ -135,7 +135,7 @@ export function HazardPanel({
   }
 
   return (
-    <div className="divide-y divide-border">
+    <div className="flex flex-col px-2 pb-2">
       {hazardItems.map((item) => (
         <LocationCard
           key={item.id}

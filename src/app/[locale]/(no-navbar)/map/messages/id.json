@@ -1,15 +1,15 @@
 {
   "title": "Jelajahi Sibolga",
-  "hazardTitle": "Aktivitas Gempa Bumi",
-  "backHome": "Kembali ke Beranda",
-  "noLocations": "Belum ada titik lain.",
-  "searchPlaceholder": "Cari lokasi...",
+  "hazardTitle": "Aktivitas gempa bumi",
+  "backHome": "Kembali ke beranda",
+  "noLocations": "Belum ada tempat lain.",
+  "searchPlaceholder": "Cari tempat…",
   "clearSearch": "Hapus pencarian",
   "resizeDrawer": "Ubah ukuran panel",
-  "noMatchesTitle": "Tidak ada hasil",
-  "noMatchesDescription": "Hapus filter untuk melihat semua lokasi.",
-  "resetFilter": "Atur ulang filter",
-  "mapLoading": "Memuat peta...",
+  "noMatchesTitle": "Tidak ada tempat yang cocok",
+  "noMatchesDescription": "Coba kategori lain, atau hapus filter.",
+  "resetFilter": "Hapus filter",
+  "mapLoading": "Memuat peta…",
   "mapError": "Peta tidak dapat dimuat. Periksa koneksi internetmu.",
   "backToList": "Kembali ke daftar",
   "carousel": {
@@ -17,8 +17,8 @@
     "next": "Gambar berikutnya"
   },
   "viewInGoogleMaps": "Lihat di Google Maps",
-  "hazardsLoading": "Memuat data gempa...",
-  "hazardsErrorTitle": "Data tidak dapat dimuat",
+  "hazardsLoading": "Memuat data gempa…",
+  "hazardsErrorTitle": "Data gempa tidak dapat dimuat",
   "hazardsErrorDescription": "Sumber data BMKG tidak dapat dijangkau. Coba lagi sebentar lagi.",
   "hazardsRetry": "Coba lagi",
   "noQuakes": "Tidak ada gempa terbaru untuk ditampilkan.",
@@ -39,19 +39,19 @@
     "coordinates": "Koordinat",
     "datetime": "Tanggal & waktu",
     "tsunami": "Potensi tsunami",
-    "tsunamiYes": "Ya — berpotensi tsunami",
-    "tsunamiNo": "Tidak berpotensi tsunami",
+    "tsunamiYes": "Berpotensi",
+    "tsunamiNo": "Tidak ada",
     "felt": "Dirasakan di"
   },
   "kategori": {
-    "bahari": "Wisata Bahari",
-    "tematik": "Wisata Tematik",
-    "alam-panorama": "Alam & Panorama",
-    "sejarah-rekreasi": "Sejarah & Rekreasi",
+    "bahari": "Wisata bahari",
+    "tematik": "Wisata tematik",
+    "alam-panorama": "Alam & panorama",
+    "sejarah-rekreasi": "Sejarah & rekreasi",
     "akomodasi": "Akomodasi",
     "kuliner": "Kuliner",
-    "kafe": "Kafe & Kopi",
-    "oleh-oleh": "Oleh-Oleh"
+    "kafe": "Kafe & kopi",
+    "oleh-oleh": "Oleh-oleh"
   },
   "detail": {
     "address": "Alamat",
@@ -72,7 +72,10 @@
     "advantages": "Keunggulan",
     "activities": "Aktivitas",
     "facilities": "Fasilitas",
-    "notes": "Perlu diketahui",
-    "disclaimer": "Jam operasional, harga, fasilitas, dan kontak dapat berubah. Konfirmasikan informasi terbaru kepada pengelola atau operator sebelum berkunjung."
-  }
+    "notes": "Perlu diketahui"
+  },
+  "clusterLabel": "{count} tempat, perbesar",
+  "directions": "Rute",
+  "share": "Bagikan",
+  "linkCopied": "Tautan disalin"
 }

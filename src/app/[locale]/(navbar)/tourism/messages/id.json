@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "One Day Trip Sibolga",
+    "title": "Sehari di Sibolga",
     "description": "Panduan perjalanan Sibolga berisi rute sehari, paket wisata, kafe, transportasi lokal, dan kontak penting."
   },
   "hero": {
-    "heading": "One Day Trip Sibolga",
+    "heading": "Sehari di Sibolga",
     "imageAlt": "Perahu wisata melintasi perairan Sibolga",
     "facts": ["1 hari", "3 destinasi utama", "Mulai Rp320.000"]
   },
-  "breadcrumb": "One Day Trip",
+  "breadcrumb": "Sehari di Sibolga",
   "intro": {
     "heading": "Satu hari, tiga wajah pesisir.",
-    "description": "Hanya punya waktu satu hari di Sibolga? Rencana perjalanan ini merangkai pantai, pulau, kuliner khas, dan panorama matahari terbenam dalam satu rute praktis—agar kunjungan singkatmu tetap terasa lengkap.",
+    "description": "Rencana perjalanan ini merangkai pantai, pulau, kuliner khas, dan panorama matahari terbenam dalam satu rute.",
     "note": "Rute dimulai dari Kota Sibolga dan berakhir di Bukit Panomboman."
   },
   "destinations": {
@@ -27,19 +27,18 @@
         "name": "Pulau Mursala",
         "label": "Bahari",
         "alt": "Air terjun yang mengalir ke laut di Pulau Mursala",
-        "description": "Pulau unggulan dengan air terjun ikonik yang langsung mengalir ke laut, panorama alami, dan pengalaman bahari yang menjadi inti perjalanan."
+        "description": "Pulau dengan air terjun yang langsung mengalir ke laut."
       },
       {
         "name": "Bukit Panomboman",
         "label": "Senja",
         "alt": "Pemandangan dari Bukit Panomboman saat senja",
-        "description": "Tempat bersantai di Bukit Panomboman dengan pemandangan Kota Sibolga dan hamparan laut dari ketinggian."
+        "description": "Bukit dengan pemandangan Kota Sibolga dan hamparan laut."
       }
     ]
   },
   "timeline": {
-    "heading": "Tiga belas jam menyusuri Sibolga",
-    "description": "Setiap perpindahan sudah diperhitungkan agar perjalanan tetap mengalir tanpa terburu-buru.",
+    "heading": "13 jam menyusuri Sibolga",
     "indicators": {
       "signup": "Perlu mendaftar",
       "recreation": "Kegiatan rekreasi",
@@ -55,7 +54,7 @@
       "depart": "Berangkat dari Kota Sibolga menuju Pantai Pandan.",
       "beach": "Menikmati suasana Pantai Pandan dan mencicipi kuliner lokal.",
       "crossing": "Menuju dermaga di kawasan Pandan untuk menyeberang ke Pulau Mursala.",
-      "island": "Menjelajahi Pulau Mursala dan menikmati keindahan Air Terjun Mursala.",
+      "island": "Menjelajahi Pulau Mursala dan air terjunnya.",
       "return": "Kembali menuju Kota Sibolga.",
       "lunch": "Makan di Seafood Malaya.",
       "souvenirs": "Menuju pusat oleh-oleh dan berbelanja Keripik Sambal khas Sibolga.",
@@ -65,24 +64,22 @@
     }
   },
   "planning": {
-    "heading": "Sebelum berangkat, siapkan mulai Rp320.000",
-    "description": "Ringkasan biaya dan semua titik yang perlu disimpan sebelum memulai perjalanan.",
+    "heading": "Siapkan sekitar Rp320.000",
     "stops": "Simpan titik perjalanan"
   },
   "cost": {
     "items": [
       {
         "name": "Estimasi perjalanan Pulau Mursala",
-        "detail": "Perjalanan kapal, tiket masuk, jaket pelampung, dan makan siang; konfirmasikan fasilitas kepada operator",
-        "price": "Mulai Rp300.000/orang*"
+        "detail": "Perjalanan kapal, tiket masuk, jaket pelampung, dan makan siang",
+        "price": "Mulai Rp300.000/orang"
       },
       {
         "name": "Parkir kendaraan",
         "detail": "Jika membawa kendaraan pribadi",
         "price": "Motor Rp5.000 · Mobil Rp10.000"
       }
-    ],
-    "summary": "Totalnya sekitar Rp320.000 per orang, belum termasuk transportasi menuju Sibolga serta pengeluaran pribadi untuk makan dan oleh-oleh. Harga bersifat perkiraan dan dapat berubah."
+    ]
   },
   "maps": {
     "heading": "Simpan titik perjalanannya",
@@ -112,9 +109,7 @@
   },
   "packages": {
     "heading": "Bandingkan paket sebelum memilih kapal",
-    "description": "Lima pilihan ini memberi gambaran rentang perjalanan ke Pulau Mursala dan Kalimantung, dari perjalanan sehari hingga tiga hari dua malam.",
     "open": "Lihat paket",
-    "disclaimer": "Harga, jadwal, titik kumpul, jumlah minimum peserta, dan fasilitas dapat berubah. Harga bertanda * berasal dari unggahan media sosial penyedia. Hubungi penyedia secara langsung sebelum membayar atau berangkat.",
     "items": [
       {
         "name": "Pulau Mursala Sibolga",
@@ -126,7 +121,7 @@
       {
         "name": "Kalimantung–Mursala",
         "duration": "1 hari",
-        "price": "Rp250.000/orang*",
+        "price": "Rp250.000/orang",
         "provider": "Kalimantung Traveling",
         "href": "https://www.instagram.com/kalimantungtraveling/reel/DXLsQlREj3z/?hl=en"
       },
@@ -154,12 +149,10 @@
     ]
   },
   "cafes": {
-    "heading": "Sembilan tempat untuk berhenti sejenak",
-    "description": "Dari kopi pagi hingga tempat berkumpul malam hari, daftar ini membantu memilih suasana yang sesuai di sekitar Kota Sibolga.",
+    "heading": "9 tempat untuk berhenti sejenak",
     "hours": "Jam buka",
     "price": "Kisaran harga",
     "suitableFor": "Cocok untuk",
-    "disclaimer": "Jam buka, harga, menu, dan kontak berasal dari panduan lapangan serta sumber publik dan dapat berubah. Konfirmasikan kepada tempat tujuan sebelum berkunjung.",
     "items": [
       {
         "name": "Aido Cafe",
@@ -249,8 +242,7 @@
     ]
   },
   "transport": {
-    "heading": "Bergerak di Sibolga tanpa bingung",
-    "description": "Pilihan lokal untuk perjalanan pendek di dalam kota. Ketersediaan dan tarif dapat berubah menurut rute dan waktu.",
+    "heading": "Bergerak di Sibolga",
     "coverage": "Jangkauan",
     "payment": "Pembayaran",
     "items": [
@@ -281,11 +273,9 @@
     ]
   },
   "contacts": {
-    "heading": "Simpan sebelum perjalanan dimulai",
-    "description": "Nomor penting yang sudah diperiksa melalui sumber pemerintah atau kepolisian. Gunakan layanan darurat hanya saat diperlukan.",
+    "heading": "Kontak darurat dan perjalanan",
     "call": "Telepon",
     "message": "Kirim WhatsApp",
-    "disclaimer": "Nomor dapat berubah. Jika sambungan gagal, mintalah bantuan tempat menginap atau petugas setempat untuk mendapatkan kontak terbaru.",
     "items": [
       {
         "name": "Layanan darurat kepolisian",
@@ -295,7 +285,7 @@
         "kind": "police"
       },
       {
-        "name": "Polres Sibolga — WhatsApp",
+        "name": "Polres Sibolga (WhatsApp)",
         "number": "0811 6520 041",
         "href": "https://wa.me/628116520041",
         "action": "message",
@@ -318,9 +308,9 @@
     ]
   },
   "tips": {
-    "heading": "Catatan kecil untuk perjalanan yang nyaman",
+    "heading": "Tips perjalanan",
     "items": [
-      "Datang pagi agar waktu perjalanan lebih optimal.",
+      "Berangkat pagi.",
       "Pastikan kondisi cuaca mendukung sebelum menuju Pulau Mursala.",
       "Gunakan pakaian nyaman dan alas kaki yang sesuai.",
       "Siapkan uang tunai secukupnya.",
@@ -328,7 +318,7 @@
     ]
   },
   "gallery": {
-    "heading": "Yang akan kamu temui sepanjang hari",
+    "heading": "Foto sepanjang rute",
     "images": {
       "pantaiPandan": "Pantai Pandan dan garis pantainya",
       "mursalaWater": "Pemandangan air jernih di dekat Pulau Mursala",

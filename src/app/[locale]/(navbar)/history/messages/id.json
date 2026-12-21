@@ -4,20 +4,20 @@
     "description": "Temukan bagaimana Sibolga tumbuh dari sebuah pelabuhan pulau menjadi kota pelabuhan yang berdiri di pantai barat Sumatera Utara."
   },
   "hero": {
-    "heading": "Sejarah Kami",
+    "heading": "Sejarah kami",
     "imageAlt": "Pemandangan panorama Sibolga dan Teluk Tapanuli, sekitar tahun 1928"
   },
   "intro": {
     "heading": "Sejarah Sibolga",
-    "subheading": "Dari Poncan Ketek ke Sibolga Modern",
+    "subheading": "Dari Poncan Ketek ke Sibolga modern",
     "paragraphs": [
       "Sebelum kota di daratan berdiri, teluk ini dijangkarkan oleh Pulau Poncan Ketek, tempat Datuk Bandar mengawasi perdagangan kapur barus, damar, rempah-rempah, dan emas.",
-      "Pada abad ke-19, Belanda memindahkan pelabuhan ke daratan sebagai Bandar Baru dan menjadikan Sibolga ibu kota Residensi Tapanuli, mengirim kopi, karet, dan damar hutan ke Eropa.",
-      "Setelah merdeka, Sibolga menjadi Daerah Otonom pada tahun 1946 dan Kotapraja pada tahun 1956. Kini ia adalah kotamadya terkecil di Indonesia, namun tetap menjadi gerbang penting menuju Nias dan rumah bagi banyak budaya."
+      "Pada abad ke-19, Belanda memindahkan pelabuhan ke daratan sebagai Bandar Baru. Sibolga menjadi ibu kota Residensi Tapanuli dan mengirim kopi, karet, serta damar hutan ke Eropa.",
+      "Setelah merdeka, Sibolga menjadi Daerah Otonom pada tahun 1946 dan Kotapraja pada tahun 1956. Kini Sibolga adalah kotamadya terkecil di Indonesia, pelabuhan transit menuju Nias, dan rumah bagi banyak budaya."
     ]
   },
   "timeline": {
-    "heading": "Sepanjang Abad"
+    "heading": "Sepanjang abad"
   },
   "eras": [
     {
@@ -36,8 +36,8 @@
     },
     {
       "year": "1900-an",
-      "title": "Kota Kemerdekaan",
-      "description": "Setelah Indonesia merdeka, Sibolga ditetapkan sebagai Daerah Otonom pada tahun 1946 dan menjadi Kotapraja berdasarkan Undang-Undang Nomor 8 Tahun 1956. Kini ia adalah kotamadya terkecil di Indonesia berdasarkan luas wilayah, namun tetap menjadi pelabuhan transit penting, khususnya menuju Pulau Nias, serta rumah bagi masyarakat multi-etnis Batak, Minangkabau, Melayu, Nias, Jawa, dan Tionghoa.",
+      "title": "Kota kemerdekaan",
+      "description": "Setelah Indonesia merdeka, Sibolga ditetapkan sebagai Daerah Otonom pada tahun 1946. Sibolga menjadi Kotapraja berdasarkan Undang-Undang Nomor 8 Tahun 1956. Kini Sibolga adalah kotamadya terkecil di Indonesia berdasarkan luas wilayah. Kota ini tetap menjadi pelabuhan transit, khususnya menuju Pulau Nias, serta rumah bagi masyarakat Batak, Minangkabau, Melayu, Nias, Jawa, dan Tionghoa.",
       "imageAlt": "Gudang perdagangan yang didirikan di Sibolga pada tahun 1950",
       "attribution": "Kompas.com"
     }

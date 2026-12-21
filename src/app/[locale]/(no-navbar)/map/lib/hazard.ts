@@ -78,6 +78,6 @@ export function normalizeQuakes(quakes: Earthquake[]): MapItem[] {
 function quakeLabel(q: Earthquake): { en: string; id: string } {
   const m = q.magnitude.toFixed(1);
   const region = q.region || `${q.lat.toFixed(2)}, ${q.lng.toFixed(2)}`;
-  const en = `M${m} — ${region}`;
+  const en = `M${m} · ${region}`;
   return { en, id: en };
 }

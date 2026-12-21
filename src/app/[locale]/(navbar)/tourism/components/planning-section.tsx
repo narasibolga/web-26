@@ -1,8 +1,4 @@
-import {
-  CarParking01Icon,
-  FerryBoatIcon,
-  MoneyBag02Icon,
-} from "@hugeicons/core-free-icons";
+import { CarParking01Icon, FerryBoatIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "cn";
 import { getTranslations } from "next-intl/server";
@@ -34,18 +30,9 @@ export async function PlanningSection({ locale }: PlanningSectionProps) {
       containerClassName="relative z-10 items-center gap-10 text-foreground md:gap-14"
     >
       <div className="relative z-10 max-w-2xl text-center">
-        <HugeiconsIcon
-          icon={MoneyBag02Icon}
-          size={50}
-          strokeWidth={1}
-          className="mx-auto mb-8"
-        />
         <SectionHeading id="planning-heading" className="text-balance">
           {t("planning.heading")}
         </SectionHeading>
-        <p className="mt-4 leading-7 text-pretty text-foreground/75 sm:mt-5 sm:text-lg sm:leading-8">
-          {t("planning.description")}
-        </p>
       </div>
 
       <div className="relative z-10 flex w-full flex-col gap-16 md:gap-24">
@@ -78,10 +65,6 @@ export async function PlanningSection({ locale }: PlanningSectionProps) {
               </div>
             ))}
           </dl>
-
-          <p className="mt-6 max-w-lg text-center leading-7 text-foreground/75">
-            {t("cost.summary")}
-          </p>
         </section>
 
         <section

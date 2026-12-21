@@ -4,12 +4,12 @@
   "imageAlt": "Boats on the water",
   "cards": {
     "0": {
-      "title": "Plan Your Day",
+      "title": "Plan your day",
       "description": "Follow a practical one-day route through beaches, island scenery, local food, and a sunset overlooking Sibolga.",
-      "cta": "View the Itinerary"
+      "cta": "View the itinerary"
     },
     "1": {
-      "title": "Find Your Place",
+      "title": "Find your place",
       "description": "Answer a few quick questions and discover the Sibolga destinations that best match your mood and travel style.",
       "cta": "Take the Pathfinder"
     }

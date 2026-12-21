@@ -38,14 +38,9 @@ export async function UsefulContactsSection({
       className="bg-primary text-primary-foreground"
       containerClassName="gap-12 md:gap-16"
     >
-      <div className="grid gap-6 md:grid-cols-[1fr_1.1fr] md:items-end">
-        <SectionHeading className="max-w-2xl text-balance">
-          {t("contacts.heading")}
-        </SectionHeading>
-        <p className="max-w-xl leading-7 text-pretty text-primary-foreground/70 md:justify-self-end">
-          {t("contacts.description")}
-        </p>
-      </div>
+      <SectionHeading className="max-w-2xl text-balance">
+        {t("contacts.heading")}
+      </SectionHeading>
 
       <div className="grid gap-4 md:grid-cols-2">
         {contacts.map((contact) => (
@@ -76,10 +71,6 @@ export async function UsefulContactsSection({
           </article>
         ))}
       </div>
-
-      <p className="max-w-3xl text-sm leading-6 text-primary-foreground/65">
-        {t("contacts.disclaimer")}
-      </p>
     </Section>
   );
 }

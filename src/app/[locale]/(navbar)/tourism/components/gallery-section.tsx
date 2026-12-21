@@ -1,5 +1,3 @@
-import { CameraNightMode01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations } from "next-intl/server";
 
 import { Section } from "../../../(components)/_primitives/section";
@@ -20,12 +18,6 @@ export async function GallerySection({ locale }: GallerySectionProps) {
 
   return (
     <Section containerClassName="items-center gap-5 text-center">
-      <HugeiconsIcon
-        icon={CameraNightMode01Icon}
-        size={50}
-        strokeWidth={1}
-        className="mb-2"
-      />
       <SectionHeading className="max-w-2xl text-balance">
         {t("gallery.heading")}
       </SectionHeading>

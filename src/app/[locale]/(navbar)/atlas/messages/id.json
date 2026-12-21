@@ -11,8 +11,8 @@
     "heading": "Memetakan Angin Nauli",
     "subheading": "Koleksi kartografi karya tim kami",
     "paragraphs": [
-      "Atlas ini menghimpun empat peta tematik yang disusun melalui survei lapangan, citra satelit, dan analisis geospasial. Keempatnya menyajikan gambaran berlapis mengenai topografi, tutupan lahan, bentang hayati, dan risiko longsor di Angin Nauli.",
-      "Gunakan pratinjau yang telah dioptimalkan untuk melihat gambaran umum, lalu buka PDF asli untuk memeriksa legenda, grid koordinat, skala, dan detail peta secara lengkap."
+      "Atlas ini menghimpun 4 peta tematik yang disusun melalui survei lapangan, citra satelit, dan analisis geospasial. Peta-peta ini menunjukkan topografi, tutupan lahan, flora, dan risiko longsor di Angin Nauli.",
+      "Buka PDF setiap peta untuk melihat legenda, grid koordinat, dan skala secara lengkap."
     ]
   },
   "actions": {
@@ -20,32 +20,28 @@
   },
   "maps": [
     {
-      "eyebrow": "Peta 01",
-      "title": "Kemiringan Lereng",
-      "description": "Klasifikasi medan yang menampilkan tingkat kemiringan dari 0-8% hingga lebih dari 45%. Peta ini memperlihatkan dengan jelas peralihan tajam dari kawasan terbangun yang lebih rendah menuju bagian dalam Angin Nauli yang curam.",
+      "title": "Kemiringan lereng",
+      "description": "Klasifikasi medan yang menampilkan tingkat kemiringan dari 0–8% hingga lebih dari 45%. Peta ini menunjukkan peralihan tajam dari kawasan terbangun yang lebih rendah ke bagian dalam Angin Nauli yang curam.",
       "imageAlt": "Peta tematik kemiringan lereng Angin Nauli dengan lima kelas kemiringan",
-      "attribution": "Tim kami · 2026"
+      "attribution": "KKN PPM UGM NaraSibolga 2026"
     },
     {
-      "eyebrow": "Peta 02",
-      "title": "Tata Guna Lahan",
+      "title": "Tata guna lahan",
       "description": "Interpretasi tata guna lahan Angin Nauli yang dikelompokkan menjadi permukiman, vegetasi, dan tanah terbuka. Peta ini menonjolkan vegetasi yang mendominasi bagian dalam serta pola kawasan terbangun di sisi selatan dan barat.",
       "imageAlt": "Peta tata guna lahan Angin Nauli yang menunjukkan permukiman, vegetasi, dan tanah terbuka",
-      "attribution": "Tim kami · 2026"
+      "attribution": "KKN PPM UGM NaraSibolga 2026"
     },
     {
-      "eyebrow": "Peta 03",
-      "title": "Sebaran Jenis Flora",
-      "description": "Inventarisasi lapangan yang memetakan sebaran jenis flora, termasuk pinus, ketapang, kelapa, cokelat, sukun, waru, pinang, karet, mahoni, akasia, dan jati di wilayah Angin Nauli.",
+      "title": "Sebaran jenis flora",
+      "description": "Inventarisasi lapangan 11 jenis flora yang teramati di Angin Nauli: pinus, ketapang, kelapa, cokelat, sukun, waru, pinang, karet, mahoni, akasia, dan jati.",
       "imageAlt": "Peta sebaran flora Angin Nauli dengan titik pengamatan lapangan dan foto jenis tanaman",
-      "attribution": "Tim kami · 2026"
+      "attribution": "KKN PPM UGM NaraSibolga 2026"
     },
     {
-      "eyebrow": "Peta 04",
-      "title": "Sebaran Titik Longsor",
-      "description": "Peta hasil survei lapangan yang menunjukkan empat titik longsor terdokumentasi di Angin Nauli, lengkap dengan foto dan lokasinya di atas citra satelit. Peta ini menghubungkan topografi dengan lokasi terjadinya pergerakan lereng.",
+      "title": "Sebaran titik longsor",
+      "description": "Peta hasil survei lapangan yang menunjukkan 4 titik longsor terdokumentasi di Angin Nauli, lengkap dengan foto dan lokasinya di atas citra satelit. Peta ini menghubungkan topografi dengan lokasi terjadinya pergerakan lereng.",
       "imageAlt": "Peta sebaran titik longsor Angin Nauli dengan empat foto lapangan",
-      "attribution": "Tim kami · 2026"
+      "attribution": "KKN PPM UGM NaraSibolga 2026"
     }
   ]
 }

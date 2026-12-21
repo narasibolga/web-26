@@ -1,5 +1,3 @@
-import { InformationCircleIcon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations } from "next-intl/server";
 
 import { Section } from "../../../(components)/_primitives/section";
@@ -18,7 +16,6 @@ export async function TipsSection({ locale }: TipsSectionProps) {
       className="bg-primary text-primary-foreground"
       containerClassName="items-center gap-10 text-center"
     >
-      <HugeiconsIcon icon={InformationCircleIcon} size={50} strokeWidth={1} />
       <SectionHeading className="max-w-2xl text-balance">
         {t("tips.heading")}
       </SectionHeading>

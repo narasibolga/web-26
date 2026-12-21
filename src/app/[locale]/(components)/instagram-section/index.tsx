@@ -1,4 +1,4 @@
-import { ArrowRight01Icon, Copy01Icon } from "@hugeicons/core-free-icons";
+import { Copy01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
@@ -41,11 +41,6 @@ export async function InstagramSection({ locale }: { locale: Locale }) {
         <SectionHeading className="mb-6 text-4xl text-[#1a4d3e] md:text-5xl">
           {t("heading")}
         </SectionHeading>
-        <p className="mb-10 max-w-xl text-lg text-[#1a4d3e]/80 md:text-xl">
-          {t("subtitle")}
-          <br className="hidden md:block" />
-          {t("subtitleBrand")}
-        </p>
 
         <Button
           variant="outline-foreground"
@@ -59,7 +54,6 @@ export async function InstagramSection({ locale }: { locale: Locale }) {
           }
         >
           {t("button")}
-          <HugeiconsIcon icon={ArrowRight01Icon} className="ml-2 size-4" />
         </Button>
       </div>
 

@@ -58,12 +58,9 @@ export async function AtlasArticle() {
       {maps.map(({ index, image, pdf, className, buttonVariant }) => (
         <section className={className} key={index}>
           <Container className="items-center gap-8 py-24 text-center md:py-32">
-            <div className="flex max-w-xl flex-col items-center gap-3">
-              <p className="text-sm tracking-widest uppercase">
-                {t(`maps.${index}.eyebrow`)}
-              </p>
-              <SectionHeading>{t(`maps.${index}.title`)}</SectionHeading>
-            </div>
+            <SectionHeading className="max-w-xl">
+              {t(`maps.${index}.title`)}
+            </SectionHeading>
 
             <figure className="w-full max-w-5xl">
               <div className="relative aspect-[842/595] overflow-hidden rounded-lg">

@@ -4,12 +4,12 @@
   "imageAlt": "Perahu di atas air",
   "cards": {
     "0": {
-      "title": "Rencanakan Harimu",
+      "title": "Rencanakan harimu",
       "description": "Ikuti rute sehari yang praktis melalui pantai, panorama pulau, kuliner lokal, dan senja yang menghadap Sibolga.",
-      "cta": "Lihat Rencana Perjalanan"
+      "cta": "Lihat rencana perjalanan"
     },
     "1": {
-      "title": "Temukan Tempatmu",
+      "title": "Temukan tempatmu",
       "description": "Jawab beberapa pertanyaan singkat dan temukan destinasi Sibolga yang paling sesuai dengan suasana hati dan gaya perjalananmu.",
       "cta": "Ikuti Pathfinder"
     }

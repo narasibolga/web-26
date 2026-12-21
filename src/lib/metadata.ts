@@ -8,7 +8,7 @@ export const SOCIAL_IMAGE = {
   url: `${SITE_URL}/opengraph-image.png`,
   width: 1200,
   height: 630,
-  alt: "NaraSibolga — KKN Sibolga North Sumatra",
+  alt: "NaraSibolga, KKN Sibolga North Sumatra",
 } as const;
 
 export function localeStaticParams() {

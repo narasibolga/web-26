@@ -79,7 +79,7 @@ export function GalleryClient() {
               <TabsTrigger
                 key={key}
                 value={key}
-                className="flex-none rounded-none border-none px-0 py-0 text-sm font-medium text-white/80 uppercase after:bg-white hover:text-white data-[selected]:bg-transparent data-[selected]:text-white data-[selected]:underline dark:text-white/80 dark:data-[selected]:text-white"
+                className="flex-none rounded-none border-none px-0 py-0 text-sm font-medium text-white/80 uppercase after:hidden hover:text-white data-[selected]:bg-transparent data-[selected]:text-white data-[selected]:underline dark:text-white/80 dark:data-[selected]:text-white"
               >
                 {weekLabel(key)}
               </TabsTrigger>

@@ -3,12 +3,12 @@
   "introTitle": "Temukan tempatmu di Sibolga",
   "introDescription": "Jawab beberapa pertanyaan tentang suasana hatimu dan kami akan mencocokkannya dengan tempat yang pas.",
   "introStart": "Mulai",
-  "progress": "{n} dari {total} Pertanyaan",
+  "progress": "Pertanyaan {n} dari {total}",
   "next": "Lanjut",
   "previous": "Sebelumnya",
-  "submitConfirmTitle": "Kirim jawabanmu?",
+  "submitConfirmTitle": "Siap melihat tempat yang cocok?",
   "submitConfirmDescription": "Kami akan mencocokkan suasana hatimu dengan tempat-tempat di Sibolga.",
-  "submit": "Kirim",
+  "submit": "Lihat hasilku",
   "back": "Kembali",
   "yourPicks": "Pilihan teratas untukmu",
   "yourPicksDescription": "Berdasarkan jawabanmu, ini tempat-tempat di Sibolga yang paling cocok buatmu.",
@@ -29,7 +29,7 @@
   "archetypes": {
     "MRN": {
       "name": "Sang Pengamat Pasang",
-      "blurb": "Kamu tertarik pada laut dan bertahan hingga matahari terbenam. Hari yang tenang, pasir lembut, dan kamera yang selalu siap — pantai adalah tempatmu bernapas lega."
+      "blurb": "Kamu tertarik pada laut dan bertahan hingga matahari terbenam. Hari yang tenang, pasir lembut, dan kamera yang selalu siap. Pantai adalah tempatmu bernapas lega."
     },
     "VYG": {
       "name": "Sang Pelayar",
@@ -41,19 +41,19 @@
     },
     "SKR": {
       "name": "Sang Pencari",
-      "blurb": "Terowongan tua, dermaga kolonial, benteng perang — kamu mencari cerita yang disimpan diam-diam oleh sebuah tempat, sejauh mungkin dari keramaian."
+      "blurb": "Terowongan tua, dermaga kolonial, benteng perang. Kamu mencari cerita yang disimpan diam-diam oleh sebuah tempat, sejauh mungkin dari keramaian."
     },
     "ANC": {
       "name": "Sang Pertapa",
-      "blurb": "Kamu datang untuk menghilang sedikit. Pantai tersembunyi, air terjun yang sepi, angin di antara pohon — keheningan adalah intinya."
+      "blurb": "Kamu datang untuk menghilang sedikit. Pantai tersembunyi, air terjun yang sepi, angin di antara pohon. Keheningan adalah intinya."
     },
     "SOC": {
       "name": "Sang Sosialita",
-      "blurb": "Kamu menemukan kehangatan di tengah hiruk-pikuk — pasar, tepi laut, dan perjalanan bersama keluarga. Kebersamaan dan kenyamanan, bukan penaklukan."
+      "blurb": "Kamu menemukan kehangatan di tengah hiruk-pikuk: pasar, tepi laut, dan perjalanan bersama keluarga. Kebersamaan dan kenyamanan, bukan penaklukan."
     },
     "CRO": {
       "name": "Sang Pencatat",
-      "blurb": "Kamu melihat Sibolga lewat lensa. Bangunan tua, cahaya pelabuhan, tangga dengan masa lalu — setiap bidik adalah cara kecil untuk mengingat."
+      "blurb": "Kamu melihat Sibolga lewat lensa. Bangunan tua, cahaya pelabuhan, tangga dengan masa lalu. Setiap bidikan adalah cara kecil untuk mengingat."
     },
     "DRF": {
       "name": "Sang Penyusur",

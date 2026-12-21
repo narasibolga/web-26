@@ -4,14 +4,14 @@
     "description": "Weekly photo recaps from the NaraSibolga team's time in Sibolga."
   },
   "hero": {
-    "heading": "Photo Gallery",
+    "heading": "Photo gallery",
     "imageAlt": "Sibolga harbor"
   },
   "week": "Week {n}",
   "photoAlt": "Sibolga in week {week}, photo {photo}",
   "empty": {
     "title": "No photos yet",
-    "description": "Watch this space—each week holds its own story and moments."
+    "description": "Photos from each week will appear here."
   },
   "lightbox": {
     "previous": "Previous photo",

@@ -4,7 +4,7 @@
     "description": "Stories, updates, and notes from the NaraSibolga team."
   },
   "hero": {
-    "heading": "Tales of Our Visit",
+    "heading": "Tales of our visit",
     "imageAlt": "Sibolga harbor"
   },
   "comingSoon": {
@@ -28,6 +28,6 @@
   "by": "By {author}",
   "readingTime": "{minutes} min read",
   "related": {
-    "title": "Related Programs"
+    "title": "Related programs"
   }
 }

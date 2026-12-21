@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "One Day Trip Sibolga",
+    "title": "One day in Sibolga",
     "description": "A Sibolga travel guide with a one-day itinerary, tour packages, cafés, local transport, and useful contacts."
   },
   "hero": {
-    "heading": "One Day Trip Sibolga",
+    "heading": "One day in Sibolga",
     "imageAlt": "Tour boats crossing the waters of Sibolga",
     "facts": ["1 day", "3 main stops", "From IDR 320,000"]
   },
-  "breadcrumb": "One Day Trip",
+  "breadcrumb": "One day in Sibolga",
   "intro": {
     "heading": "One day, three sides of the coast.",
-    "description": "Only have one day in Sibolga? This itinerary brings together the beach, island scenery, local food, and a sunset panorama in one practical route—so a short stay still feels complete.",
+    "description": "This itinerary covers the beach, island scenery, local food, and a sunset panorama in one route.",
     "note": "The route starts in Sibolga City and ends at Bukit Panomboman."
   },
   "destinations": {
@@ -27,19 +27,18 @@
         "name": "Mursala Island",
         "label": "Island",
         "alt": "A waterfall flowing into the sea at Mursala Island",
-        "description": "An island escape with an iconic waterfall that drops straight into the sea, pristine scenery, and the day’s signature marine experience."
+        "description": "An island with a waterfall that drops straight into the sea."
       },
       {
         "name": "Bukit Panomboman",
         "label": "Sunset",
         "alt": "The evening view from Bukit Panomboman",
-        "description": "A relaxed hilltop stop at Bukit Panomboman overlooking Sibolga City and the surrounding sea."
+        "description": "A hilltop overlooking Sibolga City and the surrounding sea."
       }
     ]
   },
   "timeline": {
-    "heading": "Thirteen hours around Sibolga",
-    "description": "Each transfer is accounted for, keeping the day flowing without feeling rushed.",
+    "heading": "13 hours around Sibolga",
     "indicators": {
       "signup": "Requires sign-up",
       "recreation": "Recreation activity",
@@ -55,7 +54,7 @@
       "depart": "Leave Sibolga City for Pantai Pandan.",
       "beach": "Enjoy Pantai Pandan and sample local food.",
       "crossing": "Head to the Pandan jetty for the crossing to Mursala Island.",
-      "island": "Explore Mursala Island and its celebrated waterfall.",
+      "island": "Explore Mursala Island and its waterfall.",
       "return": "Return to Sibolga City.",
       "lunch": "Lunch at Seafood Malaya.",
       "souvenirs": "Visit a local shop for Sibolga chilli crackers and souvenirs.",
@@ -65,24 +64,22 @@
     }
   },
   "planning": {
-    "heading": "Before you go, here's a plan for IDR 320,000",
-    "description": "A quick budget and every stop to save before setting out.",
+    "heading": "Plan for about IDR 320,000",
     "stops": "Save these stops"
   },
   "cost": {
     "items": [
       {
         "name": "Estimated Mursala Island trip",
-        "detail": "Boat trip, admission, life jacket, and lunch; confirm inclusions with the operator",
-        "price": "From IDR 300,000/person*"
+        "detail": "Boat trip, admission, life jacket, and lunch",
+        "price": "From IDR 300,000/person"
       },
       {
         "name": "Vehicle parking",
         "detail": "If bringing your own vehicle",
         "price": "Motorbike IDR 5,000 · Car IDR 10,000"
       }
-    ],
-    "summary": "This comes to about IDR 320,000 per person, excluding transport to Sibolga and personal spending on additional food or souvenirs. Prices are estimates and may change."
+    ]
   },
   "maps": {
     "heading": "Save every stop",
@@ -112,9 +109,7 @@
   },
   "packages": {
     "heading": "Compare packages before choosing a boat",
-    "description": "These five options show the range of trips to Mursala and Kalimantung, from a single day to three days and two nights.",
     "open": "View package",
-    "disclaimer": "Prices, schedules, meeting points, minimum group sizes, and inclusions may change. The price marked * comes from the provider's social-media post. Contact the provider directly before paying or departing.",
     "items": [
       {
         "name": "Mursala Island Sibolga",
@@ -126,7 +121,7 @@
       {
         "name": "Kalimantung–Mursala",
         "duration": "1 day",
-        "price": "IDR 250,000/person*",
+        "price": "IDR 250,000/person",
         "provider": "Kalimantung Traveling",
         "href": "https://www.instagram.com/kalimantungtraveling/reel/DXLsQlREj3z/?hl=en"
       },
@@ -154,12 +149,10 @@
     ]
   },
   "cafes": {
-    "heading": "Nine places to slow down",
-    "description": "From an early coffee to a late-night gathering, this directory helps you choose a setting around Sibolga City.",
+    "heading": "9 places to slow down",
     "hours": "Hours",
     "price": "Price range",
     "suitableFor": "Good for",
-    "disclaimer": "Hours, prices, menus, and contacts come from the field guide and public listings and may change. Confirm with the venue before visiting.",
     "items": [
       {
         "name": "Aido Cafe",
@@ -249,8 +242,7 @@
     ]
   },
   "transport": {
-    "heading": "Getting around Sibolga without the guesswork",
-    "description": "Local options for short trips across the city. Availability and fares may vary by route and time of day.",
+    "heading": "Getting around Sibolga",
     "coverage": "Coverage",
     "payment": "Payment",
     "items": [
@@ -281,11 +273,9 @@
     ]
   },
   "contacts": {
-    "heading": "Save these before setting out",
-    "description": "Useful numbers checked against government or police sources. Use emergency services only when needed.",
+    "heading": "Emergency and travel contacts",
     "call": "Call",
     "message": "Open WhatsApp",
-    "disclaimer": "Numbers may change. If a call does not connect, ask your accommodation or a local official for the latest contact.",
     "items": [
       {
         "name": "Police emergency service",
@@ -295,7 +285,7 @@
         "kind": "police"
       },
       {
-        "name": "Sibolga Police — WhatsApp",
+        "name": "Sibolga Police (WhatsApp)",
         "number": "0811 6520 041",
         "href": "https://wa.me/628116520041",
         "action": "message",
@@ -318,9 +308,9 @@
     ]
   },
   "tips": {
-    "heading": "Small notes for an easier day",
+    "heading": "Tips for the day",
     "items": [
-      "Start early to make the most of the day.",
+      "Start early.",
       "Check the weather before crossing to Mursala Island.",
       "Wear comfortable clothing and suitable footwear.",
       "Carry enough cash for smaller purchases.",
@@ -328,7 +318,7 @@
     ]
   },
   "gallery": {
-    "heading": "What you will meet along the way",
+    "heading": "Photos from the route",
     "images": {
       "pantaiPandan": "Pantai Pandan and its shoreline",
       "mursalaWater": "Clear water view near Mursala Island",

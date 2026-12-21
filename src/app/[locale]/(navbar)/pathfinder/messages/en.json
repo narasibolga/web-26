@@ -3,12 +3,12 @@
   "introTitle": "Find your spot in Sibolga",
   "introDescription": "Answer a few questions about your mood and we'll match you with places that fit.",
   "introStart": "Start",
-  "progress": "{n} of {total} Questions",
+  "progress": "Question {n} of {total}",
   "next": "Next",
   "previous": "Previous",
-  "submitConfirmTitle": "Submit your answers?",
+  "submitConfirmTitle": "Ready to see your matches?",
   "submitConfirmDescription": "We'll match your mood to places around Sibolga.",
-  "submit": "Submit",
+  "submit": "See my matches",
   "back": "Back",
   "yourPicks": "Your top picks",
   "yourPicksDescription": "Based on your answers, here are the places in Sibolga that suit you best.",
@@ -29,7 +29,7 @@
   "archetypes": {
     "MRN": {
       "name": "The Tidewatcher",
-      "blurb": "You drift toward the sea and stay for the sunset. Easy days, soft sand, and a camera within reach — the coast is where you exhale."
+      "blurb": "You drift toward the sea and stay for the sunset. Easy days, soft sand, and a camera within reach. The coast is where you exhale."
     },
     "VYG": {
       "name": "The Voyager",
@@ -41,19 +41,19 @@
     },
     "SKR": {
       "name": "The Seeker",
-      "blurb": "Old tunnels, colonial quays, wartime forts — you go looking for the story a place is quietly keeping, preferably away from the crowd."
+      "blurb": "Old tunnels, colonial quays, wartime forts. You go looking for the story a place is quietly keeping, preferably away from the crowd."
     },
     "ANC": {
       "name": "The Anchorite",
-      "blurb": "You came to disappear a little. A hidden beach, a waterfall no one's at, the wind through the trees — silence is the whole point."
+      "blurb": "You came to disappear a little. A hidden beach, a waterfall no one's at, the wind through the trees. Silence is the whole point."
     },
     "SOC": {
       "name": "The Socialite",
-      "blurb": "You find warmth in the bustle — the market, the waterfront, the family day out. Company and comfort, not conquest."
+      "blurb": "You find warmth in the bustle: the market, the waterfront, the family day out. Company and comfort, not conquest."
     },
     "CRO": {
       "name": "The Chronicler",
-      "blurb": "You see Sibolga through a lens. Old buildings, harbor light, staircases with a past — every frame is a small act of remembering."
+      "blurb": "You see Sibolga through a lens. Old buildings, harbor light, staircases with a past. Every frame is a small act of remembering."
     },
     "DRF": {
       "name": "The Drifter",

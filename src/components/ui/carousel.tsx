@@ -63,7 +63,7 @@ function CarouselContent({
   const { orientation, align } = React.useContext(CarouselLayoutContext);
 
   return (
-    <CarouselPrimitive.CarouselViewport className="overflow-hidden outline-none">
+    <CarouselPrimitive.CarouselViewport className="[scrollbar-width:none] outline-none">
       <CarouselPrimitive.CarouselContent
         className={cn(
           "flex",

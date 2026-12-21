@@ -1,5 +1,3 @@
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 
@@ -17,7 +15,7 @@ export async function HistorySection({ locale }: Props) {
   return (
     <Container className="relative min-h-[50vh] items-center justify-center overflow-hidden">
       <Image
-        src="/mohonk-history.jpg"
+        src="/images/sibolga-bay-1880-1910.jpg"
         alt={t("imageAlt")}
         fill
         priority
@@ -37,7 +35,6 @@ export async function HistorySection({ locale }: Props) {
           render={<Link href="/history" />}
         >
           {t("button")}
-          <HugeiconsIcon icon={ArrowRight01Icon} className="ml-2 size-4" />
         </Button>
       </div>
     </Container>

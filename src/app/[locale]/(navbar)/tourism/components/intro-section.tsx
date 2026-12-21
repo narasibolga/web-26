@@ -1,5 +1,3 @@
-import { CalendarClockIcon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations } from "next-intl/server";
 
 import { PageBreadcrumb } from "@/components/page-breadcrumb";
@@ -25,13 +23,7 @@ export async function IntroSection({ locale }: IntroSectionProps) {
         currentLabel={t("breadcrumb")}
       />
 
-      <HugeiconsIcon
-        icon={CalendarClockIcon}
-        size={50}
-        strokeWidth={1}
-        className="mt-8"
-      />
-      <SectionHeading className="max-w-3xl text-balance">
+      <SectionHeading className="mt-8 max-w-3xl text-balance">
         {t("intro.heading")}
       </SectionHeading>
       <p className="max-w-2xl font-heading text-lg leading-8 text-pretty text-muted-foreground">

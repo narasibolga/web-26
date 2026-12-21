@@ -26,9 +26,20 @@ type MapNavPanelProps = {
   showSearch: boolean;
   snapPoint: SnapPoint | null;
   onSnapPointChange: (snapPoint: SnapPoint) => void;
+  desktopHeader: React.ReactNode;
 };
 
-const SNAP_POINTS: SnapPoint[] = ["110px", 0.5, 1];
+export const DESKTOP_QUERY = "(min-width: 1024px)";
+export const COLLAPSED_SNAP_POINT = 110;
+export const MIDDLE_SNAP_POINT = 0.5;
+// left-4 + w-[360px] of the desktop panel below.
+export const DESKTOP_PANEL_INSET = 376;
+
+const SNAP_POINTS: SnapPoint[] = [
+  `${COLLAPSED_SNAP_POINT}px`,
+  MIDDLE_SNAP_POINT,
+  1,
+];
 
 export function MapNavPanel({
   children,
@@ -37,12 +48,13 @@ export function MapNavPanel({
   showSearch,
   snapPoint,
   onSnapPointChange,
+  desktopHeader,
 }: MapNavPanelProps) {
   const t = useTranslations("map");
-  const isDesktop = useMediaQuery("(min-width: 1024px)");
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
 
   const searchInput = showSearch && (
-    <InputGroup className="border-border bg-white">
+    <InputGroup className="border-foreground/30 bg-background shadow-xs">
       <InputGroupAddon>
         <HugeiconsIcon icon={Search01Icon} className="text-muted-foreground" />
       </InputGroupAddon>
@@ -68,12 +80,17 @@ export function MapNavPanel({
 
   if (isDesktop) {
     return (
-      <div className="pointer-events-none absolute top-16 bottom-4 left-4 z-20 w-[360px]">
-        <div className="pointer-events-auto flex h-full max-h-[calc(100dvh-5rem)] flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-md">
+      <div className="pointer-events-none absolute top-4 bottom-4 left-4 z-20 w-[360px]">
+        <div className="pointer-events-auto flex h-full flex-col overflow-hidden rounded-2xl border border-foreground/15 bg-background shadow-md">
+          <div className="flex shrink-0 items-center justify-between gap-2 p-3">
+            {desktopHeader}
+          </div>
           {searchInput && (
-            <div className="shrink-0 p-4 pb-2">{searchInput}</div>
+            <div className="shrink-0 px-3 pb-3">{searchInput}</div>
           )}
-          <ScrollArea className="min-h-0 flex-1">{children}</ScrollArea>
+          <ScrollArea className="min-h-0 flex-1 mask-b-from-[calc(100%-2.5rem)]">
+            {children}
+          </ScrollArea>
         </div>
       </div>
     );

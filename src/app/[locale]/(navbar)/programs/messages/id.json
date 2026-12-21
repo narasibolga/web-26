@@ -4,7 +4,7 @@
     "description": "Kisah, pembaruan, dan catatan dari tim NaraSibolga."
   },
   "hero": {
-    "heading": "Cerita Kunjungan Kami",
+    "heading": "Cerita kunjungan kami",
     "imageAlt": "Pelabuhan Sibolga"
   },
   "comingSoon": {
@@ -28,6 +28,6 @@
   "by": "Oleh {author}",
   "readingTime": "{minutes} menit baca",
   "related": {
-    "title": "Program Terkait"
+    "title": "Program terkait"
   }
 }

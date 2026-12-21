@@ -4,14 +4,14 @@
     "description": "Rekap foto mingguan dari tim NaraSibolga di Sibolga."
   },
   "hero": {
-    "heading": "Galeri Foto",
+    "heading": "Galeri foto",
     "imageAlt": "Pelabuhan Sibolga"
   },
   "week": "Minggu {n}",
   "photoAlt": "Sibolga pada minggu ke-{week}, foto {photo}",
   "empty": {
     "title": "Belum ada foto",
-    "description": "Nantikan eksplorasi kami di sini—setiap minggu menyimpan cerita dan momen tersendiri."
+    "description": "Foto dari setiap minggu akan muncul di sini."
   },
   "lightbox": {
     "previous": "Foto sebelumnya",

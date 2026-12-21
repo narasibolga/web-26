@@ -1,7 +1,6 @@
 import {
   ClipboardPenIcon,
   DollarCircleIcon,
-  Route01Icon,
   RunningShoesIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -35,17 +34,17 @@ const itinerary = [
       { activityKey: "depart", time: "08.00", indicators: [] },
       {
         activityKey: "beach",
-        time: "08.30—10.00",
+        time: "08.30–10.00",
         indicators: ["recreation", "fee"],
       },
       {
         activityKey: "crossing",
-        time: "10.00—10.30",
+        time: "10.00–10.30",
         indicators: ["signup", "fee"],
       },
       {
         activityKey: "island",
-        time: "10.30—14.30",
+        time: "10.30–14.30",
         indicators: ["recreation", "fee"],
       },
     ],
@@ -53,11 +52,11 @@ const itinerary = [
   {
     periodKey: "afternoon",
     items: [
-      { activityKey: "return", time: "14.30—15.00", indicators: [] },
-      { activityKey: "lunch", time: "15.00—16.00", indicators: ["fee"] },
+      { activityKey: "return", time: "14.30–15.00", indicators: [] },
+      { activityKey: "lunch", time: "15.00–16.00", indicators: ["fee"] },
       {
         activityKey: "souvenirs",
-        time: "16.00—17.20",
+        time: "16.00–17.20",
         indicators: ["fee"],
       },
     ],
@@ -65,10 +64,10 @@ const itinerary = [
   {
     periodKey: "evening",
     items: [
-      { activityKey: "hillTravel", time: "17.20—17.45", indicators: [] },
+      { activityKey: "hillTravel", time: "17.20–17.45", indicators: [] },
       {
         activityKey: "sunset",
-        time: "17.45—21.00",
+        time: "17.45–21.00",
         indicators: ["recreation"],
       },
     ],
@@ -93,13 +92,9 @@ export async function TimelineSection({ locale }: TimelineSectionProps) {
       className="bg-primary"
       containerClassName="items-center gap-10 text-center text-secondary-foreground"
     >
-      <HugeiconsIcon icon={Route01Icon} size={50} strokeWidth={1} />
       <SectionHeading className="max-w-2xl text-balance">
         {t("timeline.heading")}
       </SectionHeading>
-      <p className="max-w-xl leading-7 text-pretty text-secondary-foreground/80">
-        {t("timeline.description")}
-      </p>
 
       <div className="mt-6 flex w-full max-w-5xl flex-col gap-6 text-left">
         {itinerary.map((period) => (

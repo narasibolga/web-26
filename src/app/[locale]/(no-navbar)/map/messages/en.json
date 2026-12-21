@@ -1,26 +1,26 @@
 {
   "title": "Discover Sibolga",
-  "hazardTitle": "Earthquake Activity",
-  "backHome": "Back to Home",
-  "noLocations": "No other points yet.",
-  "searchPlaceholder": "Search locations...",
+  "hazardTitle": "Earthquake activity",
+  "backHome": "Back to home",
+  "noLocations": "No other places yet.",
+  "searchPlaceholder": "Search places…",
   "clearSearch": "Clear search",
   "resizeDrawer": "Resize panel",
-  "noMatchesTitle": "No matches",
-  "noMatchesDescription": "Clear the filters to see all locations.",
-  "resetFilter": "Reset filter",
-  "mapLoading": "Loading map...",
-  "mapError": "The map could not be loaded. Check your internet connection.",
+  "noMatchesTitle": "No places match",
+  "noMatchesDescription": "Try another category, or clear the filters.",
+  "resetFilter": "Clear filters",
+  "mapLoading": "Loading map…",
+  "mapError": "The map couldn’t load. Check your internet connection.",
   "backToList": "Back to list",
   "carousel": {
     "previous": "Previous image",
     "next": "Next image"
   },
   "viewInGoogleMaps": "View in Google Maps",
-  "hazardsLoading": "Loading earthquake data...",
-  "hazardsErrorTitle": "Can't load data",
-  "hazardsErrorDescription": "BMKG's feed could not be reached. Try again in a moment.",
-  "hazardsRetry": "Retry",
+  "hazardsLoading": "Loading earthquake data…",
+  "hazardsErrorTitle": "Couldn’t load earthquakes",
+  "hazardsErrorDescription": "BMKG’s feed couldn’t be reached. Try again in a moment.",
+  "hazardsRetry": "Try again",
   "noQuakes": "No recent earthquakes to show.",
   "mode": {
     "label": "Map mode",
@@ -39,18 +39,18 @@
     "coordinates": "Coordinates",
     "datetime": "Date & time",
     "tsunami": "Tsunami potential",
-    "tsunamiYes": "Yes — potential tsunami",
-    "tsunamiNo": "No tsunami potential",
+    "tsunamiYes": "Possible",
+    "tsunamiNo": "None",
     "felt": "Felt in"
   },
   "kategori": {
-    "bahari": "Marine Tourism",
-    "tematik": "Themed Attractions",
-    "alam-panorama": "Nature & Panoramas",
-    "sejarah-rekreasi": "History & Recreation",
+    "bahari": "Marine tourism",
+    "tematik": "Themed attractions",
+    "alam-panorama": "Nature & panoramas",
+    "sejarah-rekreasi": "History & recreation",
     "akomodasi": "Accommodation",
     "kuliner": "Culinary",
-    "kafe": "Cafés & Coffee",
+    "kafe": "Cafés & coffee",
     "oleh-oleh": "Souvenirs"
   },
   "detail": {
@@ -72,7 +72,10 @@
     "advantages": "Why visit",
     "activities": "Things to do",
     "facilities": "Facilities",
-    "notes": "Good to know",
-    "disclaimer": "Hours, prices, facilities, and contact details may change. Confirm the latest information with the venue or operator before visiting."
-  }
+    "notes": "Good to know"
+  },
+  "clusterLabel": "{count} places, zoom in",
+  "directions": "Directions",
+  "share": "Share",
+  "linkCopied": "Link copied"
 }
