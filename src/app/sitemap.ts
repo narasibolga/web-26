@@ -5,7 +5,6 @@ import { SITE_URL } from "@/lib/site";
 
 const ROUTES = [
   "",
-  "activities",
   "pathfinder",
   "history",
   "map",

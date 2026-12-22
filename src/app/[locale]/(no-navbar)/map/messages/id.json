@@ -1,8 +1,6 @@
 {
   "title": "Jelajahi Sibolga",
-  "hazardTitle": "Aktivitas gempa bumi",
   "backHome": "Kembali ke beranda",
-  "noLocations": "Belum ada tempat lain.",
   "searchPlaceholder": "Cari tempat…",
   "clearSearch": "Hapus pencarian",
   "resizeDrawer": "Ubah ukuran panel",
@@ -11,7 +9,6 @@
   "filterLabel": "{count, plural, =0 {Filter tempat} other {Filter tempat, # dipilih}}",
   "resetFilter": "Hapus filter",
   "mapLoading": "Memuat peta…",
-  "mapError": "Peta tidak dapat dimuat. Periksa koneksi internetmu.",
   "backToList": "Kembali ke daftar",
   "carousel": {
     "previous": "Gambar sebelumnya",

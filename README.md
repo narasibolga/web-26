@@ -10,7 +10,6 @@ Bilingual (English / Bahasa Indonesia) marketing site for Sibolga and Tapanuli B
 - **Styling**: Tailwind CSS v4
 - **Maps**: `maplibre-gl` + `react-map-gl`
 - **Data fetching**: `@tanstack/react-query` for client-side, RSC for server-rendered pages
-- **Content**: Markdown under `src/content/programs/`, parsed with `remark`
 - **Package manager**: bun
 
 ## Project layout
@@ -25,11 +24,11 @@ src/
 │   │   │   ├── hero-section/      section folders follow a uniform pattern:
 │   │   │   ├── experience-section/   index.tsx + co-located messages/{en,id}.json
 │   │   │   └── ...
-│   │   ├── (navbar)/              chrome-on routes (gallery, history, pathfinder, programs, activities)
+│   │   ├── (navbar)/              chrome-on routes (gallery, history, pathfinder, programs)
 │   │   └── (no-navbar)/map/       fullscreen map route (tourism + BMKG earthquake hazards)
 │   └── api/bmkg/hazards/route.ts  public proxy of the BMKG earthquake feed
 ├── components/
-│   ├── ui/                        shadcn-style primitives (button, badge, carousel, empty, ...)
+│   ├── ui/                        shadcn-style primitives (button, carousel, empty, ...)
 │   ├── layout/container.tsx       shared layout container
 │   └── providers.tsx              QueryClient + LazyMotion composition root
 ├── hooks/                         shared client hooks
@@ -48,7 +47,6 @@ src/
     ├── pathfinder/                pathfinder quiz + archetype scoring
     │   ├── scoring.ts             tallyScores / matchArchetype / rankLocations
     │   └── types.ts               Dimension, AnswerScores
-    ├── programs.ts                markdown content pipeline (server-only)
     └── site.ts                    SITE_URL + OG locale map
 ```
 

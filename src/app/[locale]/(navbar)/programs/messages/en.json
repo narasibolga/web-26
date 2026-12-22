@@ -10,24 +10,5 @@
   "comingSoon": {
     "title": "Programs coming soon",
     "description": "We’re preparing the stories and details behind each program. Check back soon to explore them."
-  },
-  "tags": {
-    "label": "Tags",
-    "all": "All",
-    "soshum": "Social Sciences & Humanities",
-    "saintek": "Science & Technology",
-    "agro": "Agriculture",
-    "medika": "Health & Medicine",
-    "empty": {
-      "title": "No programs with this tag yet",
-      "description": "Try another tag to explore more stories and updates.",
-      "showAll": "View all programs"
-    }
-  },
-  "back": "Back",
-  "by": "By {author}",
-  "readingTime": "{minutes} min read",
-  "related": {
-    "title": "Related programs"
   }
 }

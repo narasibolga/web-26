@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/routing";
 
-type DateTimePreset = "quakeDate" | "quakeDateTime" | "programDate";
+type DateTimePreset = "quakeDate" | "quakeDateTime";
 
 const formatters: Record<
   Locale,
@@ -19,12 +19,6 @@ const formatters: Record<
       timeStyle: "short",
       timeZone: "Asia/Jakarta",
     }),
-    programDate: new Intl.DateTimeFormat("en", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      timeZone: "Asia/Jakarta",
-    }),
   },
   id: {
     quakeDate: new Intl.DateTimeFormat("id-ID", {
@@ -37,12 +31,6 @@ const formatters: Record<
     quakeDateTime: new Intl.DateTimeFormat("id-ID", {
       dateStyle: "medium",
       timeStyle: "short",
-      timeZone: "Asia/Jakarta",
-    }),
-    programDate: new Intl.DateTimeFormat("id", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
       timeZone: "Asia/Jakarta",
     }),
   },
