@@ -28,7 +28,7 @@ function SegmentedControlItem({
   return (
     <SegmentedControlPrimitive.SegmentedControlItem
       className={cn(
-        "relative z-10 inline-flex h-9 items-center justify-center rounded-full px-4 text-sm font-medium whitespace-nowrap text-foreground uppercase transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-checked:text-background",
+        "relative z-10 inline-flex h-9 cursor-(--cursor-interactive) items-center justify-center rounded-full px-4 text-sm font-medium whitespace-nowrap text-foreground uppercase transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-checked:text-background",
         className,
       )}
       {...props}

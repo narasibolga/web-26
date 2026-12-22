@@ -34,7 +34,7 @@ function MenuContent({
 }
 
 const menuItemClassName =
-  "flex min-h-10 items-center gap-2.5 rounded-xl px-2.5 outline-none select-none data-disabled:opacity-50 data-highlighted:bg-muted [&_svg]:shrink-0";
+  "flex min-h-10 cursor-(--cursor-interactive) items-center gap-2.5 rounded-xl px-2.5 outline-none select-none data-disabled:opacity-50 data-highlighted:bg-muted [&_svg]:shrink-0";
 
 function MenuItem({
   className,

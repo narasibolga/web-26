@@ -68,7 +68,7 @@
 }
 
 :root {
-  /* One switch for the hover cursor of every link and button. */
+  /* One switch for the hover cursor of everything clickable; use it as cursor-(--cursor-interactive). */
   --cursor-interactive: pointer;
   --cursor-disabled: not-allowed;
   --background: oklch(0.985 0.03 80);
@@ -171,15 +171,24 @@
   [role="checkbox"],
   [role="switch"],
   [role="option"],
-  [role="menuitem"] {
+  [role="menuitem"],
+  [role="menuitemcheckbox"],
+  [role="menuitemradio"] {
     cursor: var(--cursor-interactive);
   }
   :disabled,
   [aria-disabled="true"] {
+    --cursor-interactive: var(--cursor-disabled);
     cursor: var(--cursor-disabled);
   }
   .font-heading,
   .font-serif {
     @apply tracking-tighter;
   }
+}
+
+/* MapLibre hardcodes cursors in unlayered CSS, so this must stay unlayered. The compass keeps its grab cursor. */
+.maplibregl-ctrl
+  :is(button:not(.maplibregl-ctrl-compass), .maplibregl-ctrl-attrib-button) {
+  cursor: var(--cursor-interactive);
 }

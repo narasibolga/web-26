@@ -54,7 +54,12 @@ function BreadcrumbLink({
     "a",
     mergeProps(
       { "data-slot": "breadcrumb-link" },
-      { className: cn("transition-colors hover:text-foreground", className) },
+      {
+        className: cn(
+          "cursor-(--cursor-interactive) transition-colors hover:text-foreground",
+          className,
+        ),
+      },
       props,
     ),
     render,
