@@ -5,7 +5,7 @@ import { type Locale, routing } from "@/i18n/routing";
 
 import { OG_LOCALE_MAP, SITE_URL } from "./site";
 
-export const SOCIAL_IMAGE = {
+const SOCIAL_IMAGE = {
   url: `${SITE_URL}/opengraph-image.png`,
   width: 1200,
   height: 630,
@@ -21,11 +21,13 @@ export function buildLocalePageMetadata({
   title,
   description,
   segment,
+  image = SOCIAL_IMAGE,
 }: {
   locale: string;
   title: string;
   description: string;
   segment?: string;
+  image?: { url: string; width: number; height: number; alt: string };
 }): Metadata {
   const url = `${SITE_URL}/${locale}${segment ? `/${segment}` : ""}`;
   const path = segment ? `/${segment}` : "";
@@ -47,13 +49,13 @@ export function buildLocalePageMetadata({
       title,
       description,
       locale: OG_LOCALE_MAP[locale] ?? locale,
-      images: [SOCIAL_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [SOCIAL_IMAGE],
+      images: [image],
     },
   };
 }

@@ -1,7 +1,5 @@
 "use client";
 
-import { ExternalLinkIcon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { useLocale } from "next-intl";
 import Image from "next/image";
 
@@ -19,15 +17,15 @@ export function PathfinderLocationCard({ result }: { result: ScoredLocation }) {
   return (
     <Link
       href={`/map?location=${result.locationId}`}
-      className="group flex flex-col border border-border bg-background transition-[transform,background-color] duration-200 ease-out hover:-translate-y-1 hover:rotate-[0.5deg] hover:bg-white motion-reduce:transition-none"
+      className="group flex flex-col gap-3 rounded-3xl"
     >
-      <div className="relative aspect-4/3 w-full overflow-hidden">
+      <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl">
         {location.images[0] ? (
           <Image
             src={location.images[0]}
-            alt={location.name[locale]}
+            alt=""
             fill
-            sizes="(max-width: 1024px) 100vw, 33vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
           />
         ) : (
@@ -38,17 +36,12 @@ export function PathfinderLocationCard({ result }: { result: ScoredLocation }) {
           />
         )}
       </div>
-      <div className="flex items-center justify-between gap-2 p-3">
-        <h4 className="line-clamp-1 text-foreground uppercase">
-          {location.name[locale]}
-        </h4>
-        <HugeiconsIcon
-          icon={ExternalLinkIcon}
-          size={16}
-          className="text-foreground transition-colors"
-          aria-hidden="true"
-        />
-      </div>
+      <h3 className="font-serif text-2xl leading-tight">
+        {location.name[locale]}
+      </h3>
+      <p className="line-clamp-2 text-foreground/70">
+        {location.description[locale]}
+      </p>
     </Link>
   );
 }

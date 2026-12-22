@@ -14,7 +14,6 @@ import {
 import { cn } from "cn";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import { useState } from "react";
 
 import { LocationImagePlaceholder } from "@/components/location-image-placeholder";
 import { Button } from "@/components/ui/button";
@@ -27,6 +26,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Separator } from "@/components/ui/separator";
+import { useShare } from "@/hooks/use-share";
 import type { Earthquake } from "@/lib/bmkg";
 import { formatLocaleDate } from "@/lib/datetime";
 import {
@@ -48,7 +48,7 @@ const ACTION_TILE =
 export function LocationDetail({ item, onBack }: LocationDetailProps) {
   const t = useTranslations("map");
   const locale = useLocale();
-  const [copied, setCopied] = useState(false);
+  const { share, copied } = useShare();
   const destination = `${item.lat},${item.lng}`;
 
   const heading =
@@ -58,19 +58,6 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
     item.mode === "tourism"
       ? t(`kategori.${item.category}`)
       : t(`severity.${item.severity}`);
-
-  function share() {
-    const url = window.location.href;
-    if (typeof navigator.share === "function") {
-      // Rejects when the user dismisses the share sheet; nothing to do then.
-      navigator.share({ title: heading, url }).catch(() => {});
-      return;
-    }
-    void navigator.clipboard.writeText(url).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
-  }
 
   return (
     <div className="flex h-full min-w-0 flex-col bg-background text-foreground">
@@ -120,7 +107,7 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
               ACTION_TILE,
               "bg-foreground/5 hover:bg-foreground/10",
             )}
-            onClick={share}
+            onClick={() => share({ title: heading, url: window.location.href })}
           >
             <HugeiconsIcon icon={Share08Icon} />
             {copied ? t("linkCopied") : t("share")}

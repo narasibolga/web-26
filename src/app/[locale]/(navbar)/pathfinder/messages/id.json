@@ -1,30 +1,29 @@
 {
   "title": "Pathfinder",
   "introTitle": "Temukan tempatmu di Sibolga",
-  "introDescription": "Jawab beberapa pertanyaan tentang suasana hatimu dan kami akan mencocokkannya dengan tempat yang pas.",
-  "introStart": "Mulai",
+  "introDescription": "Jawab {total} pertanyaan singkat, lalu kami sarankan tempat yang cocok untukmu.",
+  "introStart": "Mulai kuis",
   "progress": "Pertanyaan {n} dari {total}",
-  "next": "Lanjut",
   "previous": "Sebelumnya",
-  "submitConfirmTitle": "Siap melihat tempat yang cocok?",
-  "submitConfirmDescription": "Kami akan mencocokkan suasana hatimu dengan tempat-tempat di Sibolga.",
-  "submit": "Lihat hasilku",
-  "back": "Kembali",
   "yourPicks": "Pilihan teratas untukmu",
-  "yourPicksDescription": "Berdasarkan jawabanmu, ini tempat-tempat di Sibolga yang paling cocok buatmu.",
   "retake": "Ulangi kuis",
+  "share": "Bagikan hasil",
+  "linkCopied": "Tautan disalin",
+  "shareText": "Aku {name} di Pathfinder. Kalau kamu yang mana?",
+  "sharedPrompt": "Kamu tipe penjelajah Sibolga yang mana?",
+  "sharedStart": "Ikuti kuis",
   "traits": {
     "bahari": "Pencinta laut",
     "alam": "Pencinta alam",
     "aktif": "Aktif",
     "santai": "Santai",
     "foto": "Pemburu foto",
-    "sejarah": "Pecinta sejarah",
+    "sejarah": "Pencinta sejarah",
     "sunyi": "Pencari sunyi",
     "ramai": "Suka ramai",
-    "dekat": "Tetap dekat",
-    "sedang": "Jarak sedang",
-    "jauh": "Pelancong jauh"
+    "dekat": "Suka yang dekat",
+    "sedang": "Suka jarak sedang",
+    "jauh": "Siap pergi jauh"
   },
   "archetypes": {
     "MRN": {
@@ -48,7 +47,7 @@
       "blurb": "Kamu datang untuk menghilang sedikit. Pantai tersembunyi, air terjun yang sepi, angin di antara pohon. Keheningan adalah intinya."
     },
     "SOC": {
-      "name": "Sang Sosialita",
+      "name": "Sang Penikmat Suasana",
       "blurb": "Kamu menemukan kehangatan di tengah hiruk-pikuk: pasar, tepi laut, dan perjalanan bersama keluarga. Kebersamaan dan kenyamanan, bukan penaklukan."
     },
     "CRO": {

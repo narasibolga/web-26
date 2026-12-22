@@ -1,14 +1,12 @@
 "use client";
 
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { ArrowLeft01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import { cn } from "cn";
-import { AnimatePresence, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useLocale, useTranslations } from "next-intl";
 
-import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import type { QuizQuestion } from "@/lib/pathfinder";
 
@@ -17,117 +15,103 @@ type QuizScreenProps = {
   questionNumber: number;
   total: number;
   selected: string | null;
-  direction: number;
+  /** True between picking an answer and the next question appearing. */
+  advancing: boolean;
+  onPreview: (answerId: string | null) => void;
   onPick: (answerId: string) => void;
   onPrevious: () => void;
-  onNext: () => void;
-  isFirst: boolean;
 };
 
+// Answers are buttons rather than radios: picking one moves on, and arrow keys
+// in a radio group would pick while the visitor is still reading.
 export function QuizScreen({
   question,
   questionNumber,
   total,
   selected,
-  direction,
+  advancing,
+  onPreview,
   onPick,
   onPrevious,
-  onNext,
-  isFirst,
 }: QuizScreenProps) {
   const t = useTranslations("pathfinder");
   const locale = useLocale();
   const reducedMotion = useReducedMotion();
 
   return (
-    <Container className="min-h-[80svh] items-center gap-8">
-      <AnimatePresence mode="popLayout">
-        <m.div
-          key={question.id}
-          initial={
-            reducedMotion ? undefined : { x: direction * 40, opacity: 0 }
-          }
-          animate={{ x: 0, opacity: 1 }}
-          exit={reducedMotion ? undefined : { x: direction * -24, opacity: 0 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="flex w-full flex-col items-center gap-8"
+    <>
+      <div className="mb-auto flex items-center justify-between">
+        <Button
+          variant="tertiary"
+          onClick={onPrevious}
+          aria-label={t("previous")}
+          className="size-11 hover:bg-white"
         >
-          <p className="font-sans text-foreground/70">
+          <HugeiconsIcon icon={ArrowLeft01Icon} className="size-5" />
+        </Button>
+        <p className="rounded-full bg-background px-3 py-1 text-sm font-medium text-foreground tabular-nums">
+          <span aria-hidden="true">
+            {questionNumber}/{total}
+          </span>
+          <span className="sr-only">
             {t("progress", { n: questionNumber, total })}
-          </p>
-          <h2 className="text-center font-heading text-3xl text-foreground italic md:text-4xl">
-            {question.prompt[locale]}
-          </h2>
+          </span>
+        </p>
+      </div>
 
-          <RadioGroup
-            value={selected}
-            onValueChange={(value) => {
-              if (value) onPick(value);
-            }}
-            aria-label={question.prompt[locale]}
-            className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6"
-          >
-            {question.answers.map((answer) => {
-              const isSelected = selected === answer.id;
-              return (
-                <Radio
-                  key={answer.id}
-                  value={answer.id}
-                  render={
-                    <m.button
-                      type="button"
-                      whileTap={{ scale: 0.97 }}
-                      animate={
-                        reducedMotion
-                          ? undefined
-                          : isSelected
-                            ? { y: -8, rotate: -2 }
-                            : { y: 0, rotate: 0 }
-                      }
-                      transition={{
-                        type: "spring",
-                        stiffness: 450,
-                        damping: 30,
-                      }}
-                    />
-                  }
+      <m.div
+        key={question.id}
+        initial={reducedMotion ? false : { y: 16, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16"
+      >
+        <h1
+          // The answer that had focus is gone, so start each question here.
+          ref={(node) => node?.focus({ preventScroll: true })}
+          tabIndex={-1}
+          className="text-[2rem] leading-[1.1] font-medium tracking-tight text-balance outline-none md:text-5xl"
+        >
+          {question.prompt[locale]}
+        </h1>
+
+        <ul className="flex flex-col gap-3">
+          {question.answers.map((answer) => {
+            const isSelected = selected === answer.id;
+            return (
+              <li key={answer.id}>
+                <button
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => onPick(answer.id)}
+                  onPointerMove={(e) => {
+                    if (e.pointerType === "mouse") onPreview(answer.id);
+                  }}
+                  onPointerLeave={() => onPreview(null)}
+                  onFocus={() => onPreview(answer.id)}
+                  onBlur={() => onPreview(null)}
                   className={cn(
-                    "flex aspect-square h-full w-full max-w-44 items-center justify-center rounded-4xl border p-4 text-center font-sans text-base leading-snug transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30 md:h-48 md:w-48 md:text-lg",
+                    "flex min-h-14 w-full items-center justify-between gap-4 rounded-2xl px-5 py-3 text-left text-lg leading-snug font-medium transition-[opacity,background-color,color] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none",
                     isSelected
-                      ? "border-secondary bg-secondary text-secondary-foreground"
-                      : "border-foreground/30 bg-transparent hover:bg-secondary/10",
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-background text-foreground hover:bg-white",
+                    advancing && !isSelected && "opacity-60",
                   )}
                 >
                   {answer.label[locale]}
-                </Radio>
-              );
-            })}
-          </RadioGroup>
-        </m.div>
-      </AnimatePresence>
-
-      <div className="flex w-full justify-center gap-3">
-        <Button
-          variant="outline-foreground"
-          size="icon-lg"
-          onClick={onPrevious}
-          disabled={isFirst}
-          aria-label={t("previous")}
-          className="rounded-full border-secondary text-secondary hover:bg-secondary/10 hover:text-secondary"
-        >
-          <HugeiconsIcon icon={ArrowLeft01Icon} />
-        </Button>
-        <Button
-          variant="outline-foreground"
-          size="icon-lg"
-          onClick={onNext}
-          disabled={!selected}
-          aria-label={t("next")}
-          className="rounded-full border-secondary text-secondary hover:bg-secondary/10 hover:text-secondary"
-        >
-          <HugeiconsIcon icon={ArrowRight01Icon} />
-        </Button>
-      </div>
-    </Container>
+                  {isSelected && (
+                    <HugeiconsIcon
+                      icon={Tick02Icon}
+                      className="size-5 shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </m.div>
+    </>
   );
 }
