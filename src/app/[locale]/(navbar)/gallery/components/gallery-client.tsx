@@ -54,7 +54,7 @@ export function GalleryClient() {
       className="gap-0"
     >
       <section className="relative">
-        <div className="relative flex min-h-[80svh] flex-col justify-end pb-6">
+        <div className="relative flex min-h-[80svh] flex-col justify-end px-4 pb-6 md:px-8">
           <div className="absolute inset-0 z-0">
             <Image
               src="/images/gallery/cover.webp"
@@ -73,7 +73,7 @@ export function GalleryClient() {
 
           <TabsList
             variant="line"
-            className="z-10 mx-auto h-auto flex-wrap gap-4 bg-transparent p-0"
+            className="z-10 mx-auto flex-wrap gap-4 bg-transparent p-0 group-data-horizontal/tabs:h-auto"
           >
             {allWeeks.map((key) => (
               <TabsTrigger

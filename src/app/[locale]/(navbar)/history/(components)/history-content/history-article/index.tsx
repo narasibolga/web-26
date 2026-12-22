@@ -50,7 +50,9 @@ export async function HistoryArticle() {
               <p className="text-sm tracking-widest uppercase">
                 {t(`eras.${index}.year`)}
               </p>
-              <SectionHeading>{t(`eras.${index}.title`)}</SectionHeading>
+              <SectionHeading className="max-[22rem]:text-4xl">
+                {t(`eras.${index}.title`)}
+              </SectionHeading>
             </div>
 
             <figure className="w-full max-w-2xl">

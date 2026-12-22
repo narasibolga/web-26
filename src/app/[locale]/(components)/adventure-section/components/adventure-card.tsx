@@ -43,7 +43,7 @@ export function AdventureCard({
       </div>
 
       <div className="flex flex-col justify-between gap-4">
-        <h3 className="truncate font-serif text-2xl text-primary-foreground">
+        <h3 className="font-serif text-2xl leading-tight text-balance text-primary-foreground">
           {title}
         </h3>
 
