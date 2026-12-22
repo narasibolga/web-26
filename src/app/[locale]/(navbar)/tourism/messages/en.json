@@ -279,31 +279,51 @@
     "items": [
       {
         "name": "Police emergency service",
-        "number": "110",
-        "href": "tel:110",
         "action": "call",
-        "kind": "police"
+        "numbers": [
+          {
+            "number": "110",
+            "href": "tel:110"
+          }
+        ]
       },
       {
         "name": "Sibolga Police (WhatsApp)",
-        "number": "0811 6520 041",
-        "href": "https://wa.me/628116520041",
         "action": "message",
-        "kind": "police"
+        "numbers": [
+          {
+            "number": "0811 6520 041",
+            "href": "https://wa.me/628116520041"
+          }
+        ]
       },
       {
         "name": "Dr. Ferdinand Lumban Tobing Regional Hospital",
-        "number": "0631 21020 / 21444 / 26118",
-        "href": "tel:+6263121020",
         "action": "call",
-        "kind": "hospital"
+        "numbers": [
+          {
+            "number": "0631 21020",
+            "href": "tel:+6263121020"
+          },
+          {
+            "number": "0631 21444",
+            "href": "tel:+6263121444"
+          },
+          {
+            "number": "0631 26118",
+            "href": "tel:+6263126118"
+          }
+        ]
       },
       {
         "name": "Sibolga City Tourism Office",
-        "number": "0631 23132",
-        "href": "tel:+6263123132",
         "action": "call",
-        "kind": "tourism"
+        "numbers": [
+          {
+            "number": "0631 23132",
+            "href": "tel:+6263123132"
+          }
+        ]
       }
     ]
   },

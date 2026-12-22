@@ -1,29 +1,19 @@
-import {
-  CustomerService01Icon,
-  Hospital01Icon,
-  PoliceStationIcon,
-} from "@hugeicons/core-free-icons";
+import { Call02Icon, WhatsappIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { cn } from "cn";
 import { getTranslations } from "next-intl/server";
-
-import { buttonVariants } from "@/components/ui/button-variants";
 
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 
 type Contact = {
   name: string;
-  number: string;
-  href: string;
+  numbers: { number: string; href: string }[];
   action: "call" | "message";
-  kind: "police" | "hospital" | "tourism";
 };
 
-const contactIcons = {
-  police: PoliceStationIcon,
-  hospital: Hospital01Icon,
-  tourism: CustomerService01Icon,
+const actionIcons = {
+  call: Call02Icon,
+  message: WhatsappIcon,
 };
 
 export async function UsefulContactsSection() {
@@ -33,41 +23,41 @@ export async function UsefulContactsSection() {
   return (
     <Section
       className="bg-primary text-primary-foreground"
-      containerClassName="gap-12 md:gap-16"
+      containerClassName="gap-10 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-16"
     >
-      <SectionHeading className="max-w-2xl text-balance">
+      <SectionHeading className="text-balance">
         {t("contacts.heading")}
       </SectionHeading>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <ul className="divide-y divide-foreground/10 rounded-3xl bg-primary-foreground px-6 py-2 text-foreground sm:px-8">
         {contacts.map((contact) => (
-          <article
-            key={`${contact.name}-${contact.number}`}
-            className="flex min-h-52 flex-col rounded-3xl bg-primary-foreground p-6 text-foreground sm:p-8"
+          <li
+            key={contact.name}
+            className="flex flex-col gap-x-6 py-2 sm:flex-row sm:justify-between"
           >
-            <HugeiconsIcon
-              icon={contactIcons[contact.kind]}
-              className="size-8"
-              strokeWidth={1.2}
-            />
-            <h3 className="mt-8 font-heading text-sm uppercase">
-              {contact.name}
-            </h3>
-            <p className="mt-2 font-serif text-3xl leading-tight">
-              {contact.number}
-            </p>
-            <a
-              href={contact.href}
-              className={cn(
-                buttonVariants({ variant: "outline-foreground", size: "sm" }),
-                "mt-6 w-fit",
-              )}
-            >
-              {t(`contacts.${contact.action}`)}
-            </a>
-          </article>
+            <span className="py-2 leading-7">{contact.name}</span>
+            <span className="flex flex-col">
+              {contact.numbers.map(({ number, href }) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="flex items-center justify-between gap-4 py-2 text-xl leading-7 font-medium tabular-nums underline-offset-4 hover:underline sm:justify-end"
+                >
+                  {number}
+                  <HugeiconsIcon
+                    icon={actionIcons[contact.action]}
+                    className="size-5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="sr-only">
+                    {t(`contacts.${contact.action}`)} {contact.name}
+                  </span>
+                </a>
+              ))}
+            </span>
+          </li>
         ))}
-      </div>
+      </ul>
     </Section>
   );
 }
