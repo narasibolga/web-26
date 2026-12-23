@@ -43,13 +43,13 @@ export function PlanningStopsCarousel({
               index === stops.length - 1 && "me-2 sm:me-4 md:me-8",
             )}
           >
-            <article className="group relative h-80 overflow-hidden rounded-2xl md:h-104">
+            <article className="relative h-80 overflow-hidden rounded-2xl md:h-104">
               <Image
                 src={stop.imageSrc}
                 alt={stop.imageAlt}
                 fill
                 sizes="(max-width: 640px) 85vw, (max-width: 768px) 50vw, (max-width: 1024px) 45vw, 28vw"
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent" />
 

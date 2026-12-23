@@ -124,44 +124,48 @@ export function MapNavPanel({
   }
 
   return (
-    <Drawer
-      defaultOpen
-      onOpenChange={(next, details) => {
-        if (!next) {
-          details.cancel();
-        }
-      }}
-      dismissible={false}
-      swipeDirection="down"
-      snapPoints={snapPoints}
-      snapPoint={snapPoints[SNAPS.indexOf(snap)]}
-      onSnapPointChange={(point) => {
-        const next = SNAPS[snapPoints.indexOf(point)];
-        if (next) onSnapChange(next);
-      }}
-      showSwipeHandle
-      modal={false}
-      // "auto" picks native scroll-snap on touch screens, which lays a
-      // full-screen scroll layer over the map and blocks panning and filters.
-      driver="pointer"
-    >
-      <DrawerContent
-        className="border-border bg-background text-foreground"
-        handleLabel={t("resizeDrawer")}
-        // Rendered open beside the map, so it shouldn't pull focus (and a
-        // focus ring) onto its handle.
-        initialFocus="none"
-        dragArea={
-          <DrawerHeader ref={measureHeader} className="gap-2 pt-2 pb-3">
-            <div className="flex">{modeSwitch}</div>
-            {searchInput}
-          </DrawerHeader>
-        }
+    // The drawer fixes itself to the screen just after its first paint. Until
+    // then this parks it below the map, or it would push the map up.
+    <div className="absolute inset-x-0 top-full">
+      <Drawer
+        defaultOpen
+        onOpenChange={(next, details) => {
+          if (!next) {
+            details.cancel();
+          }
+        }}
+        dismissible={false}
+        swipeDirection="down"
+        snapPoints={snapPoints}
+        snapPoint={snapPoints[SNAPS.indexOf(snap)]}
+        onSnapPointChange={(point) => {
+          const next = SNAPS[snapPoints.indexOf(point)];
+          if (next) onSnapChange(next);
+        }}
+        showSwipeHandle
+        modal={false}
+        // "auto" picks native scroll-snap on touch screens, which lays a
+        // full-screen scroll layer over the map and blocks panning and filters.
+        driver="pointer"
       >
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
-          {children}
-        </div>
-      </DrawerContent>
-    </Drawer>
+        <DrawerContent
+          className="border-border bg-background text-foreground"
+          handleLabel={t("resizeDrawer")}
+          // Rendered open beside the map, so it shouldn't pull focus (and a
+          // focus ring) onto its handle.
+          initialFocus="none"
+          dragArea={
+            <DrawerHeader ref={measureHeader} className="gap-2 pt-2 pb-3">
+              <div className="flex">{modeSwitch}</div>
+              {searchInput}
+            </DrawerHeader>
+          }
+        >
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+            {children}
+          </div>
+        </DrawerContent>
+      </Drawer>
+    </div>
   );
 }

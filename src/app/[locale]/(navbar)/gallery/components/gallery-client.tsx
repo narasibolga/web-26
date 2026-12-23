@@ -1,7 +1,5 @@
 "use client";
 
-import { AnimatePresence, useReducedMotion } from "motion/react";
-import * as m from "motion/react-m";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
@@ -30,9 +28,9 @@ import { Lightbox } from "./lightbox";
 export function GalleryClient() {
   const t = useTranslations("gallery");
   const tNav = useTranslations("navbar");
-  const reducedMotion = useReducedMotion();
   const [activeWeek, setActiveWeek] = useState<GalleryWeekKey>("week-1");
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
 
   const allWeeks = getAllWeekKeys();
   const weekNumber = Number(activeWeek.replace("week-", ""));
@@ -104,61 +102,47 @@ export function GalleryClient() {
                 keepMounted
                 className="min-h-[40svh]"
               >
-                <AnimatePresence mode="wait">
-                  {isActive &&
-                    (photos.length === 0 ? (
-                      <m.div
-                        key={`${activeWeek}-empty`}
-                        initial={reducedMotion ? undefined : { opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={reducedMotion ? undefined : { opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="mx-auto max-w-md rounded-xs"
-                      >
-                        <Empty>
-                          <EmptyHeader>
-                            <EmptyMedia>
-                              <GalleryEmptyIllustration />
-                            </EmptyMedia>
-                            <EmptyTitle>{t("empty.title")}</EmptyTitle>
-                            <EmptyDescription>
-                              {t("empty.description")}
-                            </EmptyDescription>
-                          </EmptyHeader>
-                        </Empty>
-                      </m.div>
-                    ) : (
-                      <m.div
-                        key={activeWeek}
-                        className="columns-1 gap-3 *:mb-3 sm:columns-2 lg:columns-4"
-                        initial={reducedMotion ? undefined : { opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={reducedMotion ? undefined : { opacity: 0 }}
-                        transition={{ duration: 0.15, ease: "easeOut" }}
-                      >
-                        {photos.map((photo, i) => (
-                          <button
-                            key={`${activeWeek}-${photo.id}`}
-                            type="button"
-                            onClick={() => setLightboxIndex(i)}
-                            onContextMenu={(e) => e.preventDefault()}
-                            className="group relative block w-full overflow-hidden rounded-sm bg-muted select-none"
-                            style={{ aspectRatio: photo.aspect }}
-                          >
-                            <Image
-                              src={galleryImagePath(activeWeek, photo.id)}
-                              alt={photo.alt}
-                              fill
-                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                              draggable={false}
-                              className="pointer-events-none object-cover transition-transform duration-500 ease-out select-none group-hover:scale-105 motion-reduce:transition-none"
-                            />
-                            <div className="absolute inset-0 bg-black/0 transition-colors duration-200" />
-                          </button>
-                        ))}
-                      </m.div>
-                    ))}
-                </AnimatePresence>
+                {isActive &&
+                  (photos.length === 0 ? (
+                    <div className="mx-auto max-w-md rounded-xs transition-opacity duration-200 ease-out starting:opacity-0">
+                      <Empty>
+                        <EmptyHeader>
+                          <EmptyMedia>
+                            <GalleryEmptyIllustration />
+                          </EmptyMedia>
+                          <EmptyTitle>{t("empty.title")}</EmptyTitle>
+                          <EmptyDescription>
+                            {t("empty.description")}
+                          </EmptyDescription>
+                        </EmptyHeader>
+                      </Empty>
+                    </div>
+                  ) : (
+                    <div className="columns-1 gap-3 transition-opacity duration-200 ease-out *:mb-3 sm:columns-2 lg:columns-4 starting:opacity-0">
+                      {photos.map((photo, i) => (
+                        <button
+                          key={`${activeWeek}-${photo.id}`}
+                          type="button"
+                          onClick={() => {
+                            setLightboxIndex(i);
+                            setLightboxOpen(true);
+                          }}
+                          onContextMenu={(e) => e.preventDefault()}
+                          className="group relative block w-full overflow-hidden rounded-sm bg-muted select-none"
+                          style={{ aspectRatio: photo.aspect }}
+                        >
+                          <Image
+                            src={galleryImagePath(activeWeek, photo.id)}
+                            alt={photo.alt}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                            draggable={false}
+                            className="pointer-events-none object-cover transition-[scale] duration-300 ease-out select-none group-hover:scale-[1.03] motion-reduce:transition-none"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  ))}
               </TabsContent>
             );
           })}
@@ -168,8 +152,9 @@ export function GalleryClient() {
       <Lightbox
         weekKey={activeWeek}
         photos={photos}
+        open={lightboxOpen}
         index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
+        onClose={() => setLightboxOpen(false)}
         onIndexChange={setLightboxIndex}
       />
     </Tabs>

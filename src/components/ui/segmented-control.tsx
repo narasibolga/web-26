@@ -45,7 +45,7 @@ function SegmentedControlIndicator({
   return (
     <SegmentedControlPrimitive.SegmentedControlIndicator
       className={cn(
-        "pointer-events-none absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) rounded-full bg-foreground transition-[top,left,width,height] duration-200 ease-out motion-reduce:transition-none",
+        "pointer-events-none absolute top-0 left-0 h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) translate-x-(--segmented-control-indicator-left) translate-y-(--segmented-control-indicator-top) rounded-full bg-foreground transition-[translate,width,height] duration-200 ease-out motion-reduce:transition-none",
         className,
       )}
       {...props}

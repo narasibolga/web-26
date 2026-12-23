@@ -2,8 +2,7 @@
 
 import { Share08Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useReducedMotion } from "motion/react";
-import * as m from "motion/react-m";
+import { cn } from "cn";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -26,16 +25,10 @@ export function ResultScreen({
   const locale = useLocale();
   const { share, copied } = useShare();
   const name = t(`archetypes.${resolved.code}.name` as const);
-  const reducedMotion = useReducedMotion();
   const traits = resolved.traits.map((dim) => t(`traits.${dim}` as const));
 
   return (
-    <m.div
-      initial={reducedMotion ? false : { y: 24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col items-start gap-6"
-    >
+    <div className="flex flex-col items-start gap-6 transition-[opacity,translate] delay-150 duration-500 ease-out motion-reduce:transition-opacity starting:translate-y-4 starting:opacity-0">
       <h1
         ref={(node) => {
           if (focusHeading) node?.focus({ preventScroll: true });
@@ -62,8 +55,12 @@ export function ResultScreen({
           }
         >
           <HugeiconsIcon icon={Share08Icon} />
-          <span aria-live="polite">
-            {copied ? t("linkCopied") : t("share")}
+          {/* Both labels share one cell, so the button never changes width. */}
+          <span aria-live="polite" className="grid *:[grid-area:1/1]">
+            <span className={cn(copied && "invisible")}>{t("share")}</span>
+            <span className={cn(!copied && "invisible")}>
+              {t("linkCopied")}
+            </span>
           </span>
         </Button>
         <Button
@@ -74,6 +71,6 @@ export function ResultScreen({
           {t("retake")}
         </Button>
       </div>
-    </m.div>
+    </div>
   );
 }

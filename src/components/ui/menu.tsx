@@ -25,7 +25,7 @@ function MenuContent({
       sideOffset={sideOffset}
       collisionPadding={collisionPadding}
       className={cn(
-        "z-50 flex max-h-(--available-height) min-w-56 origin-(--transform-origin) flex-col overflow-y-auto rounded-2xl border border-foreground/10 bg-background p-1.5 text-sm text-foreground shadow-lg duration-150 ease-out outline-none motion-reduce:animate-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:duration-100 data-closed:ease-in data-closed:fade-out-0 data-closed:fill-mode-forwards data-closed:zoom-out-95",
+        "z-50 flex max-h-(--available-height) min-w-56 origin-(--transform-origin) flex-col overflow-y-auto rounded-2xl border border-foreground/10 bg-background p-1.5 text-sm text-foreground shadow-lg transition-[opacity,scale] duration-150 ease-out outline-none data-ending-style:pointer-events-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-opacity",
         className,
       )}
       {...props}

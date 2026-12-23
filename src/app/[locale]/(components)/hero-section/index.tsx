@@ -8,7 +8,7 @@ export async function Hero() {
   return (
     <section className="relative">
       <Container
-        className="flex min-h-screen flex-col justify-end"
+        className="flex min-h-svh flex-col justify-end"
         render={<div />}
       >
         <div className="absolute inset-0 z-0">

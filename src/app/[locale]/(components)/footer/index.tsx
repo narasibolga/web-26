@@ -95,7 +95,7 @@ export async function Footer() {
                 alt={t("partnerCard.label")}
                 fill
                 sizes="(max-width: 768px) 100vw, 25vw"
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                className="object-cover transition-[scale] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
               />
             </div>
             <div className="flex items-center justify-between border-t px-4 py-4 transition-colors group-hover:bg-background">

@@ -26,7 +26,7 @@ export function PathfinderLocationCard({ result }: { result: ScoredLocation }) {
             alt=""
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+            className="object-cover transition-[scale] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
           />
         ) : (
           <LocationImagePlaceholder

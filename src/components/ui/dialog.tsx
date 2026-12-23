@@ -33,7 +33,7 @@ function DialogOverlay({
   return (
     <DialogPrimitive.DialogBackdrop
       className={cn(
-        "fixed inset-0 bg-black/30 duration-200 ease-out supports-backdrop-filter:backdrop-blur-sm motion-reduce:animate-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:duration-150 data-closed:ease-in data-closed:fade-out-0 data-closed:fill-mode-forwards",
+        "fixed inset-0 bg-black/30 transition-opacity duration-200 ease-out data-ending-style:pointer-events-none data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-sm",
         className,
       )}
       {...props}
@@ -61,8 +61,8 @@ function DialogContent({
       <DialogPrimitive.DialogContent
         className={cn(
           fullscreen
-            ? "fixed inset-0 flex h-dvh w-screen flex-col outline-none motion-reduce:animate-none"
-            : "fixed top-1/2 left-1/2 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-4xl bg-popover p-6 text-sm text-popover-foreground shadow-xl ring-1 ring-foreground/5 duration-200 ease-out outline-none motion-reduce:animate-none sm:max-w-md dark:ring-foreground/10 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:duration-150 data-closed:ease-in data-closed:fade-out-0 data-closed:fill-mode-forwards data-closed:zoom-out-95",
+            ? "fixed inset-0 flex h-dvh w-screen flex-col transition-opacity duration-200 ease-out outline-none data-ending-style:pointer-events-none data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0"
+            : "fixed top-1/2 left-1/2 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-4xl bg-popover p-6 text-sm text-popover-foreground shadow-xl ring-1 ring-foreground/5 transition-[opacity,scale] duration-200 ease-out outline-none data-ending-style:pointer-events-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-opacity sm:max-w-md dark:ring-foreground/10",
           className,
         )}
         {...props}

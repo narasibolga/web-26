@@ -7,12 +7,11 @@ import { useLocale } from "next-intl";
 import Image from "next/image";
 import { type ReactNode, useState } from "react";
 
-import { Container } from "@/components/layout/container";
 import { resolveScene, type ScenePhoto } from "@/lib/pathfinder";
 
 type SceneProps = {
   photo: ScenePhoto;
-  /** Photos that may come next, mounted early so switching is instant. */
+  /** Photos that may come next, loaded early so switching is instant. */
   upcoming?: ScenePhoto[];
   /** Names the place in the photo. Off during the quiz to keep it calm. */
   showPlace?: boolean;
@@ -29,19 +28,27 @@ export function Scene({
 }: SceneProps) {
   const locale = useLocale();
   const requested = resolveScene(photo);
-  const [shown, setShown] = useState(requested);
+  const [base, setBase] = useState(requested);
+  const [incoming, setIncoming] = useState<typeof requested>(null);
   const [loaded, setLoaded] = useState<ReadonlySet<string>>(new Set());
 
-  // On a slow connection, keep the current photo up until the next one is in.
-  if (requested && requested.src !== shown?.src && loaded.has(requested.src)) {
-    setShown(requested);
+  // One fade at a time, and only once the next photo is ready to paint. If the
+  // request changes mid-fade, the running fade finishes and then moves on.
+  if (
+    requested &&
+    !incoming &&
+    requested.src !== base?.src &&
+    loaded.has(requested.src)
+  ) {
+    setIncoming(requested);
   }
 
   const scenes = new Map(
-    [shown, requested, ...upcoming.map(resolveScene)].flatMap((scene) =>
-      scene ? [[scene.src, scene] as const] : [],
+    [base, incoming, requested, ...upcoming.map(resolveScene)].flatMap(
+      (scene) => (scene ? [[scene.src, scene] as const] : []),
     ),
   );
+  const place = incoming ?? base;
 
   return (
     <section
@@ -50,43 +57,52 @@ export function Scene({
         className,
       )}
     >
-      {/* The incoming photo fades in on top while the old one stays opaque
-          underneath, so the crossfade never dips to the background color. */}
-      {Array.from(scenes.values())
-        .sort((a, b) => a.src.localeCompare(b.src))
-        .map(({ src, focus }) => (
-          <Image
-            key={src}
-            src={src}
-            alt=""
-            fill
-            // A landscape photo cropped to a tall phone renders wider than
-            // the screen, so 100vw would load it blurry.
-            sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
-            style={{ objectPosition: focus }}
-            loading="eager"
-            onLoad={() => setLoaded((prev) => new Set(prev).add(src))}
-            className={cn(
-              "pointer-events-none -z-10 object-cover transition-opacity ease-out select-none motion-reduce:transition-none",
-              src === shown?.src
-                ? "-z-9 opacity-100 duration-500"
-                : "opacity-0 delay-500 duration-0",
-            )}
-          />
-        ))}
+      {/* Sized to the screen, not the section, so a photo keeps its crop when
+          the section gets shorter for the result. */}
+      <div className="absolute inset-x-0 top-0 -z-10 h-svh min-h-full">
+        {/* The next photo fades in on top while the current one stays opaque
+            underneath, so the background color never shows through. */}
+        {Array.from(scenes.values())
+          .sort((a, b) => a.src.localeCompare(b.src))
+          .map(({ src, focus }) => (
+            <Image
+              key={src}
+              src={src}
+              alt=""
+              fill
+              // A landscape photo cropped to a tall phone renders wider than
+              // the screen, so 100vw would load it blurry.
+              sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+              style={{ objectPosition: focus }}
+              loading="eager"
+              onLoad={() => setLoaded((prev) => new Set(prev).add(src))}
+              onAnimationEnd={() => {
+                setBase(incoming);
+                setIncoming(null);
+              }}
+              className={cn(
+                "pointer-events-none object-cover select-none",
+                src === incoming?.src
+                  ? "z-1 animate-scene-in"
+                  : src !== base?.src && "invisible",
+              )}
+            />
+          ))}
+      </div>
       <div className="absolute inset-0 -z-8 bg-linear-to-t from-black/75 via-black/45 via-40% to-transparent to-75%" />
       {/* Keeps the white navbar readable over bright skies. */}
       <div className="absolute inset-x-0 top-0 -z-8 h-48 bg-linear-to-b from-black/55 to-transparent" />
 
-      <Container className="flex-1 justify-end gap-10 pt-28 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] md:pt-40 md:pb-10">
+      {/* Same side padding as the navbar, so both share their edges. */}
+      <div className="flex flex-1 flex-col justify-end gap-10 px-6 pt-28 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] md:px-12 md:pt-40 md:pb-10 lg:px-20">
         {children}
-        {showPlace && shown && (
+        {showPlace && place && (
           <p className="flex items-center gap-1.5 text-sm text-white/80">
             <HugeiconsIcon icon={Location01Icon} size={16} aria-hidden="true" />
-            {shown.name[locale]}
+            {place.name[locale]}
           </p>
         )}
-      </Container>
+      </div>
     </section>
   );
 }

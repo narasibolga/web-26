@@ -7,7 +7,7 @@ export default async function NotFound() {
   const t = await getTranslations("not-found");
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-1 bg-background px-4 text-center md:px-8">
+    <main className="flex min-h-svh flex-col items-center justify-center gap-1 bg-background px-4 text-center md:px-8">
       <div className="mb-6 text-foreground/20">
         <svg
           width="160"

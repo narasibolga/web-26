@@ -35,7 +35,7 @@ export function GalleryCarousel({ images }: { images: GalleryImage[] }) {
                 alt={image.alt}
                 fill
                 sizes="(max-width: 640px) 85vw, (max-width: 768px) 50vw, (max-width: 1024px) 45vw, 28vw"
-                className="object-cover transition-transform duration-500 ease-out hover:scale-105 motion-reduce:transition-none"
+                className="object-cover"
               />
             </article>
           </CarouselItem>

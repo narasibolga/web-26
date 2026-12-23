@@ -68,10 +68,9 @@ export async function InstagramSection() {
               src={post.src}
               alt={t(`posts.${post.id}.alt`)}
               fill
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className="object-cover transition-[scale] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             />
-            <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/20" />
             <div className="absolute top-3 right-3 text-white/90 md:top-4 md:right-4">
               <HugeiconsIcon icon={Copy01Icon} className="size-6 md:size-7" />
             </div>

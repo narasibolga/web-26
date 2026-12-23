@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { Container } from "@/components/layout/container";
 import { useLocalStorage } from "@/hooks/use-local-storage";
@@ -18,14 +18,11 @@ import {
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
 import { IntroScreen } from "./intro-screen";
 import { PathfinderLocationCard } from "./location-card";
-import { QuizScreen } from "./quiz-screen";
+import { LEAVE_MS, type Leaving, QuizScreen } from "./quiz-screen";
 import { ResultScreen } from "./result-screen";
 import { Scene } from "./scene";
 
 const STORAGE_KEY = "pathfinder:result";
-
-// Long enough to see the picked answer's photo fade in before moving on.
-const ADVANCE_DELAY_MS = 700;
 
 type StoredResult = {
   selections: Record<string, string>;
@@ -51,8 +48,8 @@ export function PathfinderClient() {
   >(null);
   const [current, setCurrent] = useState(0);
   const [selections, setSelections] = useState<Record<string, string>>({});
-  const [previewId, setPreviewId] = useState<string | null>(null);
-  const [advancing, setAdvancing] = useState(false);
+  const [leaving, setLeaving] = useState<Leaving>(null);
+  const leaveTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   if (!hydrated) return <Scene photo={introPhoto} />;
 
@@ -65,30 +62,43 @@ export function PathfinderClient() {
     setChosenStage("quiz");
   }
 
+  // Lets the current question fade out, then runs `next` to swap it.
+  function leave(how: "pick" | "back", next: () => void) {
+    clearTimeout(leaveTimer.current);
+    setLeaving(how);
+    leaveTimer.current = setTimeout(() => {
+      setLeaving(null);
+      next();
+    }, LEAVE_MS[how]);
+  }
+
   function pick(answerId: string) {
-    if (!question || advancing) return;
+    // A second tap would land on the question that is already leaving.
+    if (!question || leaving) return;
     const nextSelections = { ...selections, [question.id]: answerId };
     setSelections(nextSelections);
-    setPreviewId(null);
-    setAdvancing(true);
-    setTimeout(() => {
-      setAdvancing(false);
-      setPreviewId(null);
+    leave("pick", () => {
       if (current < quizQuestions.length - 1) {
-        setCurrent((c) => c + 1);
+        setCurrent(current + 1);
       } else {
         setStoredResult({ selections: nextSelections });
         setChosenStage("results");
         window.scrollTo({ top: 0 });
       }
-    }, ADVANCE_DELAY_MS);
+    });
   }
 
   function previous() {
-    if (advancing) return;
-    setPreviewId(null);
-    if (current > 0) setCurrent((c) => c - 1);
-    else setChosenStage(storedResult ? "results" : "intro");
+    if (leaving === "pick") {
+      // Going back right after a pick means staying on this question.
+      clearTimeout(leaveTimer.current);
+      setLeaving(null);
+      return;
+    }
+    leave("back", () => {
+      if (current > 0) setCurrent(current - 1);
+      else setChosenStage(storedResult ? "results" : "intro");
+    });
   }
 
   const resolved =
@@ -112,9 +122,9 @@ export function PathfinderClient() {
   } else if (stage === "quiz" && question) {
     const selected = selections[question.id] ?? null;
     const previousAnswer = quizQuestions[current - 1];
-    // While nothing is picked or hovered, the last answer's photo stays up.
+    // Until an answer is picked, the last answer's photo stays up.
     photo =
-      answerPhoto(current, advancing ? selected : (previewId ?? selected)) ??
+      answerPhoto(current, selected) ??
       (previousAnswer &&
         answerPhoto(current - 1, selections[previousAnswer.id] ?? null)) ??
       introPhoto;
@@ -126,8 +136,7 @@ export function PathfinderClient() {
         questionNumber={current + 1}
         total={quizQuestions.length}
         selected={selected}
-        advancing={advancing}
-        onPreview={setPreviewId}
+        leaving={leaving}
         onPick={pick}
         onPrevious={previous}
       />
@@ -146,7 +155,7 @@ export function PathfinderClient() {
         {screen}
       </Scene>
       {resolved && (
-        <Container className="gap-10">
+        <Container className="max-w-none gap-10 px-6 md:px-12 lg:px-20">
           <SectionHeading>{t("yourPicks")}</SectionHeading>
           <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {rankLocations(resolved.totals, 6).map((result) => (

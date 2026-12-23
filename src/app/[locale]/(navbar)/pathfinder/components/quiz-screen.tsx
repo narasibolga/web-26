@@ -3,21 +3,32 @@
 import { ArrowLeft01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "cn";
-import { useReducedMotion } from "motion/react";
-import * as m from "motion/react-m";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import type { QuizQuestion } from "@/lib/pathfinder";
+
+/** Why the current question is on its way out, if it is. */
+export type Leaving = "pick" | "back" | null;
+
+// How long each kind of exit takes: a pick shows its tick for 250ms first,
+// then the text fades for 150ms. Matches the classes in `textFade`.
+export const LEAVE_MS = { pick: 400, back: 150 } as const;
+
+function textFade(leaving: Leaving) {
+  return cn(
+    "transition-opacity ease-out",
+    leaving ? "opacity-0 duration-150" : "duration-300",
+    leaving === "pick" && "delay-250",
+  );
+}
 
 type QuizScreenProps = {
   question: QuizQuestion;
   questionNumber: number;
   total: number;
   selected: string | null;
-  /** True between picking an answer and the next question appearing. */
-  advancing: boolean;
-  onPreview: (answerId: string | null) => void;
+  leaving: Leaving;
   onPick: (answerId: string) => void;
   onPrevious: () => void;
 };
@@ -29,14 +40,15 @@ export function QuizScreen({
   questionNumber,
   total,
   selected,
-  advancing,
-  onPreview,
+  leaving,
   onPick,
   onPrevious,
 }: QuizScreenProps) {
   const t = useTranslations("pathfinder");
   const locale = useLocale();
-  const reducedMotion = useReducedMotion();
+  const leavingQuiz =
+    (leaving === "pick" && questionNumber === total) ||
+    (leaving === "back" && questionNumber === 1);
 
   return (
     <>
@@ -45,11 +57,11 @@ export function QuizScreen({
           variant="tertiary"
           onClick={onPrevious}
           aria-label={t("previous")}
-          className="size-11 hover:bg-white"
+          className="size-11"
         >
           <HugeiconsIcon icon={ArrowLeft01Icon} className="size-5" />
         </Button>
-        <p className="rounded-full bg-background px-3 py-1 text-sm font-medium text-foreground tabular-nums">
+        <p className="flex h-11 items-center rounded-full bg-background px-4 font-medium text-foreground tabular-nums">
           <span aria-hidden="true">
             {questionNumber}/{total}
           </span>
@@ -59,59 +71,60 @@ export function QuizScreen({
         </p>
       </div>
 
-      <m.div
-        key={question.id}
-        initial={reducedMotion ? false : { y: 16, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16"
-      >
-        <h1
-          // The answer that had focus is gone, so start each question here.
-          ref={(node) => node?.focus({ preventScroll: true })}
-          tabIndex={-1}
-          className="text-[2rem] leading-[1.1] font-medium tracking-tight text-balance outline-none md:text-5xl"
+      {/* The cards stay put between questions; only the text in them changes. */}
+      <div className="transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-opacity starting:translate-y-3 starting:opacity-0">
+        <div
+          className={cn(
+            "grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16",
+            leavingQuiz && textFade(leaving),
+          )}
         >
-          {question.prompt[locale]}
-        </h1>
+          <div className={textFade(leaving)}>
+            <h1
+              key={question.id}
+              // The answer that had focus is gone, so start each question here.
+              ref={(node) => node?.focus({ preventScroll: true })}
+              tabIndex={-1}
+              className="text-[2rem] leading-[1.1] font-medium tracking-tight text-balance outline-none md:text-5xl"
+            >
+              {question.prompt[locale]}
+            </h1>
+          </div>
 
-        <ul className="flex flex-col gap-3">
-          {question.answers.map((answer) => {
-            const isSelected = selected === answer.id;
-            return (
-              <li key={answer.id}>
-                <button
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => onPick(answer.id)}
-                  onPointerMove={(e) => {
-                    if (e.pointerType === "mouse") onPreview(answer.id);
-                  }}
-                  onPointerLeave={() => onPreview(null)}
-                  onFocus={() => onPreview(answer.id)}
-                  onBlur={() => onPreview(null)}
-                  className={cn(
-                    "flex min-h-14 w-full items-center justify-between gap-4 rounded-2xl px-5 py-3 text-left text-lg leading-snug font-medium transition-[opacity,background-color,color] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none",
-                    isSelected
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-background text-foreground hover:bg-white",
-                    advancing && !isSelected && "opacity-60",
-                  )}
-                >
-                  {answer.label[locale]}
-                  {isSelected && (
+          <ul className="flex w-full flex-col gap-3 lg:max-w-xl lg:justify-self-end">
+            {question.answers.map((answer, position) => {
+              const isSelected = selected === answer.id;
+              return (
+                <li key={position}>
+                  <button
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => onPick(answer.id)}
+                    className={cn(
+                      "flex min-h-14 w-full items-center justify-between gap-4 rounded-2xl px-5 py-3 text-left text-lg leading-snug font-medium transition-[background-color,color,scale] duration-150 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-white active:scale-[0.98] motion-reduce:transition-colors",
+                      isSelected
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-background text-foreground hover:bg-white",
+                    )}
+                  >
+                    <span className={textFade(leaving)}>
+                      {answer.label[locale]}
+                    </span>
                     <HugeiconsIcon
                       icon={Tick02Icon}
-                      className="size-5 shrink-0"
+                      className={cn(
+                        "size-5 shrink-0 transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-opacity",
+                        !isSelected && "scale-90 opacity-0",
+                      )}
                       aria-hidden="true"
                     />
-                  )}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </m.div>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
     </>
   );
 }

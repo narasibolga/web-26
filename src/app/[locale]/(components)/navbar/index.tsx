@@ -116,12 +116,10 @@ export const Navbar = () => {
         </div>
       </header>
 
-      {/* animate-in/animate-out uses CSS keyframes, not transition-all */}
-      {/* react-doctor-disable-next-line react-doctor/no-transition-all */}
       <DialogContent
         fullscreen
         showCloseButton={false}
-        className="items-center justify-center overflow-hidden bg-primary px-6 pb-[calc(env(safe-area-inset-bottom)+2rem)] text-background duration-250 ease-out sm:pt-32 data-open:animate-in data-open:fade-in-0 data-open:slide-in-from-top data-closed:animate-out data-closed:duration-200 data-closed:ease-in data-closed:fade-out-0 data-closed:fill-mode-forwards data-closed:slide-out-to-top"
+        className="items-center justify-center overflow-hidden bg-primary px-6 pb-[calc(env(safe-area-inset-bottom)+2rem)] text-background transition-[opacity,translate] duration-400 ease-drawer data-ending-style:-translate-y-full data-ending-style:duration-250 data-starting-style:-translate-y-full motion-reduce:transition-opacity sm:pt-32"
       >
         <DialogTitle className="sr-only">{t("menu")}</DialogTitle>
 
