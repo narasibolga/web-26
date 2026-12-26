@@ -13,7 +13,7 @@ const eras = [
   },
   {
     index: 1,
-    image: "/images/sibolga-european-quarter-1917.jpg",
+    image: "/images/sibolga-european-quarter-1917.webp",
     className: "bg-primary text-primary-foreground",
   },
   {

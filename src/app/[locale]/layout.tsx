@@ -4,12 +4,12 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { JsonLd } from "@/components/json-ld";
 import { getClientMessages } from "@/i18n/client-messages";
 import { brandon, notoSerif } from "@/lib/fonts";
 import {
   buildLocalePageMetadata,
   localeStaticParams,
-  serializeJsonLd,
   verifyLocale,
 } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
@@ -76,11 +76,7 @@ export default async function LocaleLayout({
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider locale={verified} messages={clientMessages}>
-          <script
-            type="application/ld+json"
-            // JSON-LD built from developer-authored site metadata and i18n translations, with `<` escaped.
-            dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
-          />
+          <JsonLd data={jsonLd} />
           {children}
         </NextIntlClientProvider>
       </body>

@@ -30,7 +30,7 @@ export async function Footer() {
               height={60}
             />
             <Image
-              src="/images/kkn-logo.png"
+              src="/images/kkn-logo.webp"
               alt={t("partnerLogoLabel")}
               width={52}
               height={60}
@@ -91,7 +91,7 @@ export async function Footer() {
           >
             <div className="relative aspect-4/3 w-full overflow-hidden bg-background/10">
               <Image
-                src="/images/ugm.jpeg"
+                src="/images/ugm.webp"
                 alt={t("partnerCard.label")}
                 fill
                 sizes="(max-width: 768px) 100vw, 25vw"

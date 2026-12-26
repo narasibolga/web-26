@@ -19,6 +19,38 @@ export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+export function buildBreadcrumbJsonLd({
+  locale,
+  segment,
+  homeLabel,
+  currentLabel,
+}: {
+  locale: string;
+  segment: string;
+  homeLabel: string;
+  currentLabel: string;
+}) {
+  const verified = verifyLocale(locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: homeLabel,
+        item: `${SITE_URL}/${verified}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: currentLabel,
+        item: `${SITE_URL}/${verified}/${segment}`,
+      },
+    ],
+  };
+}
+
 export function buildLocalePageMetadata({
   locale,
   title,

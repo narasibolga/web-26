@@ -1,8 +1,13 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { PageHero } from "@/app/[locale]/(components)/_primitives/page-hero";
+import { JsonLd } from "@/components/json-ld";
 import type { Locale } from "@/i18n/routing";
-import { createPageMetadata, localeStaticParams } from "@/lib/metadata";
+import {
+  buildBreadcrumbJsonLd,
+  createPageMetadata,
+  localeStaticParams,
+} from "@/lib/metadata";
 
 import { AtlasArticle } from "./components/atlas-article";
 
@@ -15,9 +20,18 @@ export default async function AtlasPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "atlas" });
+  const tNav = await getTranslations({ locale, namespace: "navbar" });
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd({
+          locale,
+          segment: "atlas",
+          homeLabel: tNav("links.home"),
+          currentLabel: tNav("links.atlas"),
+        })}
+      />
       <PageHero
         imageSrc="/images/cover.webp"
         imageAlt={t("hero.imageAlt")}

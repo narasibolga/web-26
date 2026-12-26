@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { PageHero } from "@/app/[locale]/(components)/_primitives/page-hero";
+import { JsonLd } from "@/components/json-ld";
 import { Container } from "@/components/layout/container";
 import { PageBreadcrumb } from "@/components/page-breadcrumb";
 import {
@@ -11,7 +12,11 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import type { Locale } from "@/i18n/routing";
-import { createPageMetadata, localeStaticParams } from "@/lib/metadata";
+import {
+  buildBreadcrumbJsonLd,
+  createPageMetadata,
+  localeStaticParams,
+} from "@/lib/metadata";
 
 import { ProgramsComingSoonIllustration } from "./(components)/programs-coming-soon-illustration";
 
@@ -28,6 +33,14 @@ export default async function ProgramsPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd({
+          locale,
+          segment: "programs",
+          homeLabel: tNav("links.home"),
+          currentLabel: tNav("links.programs"),
+        })}
+      />
       <PageHero
         imageSrc="/images/programs/cover.webp"
         imageAlt={t("hero.imageAlt")}

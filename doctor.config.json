@@ -4,11 +4,7 @@
     "files": ["src/components/ui/**"],
     "overrides": [
       {
-        "files": ["src/app/**/map/page.tsx"],
-        "rules": ["react-doctor/unsafe-json-in-html"]
-      },
-      {
-        "files": ["src/app/**/layout.tsx"],
+        "files": ["src/components/json-ld.tsx"],
         "rules": ["react-doctor/unsafe-json-in-html"]
       }
     ]

@@ -13,7 +13,7 @@ export async function HistorySection() {
   return (
     <section className="relative overflow-hidden">
       <Image
-        src="/images/sibolga-bay-1880-1910.jpg"
+        src="/images/sibolga-bay-1880-1910.webp"
         alt={t("imageAlt")}
         fill
         className="object-cover"

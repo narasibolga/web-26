@@ -1,9 +1,14 @@
 import { NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { JsonLd } from "@/components/json-ld";
 import { getClientMessages } from "@/i18n/client-messages";
 import type { Locale } from "@/i18n/routing";
-import { createPageMetadata, localeStaticParams } from "@/lib/metadata";
+import {
+  buildBreadcrumbJsonLd,
+  createPageMetadata,
+  localeStaticParams,
+} from "@/lib/metadata";
 
 import { GalleryClient } from "./components/gallery-client";
 
@@ -15,11 +20,22 @@ export const generateMetadata = createPageMetadata("gallery", "gallery");
 export default async function GalleryPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const tNav = await getTranslations({ locale, namespace: "navbar" });
   const messages = await getClientMessages(locale, ["navbar", "gallery"]);
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
-      <GalleryClient />
-    </NextIntlClientProvider>
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd({
+          locale,
+          segment: "gallery",
+          homeLabel: tNav("links.home"),
+          currentLabel: tNav("links.gallery"),
+        })}
+      />
+      <NextIntlClientProvider locale={locale} messages={messages}>
+        <GalleryClient />
+      </NextIntlClientProvider>
+    </>
   );
 }

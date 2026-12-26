@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 
+import { JsonLd } from "@/components/json-ld";
 import { Spinner } from "@/components/ui/spinner";
 import { getClientMessages } from "@/i18n/client-messages";
 import type { Locale } from "@/i18n/routing";
@@ -10,7 +11,6 @@ import { getLocalizedLocations, locations } from "@/lib/locations";
 import {
   buildLocalePageMetadata,
   localeStaticParams,
-  serializeJsonLd,
   verifyLocale,
 } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
@@ -64,11 +64,7 @@ export default async function MapPage({ params }: Props) {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden overscroll-none">
-      <script
-        type="application/ld+json"
-        // JSON-LD built from developer-authored location data and i18n translations, with `<` escaped.
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <NextIntlClientProvider locale={verified} messages={messages}>
         <Suspense
           fallback={

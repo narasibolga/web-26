@@ -36,6 +36,24 @@ describe("matchArchetype", () => {
     const result = matchArchetype(tallyScores({}));
     expect(result.code).toBeDefined();
   });
+
+  it("matches strong dimension profiles to expected archetypes", () => {
+    const base = tallyScores({});
+    expect(
+      matchArchetype({ ...base, alam: 5, aktif: 5, jauh: 3, foto: 3 }).code,
+    ).toBe("TRK");
+    expect(
+      matchArchetype({ ...base, sejarah: 5, sunyi: 4, alam: 3, foto: 3 }).code,
+    ).toBe("SKR");
+    expect(
+      matchArchetype({ ...base, ramai: 5, dekat: 4, bahari: 3, santai: 3 })
+        .code,
+    ).toBe("SOC");
+    expect(
+      matchArchetype({ ...base, foto: 5, sejarah: 4, dekat: 3, santai: 3 })
+        .code,
+    ).toBe("CRO");
+  });
 });
 
 describe("rankLocations", () => {

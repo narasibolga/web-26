@@ -1,8 +1,13 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { PageHero } from "@/app/[locale]/(components)/_primitives/page-hero";
+import { JsonLd } from "@/components/json-ld";
 import type { Locale } from "@/i18n/routing";
-import { createPageMetadata, localeStaticParams } from "@/lib/metadata";
+import {
+  buildBreadcrumbJsonLd,
+  createPageMetadata,
+  localeStaticParams,
+} from "@/lib/metadata";
 
 import { CafeDirectorySection } from "./components/cafe-directory-section";
 import { DestinationListSection } from "./components/destination-list-section";
@@ -24,10 +29,19 @@ export default async function TourismPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "tourism" });
+  const tNav = await getTranslations({ locale, namespace: "navbar" });
   const facts = t.raw("hero.facts") as string[];
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd({
+          locale,
+          segment: "tourism",
+          homeLabel: tNav("links.home"),
+          currentLabel: tNav("links.tourism"),
+        })}
+      />
       <PageHero
         imageSrc="/images/tourism-package/cover.webp"
         imageAlt={t("hero.imageAlt")}
