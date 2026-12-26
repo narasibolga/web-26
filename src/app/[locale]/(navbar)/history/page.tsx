@@ -17,13 +17,13 @@ export default async function HistoryPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "history" });
 
   return (
-    <main>
+    <>
       <PageHero
         imageSrc="/images/sibolga-panorama-1928.jpg"
         imageAlt={t("hero.imageAlt")}
         heading={t("hero.heading")}
       />
       <HistoryArticle />
-    </main>
+    </>
   );
 }

@@ -17,7 +17,7 @@ export default async function AtlasPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "atlas" });
 
   return (
-    <main>
+    <>
       <PageHero
         imageSrc="/images/cover.webp"
         imageAlt={t("hero.imageAlt")}
@@ -25,6 +25,6 @@ export default async function AtlasPage({ params }: Props) {
         scrimClassName="from-black/75 via-black/25 to-black/45"
       />
       <AtlasArticle />
-    </main>
+    </>
   );
 }

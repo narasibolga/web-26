@@ -81,10 +81,10 @@ describe("normalizeLocations", () => {
         name: "Beach",
         category: "bahari",
         images: ["/img1.webp"],
-        description: { en: "desc", id: "desc id" },
+        description: "desc",
         address: "Jl. Example No. 1",
         visitInfo: {
-          admission: { en: "Free", id: "Gratis" },
+          admission: "Free",
         },
       },
     ]);
@@ -92,6 +92,6 @@ describe("normalizeLocations", () => {
     expect(items[0].label).toBe("Beach");
     expect(items[0].category).toBe("bahari");
     expect(items[0].address).toBe("Jl. Example No. 1");
-    expect(items[0].visitInfo?.admission?.id).toBe("Gratis");
+    expect(items[0].visitInfo?.admission).toBe("Free");
   });
 });

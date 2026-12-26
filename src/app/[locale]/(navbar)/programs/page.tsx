@@ -27,7 +27,7 @@ export default async function ProgramsPage({ params }: Props) {
   const tNav = await getTranslations({ locale, namespace: "navbar" });
 
   return (
-    <main>
+    <>
       <PageHero
         imageSrc="/images/programs/cover.webp"
         imageAlt={t("hero.imageAlt")}
@@ -59,6 +59,6 @@ export default async function ProgramsPage({ params }: Props) {
           </div>
         </Container>
       </section>
-    </main>
+    </>
   );
 }

@@ -1,28 +1,23 @@
-"use client";
-
-import { useLocale } from "next-intl";
 import Image from "next/image";
 
 import { LocationImagePlaceholder } from "@/components/location-image-placeholder";
 import { Link } from "@/i18n/navigation";
-import { locations } from "@/lib/locations";
-import type { ScoredLocation } from "@/lib/pathfinder";
+import type { PathfinderLocationSummary } from "@/lib/location-meta";
 
-export function PathfinderLocationCard({ result }: { result: ScoredLocation }) {
-  const locale = useLocale();
-
-  const location = locations.find((l) => l.id === result.locationId);
-  if (!location) return null;
-
+export function PathfinderLocationCard({
+  location,
+}: {
+  location: PathfinderLocationSummary;
+}) {
   return (
     <Link
-      href={`/map?location=${result.locationId}`}
+      href={`/map?location=${location.id}`}
       className="group flex flex-col gap-3 rounded-3xl"
     >
       <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl">
-        {location.images[0] ? (
+        {location.image ? (
           <Image
-            src={location.images[0]}
+            src={location.image}
             alt=""
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -37,9 +32,7 @@ export function PathfinderLocationCard({ result }: { result: ScoredLocation }) {
         )}
       </div>
       <h3 className="font-serif text-2xl leading-tight">{location.name}</h3>
-      <p className="line-clamp-2 text-foreground/70">
-        {location.description[locale]}
-      </p>
+      <p className="line-clamp-2 text-foreground/70">{location.description}</p>
     </Link>
   );
 }

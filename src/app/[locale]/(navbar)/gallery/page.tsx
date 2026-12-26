@@ -18,10 +18,8 @@ export default async function GalleryPage({ params }: Props) {
   const messages = await getClientMessages(locale, ["navbar", "gallery"]);
 
   return (
-    <main>
-      <NextIntlClientProvider locale={locale} messages={messages}>
-        <GalleryClient />
-      </NextIntlClientProvider>
-    </main>
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      <GalleryClient />
+    </NextIntlClientProvider>
   );
 }

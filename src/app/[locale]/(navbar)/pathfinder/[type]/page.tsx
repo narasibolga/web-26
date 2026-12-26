@@ -7,11 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { buildLocalePageMetadata } from "@/lib/metadata";
-import {
-  archetypeCodes,
-  archetypePhotos,
-  resolveScene,
-} from "@/lib/pathfinder";
+import { archetypeCodes, archetypePhotos } from "@/lib/pathfinder";
+import { resolveScene } from "@/lib/pathfinder/resolve-scenes";
 import { SITE_URL } from "@/lib/site";
 
 import { SceneShell } from "../components/scene-shell";
@@ -59,40 +56,38 @@ export default async function SharedResultPage({ params }: Props) {
   const scene = resolveScene(archetypePhotos[code]);
 
   return (
-    <main>
-      <SceneShell
-        placeName={scene?.name}
-        background={
-          scene && (
-            <Image
-              src={scene.src}
-              alt=""
-              fill
-              preload
-              sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
-              style={{ objectPosition: scene.focus }}
-              className="pointer-events-none object-cover select-none"
-            />
-          )
-        }
-      >
-        <div className="flex flex-col items-start gap-6">
-          <h1 className="font-serif text-5xl tracking-tighter md:text-8xl">
-            {t(`archetypes.${code}.name` as const)}
-          </h1>
-          <p className="max-w-xl text-lg leading-relaxed md:text-xl">
-            {t(`archetypes.${code}.blurb` as const)}
-          </p>
-          <p className="text-lg font-medium">{t("sharedPrompt")}</p>
-          <Button
-            variant="tertiary"
-            className="h-12 px-8"
-            render={<Link href="/pathfinder" />}
-          >
-            {t("sharedStart")}
-          </Button>
-        </div>
-      </SceneShell>
-    </main>
+    <SceneShell
+      placeName={scene?.name}
+      background={
+        scene && (
+          <Image
+            src={scene.src}
+            alt=""
+            fill
+            preload
+            sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+            style={{ objectPosition: scene.focus }}
+            className="pointer-events-none object-cover select-none"
+          />
+        )
+      }
+    >
+      <div className="flex flex-col items-start gap-6">
+        <h1 className="font-serif text-5xl tracking-tighter md:text-8xl">
+          {t(`archetypes.${code}.name` as const)}
+        </h1>
+        <p className="max-w-xl text-lg leading-relaxed md:text-xl">
+          {t(`archetypes.${code}.blurb` as const)}
+        </p>
+        <p className="text-lg font-medium">{t("sharedPrompt")}</p>
+        <Button
+          variant="tertiary"
+          className="h-12 px-8"
+          render={<Link href="/pathfinder" />}
+        >
+          {t("sharedStart")}
+        </Button>
+      </div>
+    </SceneShell>
   );
 }

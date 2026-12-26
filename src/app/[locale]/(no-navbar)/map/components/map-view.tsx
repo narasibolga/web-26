@@ -16,7 +16,7 @@ import {
 } from "react-map-gl/maplibre";
 
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { BAY_CENTER } from "@/lib/locations";
+import { BAY_CENTER } from "@/lib/location-meta";
 
 import type { MapItem, MapMode } from "../lib/hazard";
 import {

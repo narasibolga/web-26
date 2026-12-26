@@ -27,7 +27,7 @@ export default async function TourismPage({ params }: Props) {
   const facts = t.raw("hero.facts") as string[];
 
   return (
-    <main>
+    <>
       <PageHero
         imageSrc="/images/tourism-package/cover.webp"
         imageAlt={t("hero.imageAlt")}
@@ -52,6 +52,6 @@ export default async function TourismPage({ params }: Props) {
       <TipsSection />
       <UsefulContactsSection />
       <GallerySection />
-    </main>
+    </>
   );
 }

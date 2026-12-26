@@ -1,9 +1,17 @@
-import { locations } from "@/lib/locations";
-
 import type { ArchetypeCode } from "./scoring";
 
 /** Points at one of a Location's own photos by its position in `images`. */
 export type ScenePhoto = { locationId: string; image: number };
+
+export type ResolvedScene = {
+  src: string;
+  name: string;
+  focus?: string;
+};
+
+export function sceneKey({ locationId, image }: ScenePhoto): string {
+  return `${locationId}:${image}`;
+}
 
 // Full-bleed backgrounds: only pick photos at least 1200px wide and without
 // publisher watermarks.
@@ -22,19 +30,3 @@ export const archetypePhotos: Record<ArchetypeCode, ScenePhoto> = {
   CRO: { locationId: "pantai-pelabuhan-lama", image: 0 },
   DRF: { locationId: "blue-spot-mursala", image: 0 },
 };
-
-// Horizontal focus for photos whose subject sits off-center, so a tall phone
-// crop keeps it in view.
-const focalPoints: Record<string, string> = {
-  "/images/map/bukit-panomboman/1.webp": "42% 50%",
-  "/images/map/tangga-seratus/1.webp": "28% 50%",
-  "/images/map/air-terjun-sihobuk/2.webp": "36% 50%",
-};
-
-export function resolveScene({ locationId, image }: ScenePhoto) {
-  const location = locations.find((l) => l.id === locationId);
-  const src = location?.images[image];
-  return location && src
-    ? { src, name: location.name, focus: focalPoints[src] }
-    : null;
-}

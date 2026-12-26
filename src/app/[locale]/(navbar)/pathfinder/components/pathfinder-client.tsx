@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/layout/container";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import type { PathfinderLocationSummary } from "@/lib/location-meta";
 import {
   archetypePhotos,
   introPhoto,
@@ -14,6 +15,7 @@ import {
   quizQuestions,
   rankLocations,
   type ResolvedArchetype,
+  type ResolvedScene,
   type ScoredLocation,
   tallyScores,
 } from "@/lib/pathfinder";
@@ -156,7 +158,13 @@ function resolveSceneProps(
   return { photo: introPhoto, upcoming: photosOf(quizQuestions.slice(0, 1)) };
 }
 
-export function PathfinderClient() {
+export function PathfinderClient({
+  sceneMap,
+  locationSummaries,
+}: {
+  sceneMap: Record<string, ResolvedScene>;
+  locationSummaries: Record<string, PathfinderLocationSummary>;
+}) {
   const quiz = usePathfinderQuiz();
   const { photo, upcoming } = resolveSceneProps(
     quiz.stage,
@@ -170,13 +178,16 @@ export function PathfinderClient() {
     <>
       <Scene
         photo={photo}
+        sceneMap={sceneMap}
         upcoming={upcoming}
         showPlace={quiz.stage !== "quiz"}
         className={quiz.resolved ? "min-h-[85svh]" : undefined}
       >
         <StageScreen quiz={quiz} />
       </Scene>
-      {picks.length > 0 && <ResultPicks picks={picks} />}
+      {picks.length > 0 && (
+        <ResultPicks picks={picks} locationSummaries={locationSummaries} />
+      )}
     </>
   );
 }
@@ -207,17 +218,27 @@ function StageScreen({ quiz }: { quiz: ReturnType<typeof usePathfinderQuiz> }) {
   return <IntroScreen onStart={quiz.start} />;
 }
 
-function ResultPicks({ picks }: { picks: ScoredLocation[] }) {
+function ResultPicks({
+  picks,
+  locationSummaries,
+}: {
+  picks: ScoredLocation[];
+  locationSummaries: Record<string, PathfinderLocationSummary>;
+}) {
   const t = useTranslations("pathfinder");
   return (
     <Container className="max-w-none gap-10 px-6 md:px-12 lg:px-20">
       <SectionHeading>{t("yourPicks")}</SectionHeading>
       <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {picks.map((result) => (
-          <li key={result.locationId}>
-            <PathfinderLocationCard result={result} />
-          </li>
-        ))}
+        {picks.map((result) => {
+          const location = locationSummaries[result.locationId];
+          if (!location) return null;
+          return (
+            <li key={result.locationId}>
+              <PathfinderLocationCard location={location} />
+            </li>
+          );
+        })}
       </ul>
     </Container>
   );

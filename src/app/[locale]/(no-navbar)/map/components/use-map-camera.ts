@@ -2,7 +2,7 @@ import type { Map as MapLibreMap, PaddingOptions } from "maplibre-gl";
 import { type RefObject, useEffect, useEffectEvent, useRef } from "react";
 import type { MapRef } from "react-map-gl/maplibre";
 
-import { BAY_CENTER } from "@/lib/locations";
+import { BAY_CENTER } from "@/lib/location-meta";
 
 import type { MapItem, MapMode } from "../lib/hazard";
 import { CLUSTER_MAX_ZOOM, type MarkerGroup } from "./map-markers";

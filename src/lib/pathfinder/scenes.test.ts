@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 
-import { archetypePhotos, introPhoto, resolveScene } from "./scenes";
+import { resolveScene } from "./resolve-scenes";
+import { archetypePhotos, introPhoto } from "./scenes";
 import { archetypeCodes, quizQuestions } from "./scoring";
 
 describe("resolveScene", () => {

@@ -35,9 +35,9 @@ import { useUpdateSearchParams } from "@/i18n/search-params";
 import {
   categoryMeta,
   categoryOrder,
+  type LocalizedLocation,
   type LocationCategory,
-  locations,
-} from "@/lib/locations";
+} from "@/lib/location-meta";
 
 import {
   type MapMode,
@@ -53,14 +53,16 @@ import {
 import { HazardPanel, TourismPanel } from "./map-panels";
 import { useBmkgHazards } from "./use-bmkg-hazards";
 
-const TOURISM_ITEMS = normalizeLocations(locations);
-
 const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), {
   ssr: false,
   loading: () => <MapLoading />,
 });
 
-export function MapPageClient() {
+export function MapPageClient({
+  locations,
+}: {
+  locations: LocalizedLocation[];
+}) {
   const t = useTranslations("map");
   const locale = useLocale();
   const searchParams = useSearchParams();
@@ -108,11 +110,10 @@ export function MapPageClient() {
   };
 
   const trimmedQuery = searchQuery.trim().toLocaleLowerCase(locale);
-  const filteredTourism = TOURISM_ITEMS.filter((item) => {
-    if (
-      activeCategories.length > 0 &&
-      !activeCategories.includes(item.category)
-    ) {
+  const activeCategorySet = new Set(activeCategories);
+  const tourismItems = normalizeLocations(locations);
+  const filteredTourism = tourismItems.filter((item) => {
+    if (activeCategorySet.size > 0 && !activeCategorySet.has(item.category)) {
       return false;
     }
     if (!trimmedQuery) return true;

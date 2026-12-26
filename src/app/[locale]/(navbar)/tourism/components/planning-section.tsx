@@ -20,6 +20,7 @@ type MapItem = { name: string; href: string };
 
 export async function PlanningSection() {
   const t = await getTranslations("tourism");
+  const tNav = await getTranslations("navbar");
   const costs = t.raw("cost.items") as CostItem[];
   const maps = t.raw("maps.items") as MapItem[];
   const openMapLabel = t("maps.open");
@@ -120,6 +121,8 @@ export async function PlanningSection() {
               last: "me-2 sm:me-4 md:me-8",
             }}
             controlsClassName="mt-8 sm:mt-10"
+            previousLabel={tNav("accessibility.previousSlide")}
+            nextLabel={tNav("accessibility.nextSlide")}
           />
         </section>
       </div>

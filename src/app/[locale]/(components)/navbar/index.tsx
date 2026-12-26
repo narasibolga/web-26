@@ -219,7 +219,7 @@ function MenuIcon({ isOpen }: { isOpen: boolean }) {
         x2="20"
         y2="7"
         className={cn(
-          "origin-center transition-transform duration-200 ease-out motion-reduce:transition-none",
+          "origin-center transition-transform duration-200 ease-out [transform-box:fill-box] motion-reduce:transition-none",
           isOpen && "translate-y-[5px] rotate-45",
         )}
       />
@@ -239,7 +239,7 @@ function MenuIcon({ isOpen }: { isOpen: boolean }) {
         x2="20"
         y2="17"
         className={cn(
-          "origin-center transition-transform duration-200 ease-out motion-reduce:transition-none",
+          "origin-center transition-transform duration-200 ease-out [transform-box:fill-box] motion-reduce:transition-none",
           isOpen && "-translate-y-[5px] -rotate-45",
         )}
       />

@@ -1,77 +1,12 @@
+import type { Locale } from "@/i18n/routing";
+
 import {
-  BeachIcon,
-  CafeIcon,
-  GiftIcon,
-  Hotel01Icon,
-  LandmarkIcon,
-  MountainIcon,
-  PaintBoardIcon,
-  RestaurantIcon,
-} from "@hugeicons/core-free-icons";
-import type { IconSvgElement } from "@hugeicons/react";
-
-export const BAY_CENTER = { lat: 1.7431, lng: 98.7833 };
-
-function toDMS(value: number, isLat: boolean): string {
-  const dir = isLat ? (value >= 0 ? "N" : "S") : value >= 0 ? "E" : "W";
-  const abs = Math.abs(value);
-  const deg = Math.floor(abs);
-  const min = Math.floor((abs - deg) * 60);
-  return `${deg}°${String(min).padStart(2, "0")}′${dir}`;
-}
-
-export function formatCoord(lat: number, lng: number): string {
-  return `${toDMS(lat, true)} ${toDMS(lng, false)}`;
-}
-
-export const categoryMeta = {
-  bahari: { color: "oklch(0.58 0.14 220)", icon: BeachIcon },
-  tematik: { color: "oklch(0.6 0.16 335)", icon: PaintBoardIcon },
-  "alam-panorama": { color: "oklch(0.52 0.1 140)", icon: MountainIcon },
-  "sejarah-rekreasi": { color: "oklch(0.58 0.09 60)", icon: LandmarkIcon },
-  akomodasi: { color: "oklch(0.55 0.13 285)", icon: Hotel01Icon },
-  kuliner: { color: "oklch(0.62 0.16 35)", icon: RestaurantIcon },
-  kafe: { color: "oklch(0.57 0.11 72)", icon: CafeIcon },
-  "oleh-oleh": { color: "oklch(0.66 0.12 85)", icon: GiftIcon },
-} satisfies Record<string, { color: string; icon: IconSvgElement }>;
-
-export type LocationCategory = keyof typeof categoryMeta;
-
-export const categoryOrder = Object.keys(categoryMeta) as LocationCategory[];
-
-export type LocalizedText = { en: string; id: string };
-
-export type VisitInformation = {
-  admission?: LocalizedText;
-  openingHours?: LocalizedText;
-  bestTime?: LocalizedText;
-  visitDuration?: LocalizedText;
-  checkIn?: LocalizedText;
-  checkOut?: LocalizedText;
-  contact?: string;
-  priceRange?: LocalizedText;
-  suitableFor?: LocalizedText;
-  menu?: LocalizedText;
-  flavor?: LocalizedText;
-  featuredProduct?: LocalizedText;
-  products?: LocalizedText;
-  advantages?: LocalizedText;
-};
-
-export type Location = {
-  id: string;
-  name: string;
-  category: LocationCategory;
-  lat: number;
-  lng: number;
-  images: string[];
-  description: LocalizedText;
-  address?: string;
-  visitInfo?: VisitInformation;
-  activities?: LocalizedText[];
-  facilities?: LocalizedText[];
-  notes?: LocalizedText[];
-};
+  type LocalizedLocation,
+  type LocalizedVisitInformation,
+  type Location,
+  type PathfinderLocationSummary,
+  VISIT_INFO_LOCALIZED_KEYS,
+} from "./location-meta";
 
 type LocationSeed = Omit<Location, "images"> & { imageCount?: number };
 
@@ -289,8 +224,8 @@ const locationSeeds: LocationSeed[] = [
   {
     id: "pasir-putih-pandaratan",
     category: "bahari",
-    lat: 1.7197222,
-    lng: 98.7836111,
+    lat: 1.7191,
+    lng: 98.7842,
     description: {
       en: "Part of the same coastal area as Pondok Batu, this beach offers a broad stretch of white sand and a quieter atmosphere away from the crowds.",
       id: "Masih berada di kawasan pesisir Pondok Batu, pantai ini menawarkan hamparan pasir putih yang luas dan suasana yang lebih tenang, jauh dari keramaian.",
@@ -839,8 +774,8 @@ const locationSeeds: LocationSeed[] = [
     visitInfo: {
       openingHours: { en: "1–6 PM*", id: "13.00–18.00 WIB*" },
       suitableFor: {
-        en: "Breakfast, lunch, or an early dinner",
-        id: "Sarapan, makan siang, atau makan malam lebih awal",
+        en: "Lunch, afternoon snack, or an early dinner",
+        id: "Makan siang, camilan sore, atau makan malam lebih awal",
       },
       flavor: {
         en: "Savory, spiced, with andaliman",
@@ -964,3 +899,49 @@ export const locations: Location[] = locationSeeds.map(
     ),
   }),
 );
+
+export function getLocalizedLocations(locale: Locale): LocalizedLocation[] {
+  return locations.map((loc) => {
+    let visitInfo: LocalizedVisitInformation | undefined;
+    if (loc.visitInfo) {
+      visitInfo = loc.visitInfo.contact
+        ? { contact: loc.visitInfo.contact }
+        : {};
+      for (const key of VISIT_INFO_LOCALIZED_KEYS) {
+        const val = loc.visitInfo[key];
+        if (val) visitInfo[key] = val[locale];
+      }
+    }
+    return {
+      id: loc.id,
+      name: loc.name,
+      category: loc.category,
+      lat: loc.lat,
+      lng: loc.lng,
+      images: loc.images,
+      description: loc.description[locale],
+      address: loc.address,
+      visitInfo,
+      activities: loc.activities?.map((a) => a[locale]),
+      facilities: loc.facilities?.map((f) => f[locale]),
+      notes: loc.notes?.map((n) => n[locale]),
+    };
+  });
+}
+
+export function getPathfinderLocationSummaries(
+  locale: Locale,
+): Record<string, PathfinderLocationSummary> {
+  return Object.fromEntries(
+    locations.map((loc) => [
+      loc.id,
+      {
+        id: loc.id,
+        name: loc.name,
+        category: loc.category,
+        image: loc.images[0],
+        description: loc.description[locale],
+      },
+    ]),
+  );
+}

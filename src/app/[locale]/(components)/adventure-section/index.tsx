@@ -5,7 +5,8 @@ import { Container } from "@/components/layout/container";
 import { LocationImagePlaceholder } from "@/components/location-image-placeholder";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { type LocationCategory, locations } from "@/lib/locations";
+import type { LocationCategory } from "@/lib/location-meta";
+import { locations } from "@/lib/locations";
 
 import { CardCarousel } from "../_primitives/card-carousel";
 import { SectionHeading } from "../_primitives/section-heading";
@@ -19,6 +20,7 @@ const adventureCategories = new Set<LocationCategory>([
 
 export async function AdventureSection() {
   const t = await getTranslations("adventure-section");
+  const tNav = await getTranslations("navbar");
   const exploreLabel = t("explore");
 
   const slides = locations
@@ -83,6 +85,8 @@ export async function AdventureSection() {
         items={slides}
         controlVariant="outline"
         controlButtonClassName="border-secondary-foreground bg-transparent text-secondary-foreground hover:bg-secondary-foreground/10 hover:text-secondary-foreground"
+        previousLabel={tNav("accessibility.previousSlide")}
+        nextLabel={tNav("accessibility.nextSlide")}
       />
     </section>
   );

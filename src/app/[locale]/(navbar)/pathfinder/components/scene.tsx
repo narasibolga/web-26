@@ -2,10 +2,11 @@
 
 import { cn } from "cn";
 import Image from "next/image";
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useState } from "react";
 
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { resolveScene, type ScenePhoto } from "@/lib/pathfinder";
+import type { ResolvedScene, ScenePhoto } from "@/lib/pathfinder";
+import { sceneKey } from "@/lib/pathfinder";
 
 import { SceneShell } from "./scene-shell";
 
@@ -13,6 +14,7 @@ const REDUCE_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 type SceneProps = {
   photo: ScenePhoto;
+  sceneMap: Record<string, ResolvedScene>;
   /** Photos that may come next, loaded early so switching is instant. */
   upcoming?: ScenePhoto[];
   /** Names the place in the photo. Off during the quiz to keep it calm. */
@@ -23,26 +25,32 @@ type SceneProps = {
 
 export function Scene({
   photo,
+  sceneMap,
   upcoming = [],
   showPlace = true,
   className,
   children,
 }: SceneProps) {
   const reduceMotion = useMediaQuery(REDUCE_MOTION_QUERY);
-  const requested = resolveScene(photo);
+  const requested = sceneMap[sceneKey(photo)] ?? null;
   const [base, setBase] = useState(requested);
-  const [incoming, setIncoming] = useState<typeof requested>(null);
-  const loadedRef = useRef<Set<string>>(new Set());
+  const [loaded, setLoaded] = useState<ReadonlySet<string>>(() => new Set());
 
   const activeBase = reduceMotion ? requested : base;
-  const activeIncoming = reduceMotion ? null : incoming;
+  const activeIncoming =
+    !reduceMotion &&
+    requested &&
+    requested.src !== base?.src &&
+    loaded.has(requested.src)
+      ? requested
+      : null;
 
   const scenes = new Map(
     [
       activeBase,
       activeIncoming,
       requested,
-      ...upcoming.map(resolveScene),
+      ...upcoming.map((p) => sceneMap[sceneKey(p)] ?? null),
     ].flatMap((scene) => (scene ? [[scene.src, scene] as const] : [])),
   );
   const place = activeIncoming ?? activeBase;
@@ -64,22 +72,14 @@ export function Scene({
             sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
             style={{ objectPosition: focus }}
             loading="eager"
-            onLoad={() => {
-              loadedRef.current.add(src);
-              if (
-                !reduceMotion &&
-                requested &&
-                src === requested.src &&
-                !incoming &&
-                src !== base?.src
-              ) {
-                setIncoming(requested);
-              }
-            }}
+            onLoad={() =>
+              setLoaded((prev) =>
+                prev.has(src) ? prev : new Set(prev).add(src),
+              )
+            }
             onAnimationEnd={() => {
-              if (incoming && src === incoming.src) {
-                setBase(incoming);
-                setIncoming(null);
+              if (activeIncoming && src === activeIncoming.src) {
+                setBase(activeIncoming);
               }
             }}
             className={cn(

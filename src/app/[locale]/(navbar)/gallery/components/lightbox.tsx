@@ -87,6 +87,7 @@ export function Lightbox({
         {currentPhoto && (
           <div
             ref={panelRef}
+            onContextMenu={(e) => e.preventDefault()}
             onTouchStart={(e) => {
               touchStartX.current = e.touches[0]?.clientX ?? null;
             }}
@@ -111,10 +112,7 @@ export function Lightbox({
               className="absolute inset-0 cursor-default"
             />
 
-            <div
-              onContextMenu={(e) => e.preventDefault()}
-              className="pointer-events-none relative h-full w-full max-w-5xl select-none"
-            >
+            <div className="pointer-events-none relative h-full w-full max-w-5xl select-none">
               <Image
                 key={currentPhoto.id}
                 src={galleryImagePath(weekKey, currentPhoto.id)}

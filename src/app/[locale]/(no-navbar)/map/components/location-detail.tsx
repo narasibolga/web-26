@@ -31,9 +31,9 @@ import type { Earthquake } from "@/lib/bmkg";
 import { formatLocaleDate } from "@/lib/datetime";
 import {
   formatCoord,
-  type LocalizedText,
-  type VisitInformation,
-} from "@/lib/locations";
+  type LocalizedVisitInformation,
+  VISIT_INFO_LOCALIZED_KEYS,
+} from "@/lib/location-meta";
 
 import { type MapItem, quakeMagnitude, type TourismItem } from "../lib/hazard";
 
@@ -58,7 +58,7 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onBack();
+      if (e.key === "Escape" && !e.defaultPrevented) onBack();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -219,11 +219,10 @@ function HazardDetailBody({ quake }: { quake: Earthquake }) {
 
 function TourismDetailBody({ item }: { item: TourismItem }) {
   const t = useTranslations("map");
-  const locale = useLocale();
   return (
     <>
       <p className="font-sans text-base leading-relaxed text-foreground/80">
-        {item.description[locale]}
+        {item.description}
       </p>
 
       {item.address && (
@@ -249,13 +248,13 @@ function TourismDetailBody({ item }: { item: TourismItem }) {
           <ul className="flex flex-col gap-2">
             {item.notes.map((note) => (
               <li
-                key={`${note.en}-${note.id}`}
+                key={note}
                 className="flex gap-2 font-sans text-sm leading-relaxed text-foreground/80"
               >
                 <span aria-hidden="true" className="text-foreground/50">
                   —
                 </span>
-                {note[locale]}
+                {note}
               </li>
             ))}
           </ul>
@@ -265,32 +264,19 @@ function TourismDetailBody({ item }: { item: TourismItem }) {
   );
 }
 
-const visitInfoKeys = [
-  "admission",
-  "openingHours",
-  "bestTime",
-  "visitDuration",
-  "checkIn",
-  "checkOut",
-  "priceRange",
-  "suitableFor",
-  "menu",
-  "flavor",
-  "featuredProduct",
-  "products",
-  "advantages",
-] as const;
-
-function VisitInfoSection({ visitInfo }: { visitInfo: VisitInformation }) {
+function VisitInfoSection({
+  visitInfo,
+}: {
+  visitInfo: LocalizedVisitInformation;
+}) {
   const t = useTranslations("map");
-  const locale = useLocale();
   return (
     <DetailSection title={t("detail.plan")}>
       <dl className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
-        {visitInfoKeys.map((key) => {
+        {VISIT_INFO_LOCALIZED_KEYS.map((key) => {
           const value = visitInfo[key];
           return value ? (
-            <Row key={key} label={t(`detail.${key}`)} value={value[locale]} />
+            <Row key={key} label={t(`detail.${key}`)} value={value} />
           ) : null;
         })}
         {visitInfo.contact && (
@@ -319,17 +305,16 @@ function DetailSection({
   );
 }
 
-function ChipList({ title, items }: { title: string; items: LocalizedText[] }) {
-  const locale = useLocale();
+function ChipList({ title, items }: { title: string; items: string[] }) {
   return (
     <DetailSection title={title}>
       <ul className="flex flex-wrap gap-2">
         {items.map((item) => (
           <li
-            key={`${item.en}-${item.id}`}
+            key={item}
             className="rounded-2xl bg-muted px-3 py-1.5 font-sans text-sm leading-snug text-foreground"
           >
-            {item[locale]}
+            {item}
           </li>
         ))}
       </ul>

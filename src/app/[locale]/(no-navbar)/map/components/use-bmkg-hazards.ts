@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 import type { Earthquake } from "@/lib/bmkg";
 
@@ -35,7 +35,7 @@ function setSnapshot(next: HazardsSnapshot) {
   notify();
 }
 
-function loadHazards(force = false) {
+function ensureHazards(force = false) {
   if (inFlight) return;
   if (!force && fetchedAt > 0 && Date.now() - fetchedAt < STALE_MS) return;
 
@@ -94,18 +94,14 @@ function getServerSnapshot() {
 }
 
 export function useBmkgHazards(enabled: boolean) {
-  const state = useSyncExternalStore(
-    (onStoreChange) => {
-      const unsubscribe = subscribe(onStoreChange);
-      if (enabled) loadHazards();
-      return unsubscribe;
-    },
-    getSnapshot,
-    getServerSnapshot,
-  );
+  const state = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  useEffect(() => {
+    if (enabled) ensureHazards();
+  }, [enabled]);
 
   return {
     ...state,
-    refetch: () => loadHazards(true),
+    refetch: () => ensureHazards(true),
   };
 }

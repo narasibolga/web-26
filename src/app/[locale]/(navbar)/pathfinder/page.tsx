@@ -4,8 +4,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { getClientMessages } from "@/i18n/client-messages";
 import type { Locale } from "@/i18n/routing";
+import { getPathfinderLocationSummaries } from "@/lib/locations";
 import { buildLocalePageMetadata, localeStaticParams } from "@/lib/metadata";
 import { quizQuestions } from "@/lib/pathfinder";
+import { buildPathfinderSceneMap } from "@/lib/pathfinder/resolve-scenes";
 
 import { PathfinderClient } from "./components/pathfinder-client";
 
@@ -30,10 +32,11 @@ export default async function PathfinderPage({ params }: Props) {
   const messages = await getClientMessages(locale, ["pathfinder"]);
 
   return (
-    <main>
-      <NextIntlClientProvider locale={locale} messages={messages}>
-        <PathfinderClient />
-      </NextIntlClientProvider>
-    </main>
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      <PathfinderClient
+        sceneMap={buildPathfinderSceneMap()}
+        locationSummaries={getPathfinderLocationSummaries(locale)}
+      />
+    </NextIntlClientProvider>
   );
 }

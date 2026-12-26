@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import { getClientMessages } from "@/i18n/client-messages";
 import type { Locale } from "@/i18n/routing";
-import { locations } from "@/lib/locations";
+import { getLocalizedLocations, locations } from "@/lib/locations";
 import {
   buildLocalePageMetadata,
   localeStaticParams,
@@ -77,7 +77,7 @@ export default async function MapPage({ params }: Props) {
             </div>
           }
         >
-          <MapPageClient />
+          <MapPageClient locations={getLocalizedLocations(verified)} />
         </Suspense>
       </NextIntlClientProvider>
     </div>

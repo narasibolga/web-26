@@ -10,7 +10,10 @@
   "accessibility": {
     "breadcrumb": "Jejak navigasi",
     "closeMenu": "Tutup menu",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "skipToContent": "Langsung ke konten utama",
+    "previousSlide": "Slide sebelumnya",
+    "nextSlide": "Slide berikutnya"
   },
   "links": {
     "home": "Beranda",

@@ -9,6 +9,7 @@ import { galleryImages } from "../tourism-images";
 
 export async function GallerySection() {
   const t = await getTranslations("tourism");
+  const tNav = await getTranslations("navbar");
   const slides = galleryImages.map(({ src, altKey }) => ({
     key: src,
     content: (
@@ -33,6 +34,8 @@ export async function GallerySection() {
         items={slides}
         className="mt-8 w-full"
         controlButtonClassName="bg-transparent hover:bg-foreground/10"
+        previousLabel={tNav("accessibility.previousSlide")}
+        nextLabel={tNav("accessibility.nextSlide")}
       />
     </Section>
   );

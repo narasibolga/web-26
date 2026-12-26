@@ -2,7 +2,7 @@ import { Alert02Icon } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
 
 import type { Earthquake } from "@/lib/bmkg";
-import { categoryMeta, type Location } from "@/lib/locations";
+import { categoryMeta, type LocalizedLocation } from "@/lib/location-meta";
 
 export type Severity = "red" | "yellow" | "green";
 
@@ -15,7 +15,7 @@ type MapItemBase = {
   label: string;
 };
 
-export type TourismItem = Omit<Location, "name"> &
+export type TourismItem = Omit<LocalizedLocation, "name"> &
   MapItemBase & {
     mode: "tourism";
   };
@@ -52,7 +52,7 @@ export function severityForQuake(q: Earthquake): Severity {
   return "green";
 }
 
-export function normalizeLocations(locs: Location[]): TourismItem[] {
+export function normalizeLocations(locs: LocalizedLocation[]): TourismItem[] {
   return locs.map(({ name, ...rest }) => ({
     ...rest,
     label: name,

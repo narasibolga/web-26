@@ -23,7 +23,7 @@ const makeItem = (id: string, lat: number, lng: number): MapItem => ({
   mode: "tourism",
   category: "bahari",
   images: [],
-  description: { en: "", id: "" },
+  description: "",
 });
 
 describe("groupMarkers", () => {

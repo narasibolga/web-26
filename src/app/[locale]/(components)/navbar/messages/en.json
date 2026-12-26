@@ -10,7 +10,10 @@
   "accessibility": {
     "breadcrumb": "Breadcrumb",
     "closeMenu": "Close menu",
-    "language": "Language"
+    "language": "Language",
+    "skipToContent": "Skip to main content",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide"
   },
   "links": {
     "home": "Home",
