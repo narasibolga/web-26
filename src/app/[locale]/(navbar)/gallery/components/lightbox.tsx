@@ -26,6 +26,8 @@ import {
 
 export type LightboxPhoto = GalleryPhoto & { alt: string };
 
+const SWIPE_THRESHOLD_PX = 48;
+
 type LightboxProps = {
   weekKey: GalleryWeekKey;
   photos: LightboxPhoto[];
@@ -46,6 +48,7 @@ export function Lightbox({
 }: LightboxProps) {
   const t = useTranslations("gallery.lightbox");
   const panelRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const currentPhoto = photos[index];
   const previousIndex = (index - 1 + photos.length) % photos.length;
@@ -84,13 +87,33 @@ export function Lightbox({
         {currentPhoto && (
           <div
             ref={panelRef}
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null || photos.length <= 1) return;
+              const delta =
+                (e.changedTouches[0]?.clientX ?? touchStartX.current) -
+                touchStartX.current;
+              touchStartX.current = null;
+              if (delta > SWIPE_THRESHOLD_PX) goPrev();
+              else if (delta < -SWIPE_THRESHOLD_PX) goNext();
+            }}
             className="relative flex h-full w-full items-center justify-center"
           >
             <DialogTitle className="sr-only">{currentPhoto.alt}</DialogTitle>
 
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-label={t("close")}
+              onClick={onClose}
+              className="absolute inset-0 cursor-default"
+            />
+
             <div
               onContextMenu={(e) => e.preventDefault()}
-              className="relative h-full w-full max-w-5xl select-none"
+              className="pointer-events-none relative h-full w-full max-w-5xl select-none"
             >
               <Image
                 key={currentPhoto.id}
@@ -99,8 +122,8 @@ export function Lightbox({
                 fill
                 sizes="100vw"
                 draggable={false}
+                loading="eager"
                 className="pointer-events-none object-contain select-none"
-                preload
               />
             </div>
 
@@ -116,6 +139,15 @@ export function Lightbox({
                 className="invisible"
               />
             ))}
+
+            {photos.length > 1 && (
+              <p
+                aria-live="polite"
+                className="pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-black/50 px-3 py-1 font-sans text-xs font-medium text-white tabular-nums"
+              >
+                {index + 1} / {photos.length}
+              </p>
+            )}
 
             <DialogClose
               render={

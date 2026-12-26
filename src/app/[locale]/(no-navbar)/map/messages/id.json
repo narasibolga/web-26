@@ -1,5 +1,6 @@
 {
   "title": "Jelajahi Sibolga",
+  "description": "Peta interaktif pantai, pulau, kuliner, situs sejarah Sibolga, serta pembaruan gempa BMKG terbaru.",
   "backHome": "Kembali ke beranda",
   "searchPlaceholder": "Cari tempat…",
   "clearSearch": "Hapus pencarian",
@@ -7,12 +8,14 @@
   "noMatchesTitle": "Tidak ada tempat yang cocok",
   "noMatchesDescription": "Coba kategori lain, atau hapus filter.",
   "filterLabel": "{count, plural, =0 {Filter tempat} other {Filter tempat, # dipilih}}",
+  "filterBarLabel": "Filter tempat berdasarkan kategori",
   "resetFilter": "Hapus filter",
   "mapLoading": "Memuat peta…",
   "backToList": "Kembali ke daftar",
   "carousel": {
     "previous": "Gambar sebelumnya",
-    "next": "Gambar berikutnya"
+    "next": "Gambar berikutnya",
+    "goTo": "Foto {n} dari {total}"
   },
   "viewInGoogleMaps": "Lihat di Google Maps",
   "hazardsLoading": "Memuat data gempa…",

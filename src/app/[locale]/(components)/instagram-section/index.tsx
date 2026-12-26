@@ -1,9 +1,10 @@
 import { Copy01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { cn } from "cn";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { INSTAGRAM_URL } from "@/lib/site";
 
 import { Section } from "../_primitives/section";
@@ -21,22 +22,17 @@ export async function InstagramSection() {
           {t("heading")}
         </SectionHeading>
 
-        <Button
-          variant="outline-foreground"
-          className="px-8"
-          render={
-            // Button supplies the anchor's text via UI SDK's render prop.
-            // react-doctor-disable-next-line react-doctor/anchor-has-content
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t("button")}
-            />
-          }
+        <a
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            buttonVariants({ variant: "outline-foreground" }),
+            "px-8",
+          )}
         >
           {t("button")}
-        </Button>
+        </a>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">

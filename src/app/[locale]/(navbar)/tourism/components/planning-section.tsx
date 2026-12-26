@@ -11,7 +11,7 @@ import Image from "next/image";
 import { CardCarousel } from "@/app/[locale]/(components)/_primitives/card-carousel";
 import { Section } from "@/app/[locale]/(components)/_primitives/section";
 import { SectionHeading } from "@/app/[locale]/(components)/_primitives/section-heading";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 import { planningStopImageSources } from "../tourism-images";
 
@@ -42,19 +42,12 @@ export async function PlanningSection() {
 
         <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-5 p-6">
           <h4 className="font-serif text-2xl text-white">{stop.name}</h4>
-          <Button
-            variant="tertiary"
-            className="w-full"
-            render={
-              // Button supplies the anchor's text via UI SDK's render prop.
-              // react-doctor-disable-next-line react-doctor/anchor-has-content
-              <a
-                href={stop.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${openMapLabel}: ${stop.name}`}
-              />
-            }
+          <a
+            href={stop.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${openMapLabel}: ${stop.name}`}
+            className={cn(buttonVariants({ variant: "tertiary" }), "w-full")}
           >
             {openMapLabel}
             <HugeiconsIcon
@@ -62,7 +55,7 @@ export async function PlanningSection() {
               data-icon="inline-end"
               aria-hidden="true"
             />
-          </Button>
+          </a>
         </div>
       </article>
     ),

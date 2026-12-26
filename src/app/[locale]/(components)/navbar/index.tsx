@@ -1,10 +1,9 @@
 "use client";
 
-import { useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
-import * as m from "motion/react-m";
+import { cn } from "cn";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
@@ -25,8 +24,6 @@ import { type Locale, routing } from "@/i18n/routing";
 import { COPYRIGHT, NAV_LINKS } from "@/lib/site";
 
 export const Navbar = () => {
-  const { scrollY } = useScroll();
-  const reducedMotion = useReducedMotion();
   const [hidden, setHidden] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -35,9 +32,12 @@ export const Navbar = () => {
   const pathname = usePathname();
   const router = useRouter();
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setHidden(latest > 100);
-  });
+  useEffect(() => {
+    const onScroll = () => setHidden(window.scrollY > 100);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   function switchLocale(nextLocale: Locale) {
     if (nextLocale === locale) return;
@@ -55,32 +55,22 @@ export const Navbar = () => {
           <Link href="/" className="pointer-events-auto flex items-center">
             <Image
               src="/logo-white.svg"
-              alt={t("logoAlt")}
+              alt={t("brand")}
               width={40}
               height={40}
-              preload
             />
-            <m.div
-              animate={{
-                opacity: hidden ? 0 : 1,
-                x: reducedMotion ? 0 : hidden ? -16 : 0,
-              }}
-              transition={
-                reducedMotion
-                  ? { duration: 0 }
-                  : { duration: 0.2, ease: "easeOut" }
-              }
-              className="ml-3 flex items-center gap-3"
+            <div
+              aria-hidden="true"
+              className={cn(
+                "ml-3 flex items-center gap-3 transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",
+                hidden
+                  ? "-translate-x-4 opacity-0 motion-reduce:translate-x-0"
+                  : "translate-x-0 opacity-100",
+              )}
             >
-              <span className="h-5 w-px bg-white/40" aria-hidden="true" />
-              <Image
-                src="/logo-text.svg"
-                alt={t("brand")}
-                width={160}
-                height={29}
-                preload
-              />
-            </m.div>
+              <span className="h-5 w-px bg-white/40" />
+              <Image src="/logo-text.svg" alt="" width={160} height={29} />
+            </div>
           </Link>
 
           <div className="pointer-events-auto flex items-center gap-6">
@@ -113,7 +103,7 @@ export const Navbar = () => {
       <DialogContent
         fullscreen
         showCloseButton={false}
-        className="items-center justify-center overflow-hidden bg-primary px-6 pb-[calc(env(safe-area-inset-bottom)+2rem)] text-background transition-[opacity,translate] duration-400 ease-drawer data-ending-style:-translate-y-full data-ending-style:duration-250 data-starting-style:-translate-y-full motion-reduce:transition-opacity sm:pt-32"
+        className="items-center justify-center overflow-y-auto bg-primary px-6 pt-24 pb-[calc(env(safe-area-inset-bottom)+2rem)] text-background transition-[opacity,translate] duration-400 ease-drawer data-ending-style:-translate-y-full data-ending-style:duration-250 data-starting-style:-translate-y-full motion-reduce:transition-opacity sm:pt-32"
       >
         <DialogTitle className="sr-only">{t("menu")}</DialogTitle>
 
@@ -173,6 +163,7 @@ export const Navbar = () => {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={pathname === link.href ? "page" : undefined}
               onClick={() => setIsMenuOpen(false)}
               className="font-serif text-4xl text-background transition-opacity group-hover:opacity-50 hover:opacity-100 md:text-5xl"
             >
@@ -197,7 +188,10 @@ export const Navbar = () => {
               {COPYRIGHT}
             </span>
 
-            <p className="font-serif text-xl font-extralight text-background/70 italic">
+            <p
+              lang="en"
+              className="font-serif text-xl font-extralight text-background/70 italic"
+            >
               Locally Rooted, Globally Respected
             </p>
           </div>
@@ -207,14 +201,9 @@ export const Navbar = () => {
   );
 };
 
-const MenuIcon = ({ isOpen }: { isOpen: boolean }) => {
-  const reducedMotion = useReducedMotion();
-  const transition = reducedMotion
-    ? { duration: 0 }
-    : { duration: 0.2, ease: "easeOut" as const };
-
+function MenuIcon({ isOpen }: { isOpen: boolean }) {
   return (
-    <m.svg
+    <svg
       width="24"
       height="24"
       viewBox="0 0 24 24"
@@ -224,22 +213,36 @@ const MenuIcon = ({ isOpen }: { isOpen: boolean }) => {
       strokeLinecap="round"
       aria-hidden="true"
     >
-      <m.path
-        animate={{ d: isOpen ? "M5 5 L19 19" : "M2 7 L10 7" }}
-        transition={transition}
+      <line
+        x1="4"
+        y1="7"
+        x2="20"
+        y2="7"
+        className={cn(
+          "origin-center transition-transform duration-200 ease-out motion-reduce:transition-none",
+          isOpen && "translate-y-[5px] rotate-45",
+        )}
       />
-      <m.path
-        initial={{ opacity: 1 }}
-        animate={{
-          d: isOpen ? "M12 12 L12 12" : "M2 12 L16 12",
-          opacity: isOpen ? 0 : 1,
-        }}
-        transition={transition}
+      <line
+        x1="4"
+        y1="12"
+        x2="16"
+        y2="12"
+        className={cn(
+          "transition-opacity duration-200 ease-out motion-reduce:transition-none",
+          isOpen ? "opacity-0" : "opacity-100",
+        )}
       />
-      <m.path
-        animate={{ d: isOpen ? "M19 5 L5 19" : "M2 17 L22 17" }}
-        transition={transition}
+      <line
+        x1="4"
+        y1="17"
+        x2="20"
+        y2="17"
+        className={cn(
+          "origin-center transition-transform duration-200 ease-out motion-reduce:transition-none",
+          isOpen && "-translate-y-[5px] -rotate-45",
+        )}
       />
-    </m.svg>
+    </svg>
   );
-};
+}

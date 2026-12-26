@@ -1,23 +1,4 @@
-"use client";
-
-import { useReducedMotion } from "motion/react";
-import * as m from "motion/react-m";
-
-const draw = {
-  hidden: { opacity: 0, pathLength: 0 },
-  visible: (delay: number) => ({
-    opacity: 1,
-    pathLength: 1,
-    transition: { delay, duration: 0.5, ease: "easeOut" as const },
-  }),
-};
-
 export function ProgramsComingSoonIllustration() {
-  const reducedMotion = useReducedMotion();
-  const motionProps = reducedMotion
-    ? {}
-    : { variants: draw, initial: "hidden", animate: "visible" };
-
   return (
     <svg
       viewBox="0 0 120 120"
@@ -29,52 +10,59 @@ export function ProgramsComingSoonIllustration() {
       className="size-24"
       aria-hidden="true"
     >
-      <m.rect
+      <rect
         x="32"
         y="14"
         width="64"
         height="80"
         rx="8"
-        className="opacity-40"
-        {...motionProps}
-        custom={0}
+        pathLength={1}
+        className="svg-draw opacity-40"
       />
-      <m.rect
+      <rect
         x="22"
         y="22"
         width="64"
         height="80"
         rx="8"
-        className="fill-background"
-        {...motionProps}
-        custom={0.1}
+        pathLength={1}
+        className="svg-draw fill-background [animation-delay:100ms]"
       />
-      <m.rect
+      <rect
         x="32"
         y="34"
         width="26"
         height="10"
         rx="3"
-        className="fill-primary/20"
-        {...motionProps}
-        custom={0.25}
+        pathLength={1}
+        className="svg-draw fill-primary/20 [animation-delay:250ms]"
       />
-      <m.path d="M32 56h44" {...motionProps} custom={0.35} />
-      <m.path d="M32 66h44" {...motionProps} custom={0.42} />
-      <m.path d="M32 76h24" {...motionProps} custom={0.49} />
-      <m.circle
+      <path
+        d="M32 56h44"
+        pathLength={1}
+        className="svg-draw [animation-delay:350ms]"
+      />
+      <path
+        d="M32 66h44"
+        pathLength={1}
+        className="svg-draw [animation-delay:420ms]"
+      />
+      <path
+        d="M32 76h24"
+        pathLength={1}
+        className="svg-draw [animation-delay:490ms]"
+      />
+      <circle
         cx="88"
         cy="94"
         r="16"
-        className="fill-primary"
-        {...motionProps}
-        custom={0.6}
+        pathLength={1}
+        className="svg-draw fill-primary [animation-delay:600ms]"
       />
-      <m.path
+      <path
         d="M88 85v9l6 4"
-        className="stroke-primary-foreground"
-        {...motionProps}
-        custom={0.75}
+        pathLength={1}
+        className="svg-draw stroke-primary-foreground [animation-delay:750ms]"
       />
     </svg>
   );

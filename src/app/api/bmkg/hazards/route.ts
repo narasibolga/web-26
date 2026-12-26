@@ -19,6 +19,7 @@ const FEEDS = [
 const parser = new XMLParser({
   ignoreAttributes: false,
   parseTagValue: true,
+  processEntities: false,
   isArray: (name) => name === "gempa",
 });
 
@@ -38,13 +39,22 @@ export async function GET() {
   const fulfilled = results.filter(
     (r): r is PromiseFulfilledResult<RawGempa[]> => r.status === "fulfilled",
   );
+  const rejected = results.filter(
+    (r): r is PromiseRejectedResult => r.status === "rejected",
+  );
+
+  if (rejected.length > 0) {
+    console.error(
+      `bmkg/hazards: ${rejected.length}/${FEEDS.length} feeds failed`,
+      rejected.map((r) => String(r.reason)),
+    );
+  }
 
   if (fulfilled.length === 0) {
-    console.error(
-      "bmkg/hazards: all feeds failed",
-      results.map((r) => (r.status === "rejected" ? String(r.reason) : "ok")),
+    return Response.json(
+      { error: "upstream_unavailable" },
+      { status: 502, headers: { "Cache-Control": "no-store" } },
     );
-    return Response.json({ error: "upstream_unavailable" }, { status: 502 });
   }
 
   const raw = fulfilled.flatMap((r) => r.value);
@@ -55,5 +65,12 @@ export async function GET() {
     }),
   ).sort((a, b) => Date.parse(b.datetime) - Date.parse(a.datetime));
 
-  return Response.json({ earthquakes: events });
+  return Response.json(
+    { earthquakes: events },
+    {
+      headers: {
+        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+      },
+    },
+  );
 }

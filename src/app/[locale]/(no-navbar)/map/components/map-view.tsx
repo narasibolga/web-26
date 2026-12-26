@@ -99,6 +99,7 @@ function occluderData(groups: MarkerGroup[]): FeatureCollection {
 type MapViewProps = {
   items: MapItem[];
   mode: MapMode;
+  isPending: boolean;
   selectedId: string | null;
   onSelect: (id: string) => void;
   // Height of the collapsed mobile drawer covering the bottom of the map.
@@ -108,6 +109,7 @@ type MapViewProps = {
 export function MapView({
   items,
   mode,
+  isPending,
   selectedId,
   onSelect,
   bottomInset,
@@ -154,6 +156,7 @@ export function MapView({
     mapRef,
     items,
     mode,
+    isPending,
     selectedId,
     isDesktop,
     reduceMotion,
@@ -246,4 +249,6 @@ const idMapLocale: Record<string, string> = {
   "AttributionControl.ToggleAttribution": "Beralih atribusi",
   "FullscreenControl.Enter": "Layar penuh",
   "FullscreenControl.Exit": "Keluar layar penuh",
+  "TerrainControl.Enable": "Aktifkan medan",
+  "TerrainControl.Disable": "Nonaktifkan medan",
 };

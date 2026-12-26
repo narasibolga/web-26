@@ -3,7 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "cn";
 import { getTranslations } from "next-intl/server";
 
-import { buttonVariants } from "@/components/ui/button-variants";
+import { buttonVariants } from "@/components/ui/button";
 
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
@@ -49,6 +49,7 @@ export async function PackageOptionsSection() {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${t("packages.open")}: ${item.name}`}
               className={cn(
                 buttonVariants({ variant: "tertiary", size: "sm" }),
                 "w-fit",

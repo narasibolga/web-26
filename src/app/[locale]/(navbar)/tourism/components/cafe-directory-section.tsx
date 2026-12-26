@@ -43,18 +43,18 @@ export async function CafeDirectorySection() {
               <DetailRow
                 label={t("cafes.hours")}
                 value={cafe.hours}
-                labelClassName="text-secondary-foreground/50"
+                labelClassName="text-secondary-foreground/75"
               />
               <DetailRow
                 label={t("cafes.price")}
                 value={cafe.price}
-                labelClassName="text-secondary-foreground/50"
+                labelClassName="text-secondary-foreground/75"
               />
               <DetailRow
                 label={t("cafes.suitableFor")}
                 value={cafe.suitableFor}
                 className="col-span-2"
-                labelClassName="text-secondary-foreground/50"
+                labelClassName="text-secondary-foreground/75"
               />
             </dl>
             {(cafe.contact || cafe.social) && (

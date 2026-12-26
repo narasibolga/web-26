@@ -33,17 +33,23 @@ export function GalleryClient() {
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
   const allWeeks = getAllWeekKeys();
-  const weekNumber = Number(activeWeek.replace("week-", ""));
-  const photos: LightboxPhoto[] = getWeekPhotos(activeWeek).map((photo) => ({
-    ...photo,
-    alt: t("photoAlt", { week: weekNumber, photo: photo.id }),
-  }));
+  const photosForWeek = (key: GalleryWeekKey): LightboxPhoto[] => {
+    const weekNumber = Number(key.replace("week-", ""));
+    return getWeekPhotos(key).map((photo) => ({
+      ...photo,
+      alt: t("photoAlt", { week: weekNumber, photo: photo.id }),
+    }));
+  };
+  const activePhotos = photosForWeek(activeWeek);
 
   return (
     <Tabs
       value={activeWeek}
       onValueChange={(value) => {
-        if (value) setActiveWeek(value);
+        if (value) {
+          setActiveWeek(value);
+          setLightboxIndex(0);
+        }
       }}
       className="gap-0"
     >
@@ -77,56 +83,60 @@ export function GalleryClient() {
             homeLabel={tNav("links.home")}
             currentLabel={tNav("links.gallery")}
           />
-          {allWeeks.map((key) => (
-            <TabsContent key={key} value={key} className="min-h-[40svh]">
-              {photos.length === 0 ? (
-                <div className="mx-auto max-w-md rounded-xs transition-opacity duration-200 ease-out starting:opacity-0">
-                  <Empty>
-                    <EmptyHeader>
-                      <EmptyMedia>
-                        <GalleryEmptyIllustration />
-                      </EmptyMedia>
-                      <EmptyTitle>{t("empty.title")}</EmptyTitle>
-                      <EmptyDescription>
-                        {t("empty.description")}
-                      </EmptyDescription>
-                    </EmptyHeader>
-                  </Empty>
-                </div>
-              ) : (
-                <div className="columns-1 gap-3 transition-opacity duration-200 ease-out *:mb-3 sm:columns-2 lg:columns-4 starting:opacity-0">
-                  {photos.map((photo, i) => (
-                    <button
-                      key={`${activeWeek}-${photo.id}`}
-                      type="button"
-                      onClick={() => {
-                        setLightboxIndex(i);
-                        setLightboxOpen(true);
-                      }}
-                      onContextMenu={(e) => e.preventDefault()}
-                      className="group relative block w-full overflow-hidden rounded-sm bg-muted select-none"
-                      style={{ aspectRatio: photo.aspect }}
-                    >
-                      <Image
-                        src={galleryImagePath(activeWeek, photo.id)}
-                        alt={photo.alt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        draggable={false}
-                        className="pointer-events-none object-cover transition-[scale] duration-300 ease-out select-none group-hover:scale-[1.03] motion-reduce:transition-none"
-                      />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </TabsContent>
-          ))}
+          {allWeeks.map((key) => {
+            const weekPhotos = photosForWeek(key);
+            return (
+              <TabsContent key={key} value={key} className="min-h-[40svh]">
+                {weekPhotos.length === 0 ? (
+                  <div className="mx-auto max-w-md rounded-xs transition-opacity duration-200 ease-out starting:opacity-0">
+                    <Empty>
+                      <EmptyHeader>
+                        <EmptyMedia>
+                          <GalleryEmptyIllustration />
+                        </EmptyMedia>
+                        <EmptyTitle>{t("empty.title")}</EmptyTitle>
+                        <EmptyDescription>
+                          {t("empty.description")}
+                        </EmptyDescription>
+                      </EmptyHeader>
+                    </Empty>
+                  </div>
+                ) : (
+                  <div className="columns-1 gap-3 transition-opacity duration-200 ease-out *:mb-3 sm:columns-2 lg:columns-4 starting:opacity-0">
+                    {weekPhotos.map((photo, i) => (
+                      <button
+                        key={`${key}-${photo.id}`}
+                        type="button"
+                        aria-haspopup="dialog"
+                        onClick={() => {
+                          setLightboxIndex(i);
+                          setLightboxOpen(true);
+                        }}
+                        onContextMenu={(e) => e.preventDefault()}
+                        className="group relative block w-full overflow-hidden rounded-sm bg-muted outline-none select-none focus-visible:ring-2 focus-visible:ring-primary"
+                        style={{ aspectRatio: photo.aspect }}
+                      >
+                        <Image
+                          src={galleryImagePath(key, photo.id)}
+                          alt={photo.alt}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          draggable={false}
+                          className="pointer-events-none object-cover transition-[scale] duration-300 ease-out select-none group-hover:scale-[1.03] motion-reduce:transition-none"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </TabsContent>
+            );
+          })}
         </Container>
       </section>
 
       <Lightbox
         weekKey={activeWeek}
-        photos={photos}
+        photos={activePhotos}
         open={lightboxOpen}
         index={lightboxIndex}
         onClose={() => setLightboxOpen(false)}

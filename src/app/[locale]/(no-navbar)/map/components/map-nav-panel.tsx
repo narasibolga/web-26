@@ -2,20 +2,16 @@
 
 import { Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { Input as InputPrimitive } from "@ui-sdk/react/input";
 import { useTranslations } from "next-intl";
 
+import { Button } from "@/components/ui/button";
 import {
   Drawer,
   DrawerContent,
   DrawerHeader,
   type SnapPoint,
 } from "@/components/ui/drawer";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from "@/components/ui/input-group";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useMediaQuery } from "@/hooks/use-media-query";
 
@@ -56,7 +52,11 @@ export function MapNavPanel({
   modeSwitch,
 }: MapNavPanelProps) {
   const t = useTranslations("map");
-  const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  // Wait for client viewport before choosing desktop sidebar vs mobile drawer,
+  // avoiding mounting and immediately tearing down the mobile Drawer on desktop.
+  const isDesktop = useMediaQuery(DESKTOP_QUERY, null);
+
+  if (isDesktop === null) return null;
 
   const snapPoints: SnapPoint[] = [
     `${collapsedHeight}px`,
@@ -80,28 +80,40 @@ export function MapNavPanel({
   };
 
   const searchInput = showSearch && (
-    <InputGroup className="border-foreground/30 bg-background shadow-xs">
-      <InputGroupAddon>
-        <HugeiconsIcon icon={Search01Icon} className="text-muted-foreground" />
-      </InputGroupAddon>
-      <InputGroupInput
+    <div className="relative flex h-9 w-full min-w-0 items-center rounded-4xl border border-foreground/30 bg-background shadow-xs transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30">
+      <HugeiconsIcon
+        icon={Search01Icon}
+        aria-hidden="true"
+        className="pointer-events-none ml-3 size-4 shrink-0 text-muted-foreground"
+      />
+      <InputPrimitive
+        type="search"
         value={searchQuery}
-        onChange={(e) => onSearchChange(e.target.value)}
+        onChange={(e) => {
+          onSearchChange(e.target.value);
+          if (!isDesktop && snap === "collapsed") onSnapChange("middle");
+        }}
+        onFocus={() => {
+          if (!isDesktop && snap === "collapsed") onSnapChange("middle");
+        }}
         placeholder={t("searchPlaceholder")}
+        aria-label={t("searchPlaceholder")}
+        className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-base outline-none placeholder:text-muted-foreground md:text-sm [&::-webkit-search-cancel-button]:hidden"
       />
       {searchQuery && (
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton
-            size="icon-xs"
-            data-drawer-no-drag
-            aria-label={t("clearSearch")}
-            onClick={() => onSearchChange("")}
-          >
-            <HugeiconsIcon icon={Cancel01Icon} />
-          </InputGroupButton>
-        </InputGroupAddon>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-xs"
+          data-drawer-no-drag
+          aria-label={t("clearSearch")}
+          onClick={() => onSearchChange("")}
+          className="mr-1.5 shrink-0 rounded-full"
+        >
+          <HugeiconsIcon icon={Cancel01Icon} />
+        </Button>
       )}
-    </InputGroup>
+    </div>
   );
 
   if (isDesktop) {

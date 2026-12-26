@@ -1,12 +1,13 @@
 import { FileViewIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { cn } from "cn";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import { ArticleIntroSection } from "@/app/[locale]/(components)/_primitives/article-intro-section";
 import { SectionHeading } from "@/app/[locale]/(components)/_primitives/section-heading";
 import { Container } from "@/components/layout/container";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 const maps = [
   {
@@ -80,23 +81,22 @@ export async function AtlasArticle() {
               <p className="text-left leading-relaxed">
                 {t(`maps.${index}.description`)}
               </p>
-              <Button
-                variant={buttonVariant}
-                size="lg"
-                render={
-                  // The Button supplies the anchor's rendered text through UI SDK's render prop.
-                  // react-doctor-disable-next-line react-doctor/anchor-has-content
-                  <a
-                    href={pdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${t("actions.viewPdf")}: ${t(`maps.${index}.title`)}`}
-                  />
-                }
+              <a
+                href={pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${t("actions.viewPdf")}: ${t(`maps.${index}.title`)}`}
+                className={cn(
+                  buttonVariants({ variant: buttonVariant, size: "lg" }),
+                )}
               >
                 {t("actions.viewPdf")}
-                <HugeiconsIcon icon={FileViewIcon} data-icon="inline-end" />
-              </Button>
+                <HugeiconsIcon
+                  icon={FileViewIcon}
+                  data-icon="inline-end"
+                  aria-hidden="true"
+                />
+              </a>
             </div>
           </Container>
         </section>

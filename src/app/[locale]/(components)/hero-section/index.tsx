@@ -2,6 +2,8 @@ import { getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/layout/container";
 
+import { HeroVideo } from "./hero-video";
+
 export async function Hero() {
   const t = await getTranslations("hero-section");
 
@@ -12,18 +14,7 @@ export async function Hero() {
         render={<div />}
       >
         <div className="absolute inset-0 z-0">
-          <video
-            aria-label={t("videoLabel")}
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster="/images/port.webp"
-            preload="metadata"
-            className="pointer-events-none h-full w-full object-cover select-none"
-          >
-            <source src="/hero.mp4" type="video/mp4" />
-          </video>
+          <HeroVideo label={t("videoLabel")} />
           <div className="absolute inset-0 bg-black/40" />
         </div>
 

@@ -11,8 +11,7 @@
   "breadcrumb": "One day in Sibolga",
   "intro": {
     "heading": "One day, three sides of the coast.",
-    "description": "This itinerary covers the beach, island scenery, local food, and a sunset panorama in one route.",
-    "note": "The route starts in Sibolga City and ends at Bukit Panomboman."
+    "description": "This itinerary covers the beach, island scenery, local food, and a sunset panorama in one route."
   },
   "destinations": {
     "heading": "From the shoreline to the evening light",
@@ -64,8 +63,7 @@
     }
   },
   "planning": {
-    "heading": "Plan for about IDR 320,000",
-    "stops": "Save these stops"
+    "heading": "Plan for about IDR 320,000"
   },
   "cost": {
     "items": [

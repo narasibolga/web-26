@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { PageHero } from "@/app/[locale]/(components)/_primitives/page-hero";
@@ -12,24 +11,14 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import type { Locale } from "@/i18n/routing";
-import { buildLocalePageMetadata, localeStaticParams } from "@/lib/metadata";
+import { createPageMetadata, localeStaticParams } from "@/lib/metadata";
 
 import { ProgramsComingSoonIllustration } from "./(components)/programs-coming-soon-illustration";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
 export const generateStaticParams = localeStaticParams;
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "programs" });
-  return buildLocalePageMetadata({
-    locale,
-    title: t("meta.title"),
-    description: t("meta.description"),
-    segment: "programs",
-  });
-}
+export const generateMetadata = createPageMetadata("programs", "programs");
 
 export default async function ProgramsPage({ params }: Props) {
   const { locale } = await params;

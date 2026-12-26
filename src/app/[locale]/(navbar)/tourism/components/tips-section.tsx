@@ -15,19 +15,19 @@ export async function TipsSection() {
       <SectionHeading className="max-w-2xl text-balance">
         {t("tips.heading")}
       </SectionHeading>
-      <ul className="flex w-full max-w-3xl flex-col">
+      <ol className="flex w-full max-w-3xl flex-col">
         {tips.map((tip, index) => (
           <li
             key={tip}
             className="flex items-center gap-4 border-b border-primary-foreground/20 py-4 text-left font-heading text-xl leading-7 md:text-2xl"
           >
-            <span className="text-primary-foreground/50">
+            <span aria-hidden="true" className="text-primary-foreground/50">
               {String(index + 1).padStart(2, "0")}
             </span>
             <span>{tip}</span>
           </li>
         ))}
-      </ul>
+      </ol>
     </Section>
   );
 }

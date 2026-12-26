@@ -11,8 +11,7 @@
   "breadcrumb": "Sehari di Sibolga",
   "intro": {
     "heading": "Satu hari, tiga wajah pesisir.",
-    "description": "Rencana perjalanan ini merangkai pantai, pulau, kuliner khas, dan panorama matahari terbenam dalam satu rute.",
-    "note": "Rute dimulai dari Kota Sibolga dan berakhir di Bukit Panomboman."
+    "description": "Rencana perjalanan ini merangkai pantai, pulau, kuliner khas, dan panorama matahari terbenam dalam satu rute."
   },
   "destinations": {
     "heading": "Dari garis pantai ke cahaya senja",
@@ -64,8 +63,7 @@
     }
   },
   "planning": {
-    "heading": "Siapkan sekitar Rp320.000",
-    "stops": "Simpan titik perjalanan"
+    "heading": "Siapkan sekitar Rp320.000"
   },
   "cost": {
     "items": [

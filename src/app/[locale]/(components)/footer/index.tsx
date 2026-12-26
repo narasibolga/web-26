@@ -70,13 +70,13 @@ export async function Footer() {
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-fit opacity-50 transition-opacity hover:opacity-70"
+                className="w-fit opacity-80 transition-opacity hover:opacity-100"
               >
                 @narasibolga
               </a>
               <a
                 href="mailto:narasi.sibolga@gmail.com"
-                className="w-fit opacity-50 transition-opacity hover:opacity-70"
+                className="w-fit opacity-80 transition-opacity hover:opacity-100"
               >
                 narasi.sibolga@gmail.com
               </a>

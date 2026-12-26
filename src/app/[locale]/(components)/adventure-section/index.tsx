@@ -56,6 +56,7 @@ export async function AdventureSection() {
               render={
                 <Link
                   href={{ pathname: "/map", query: { location: location.id } }}
+                  aria-label={`${exploreLabel}: ${location.name}`}
                 />
               }
             >

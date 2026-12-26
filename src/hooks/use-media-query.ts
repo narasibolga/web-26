@@ -1,23 +1,20 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
-const getServerSnapshot = () => false;
-
-export function useMediaQuery(query: string): boolean {
-  const subscribe = useCallback(
-    (onStoreChange: () => void) => {
+export function useMediaQuery(query: string): boolean;
+export function useMediaQuery<T>(query: string, serverSnapshot: T): boolean | T;
+export function useMediaQuery<T = boolean>(
+  query: string,
+  serverSnapshot: T = false as T,
+): boolean | T {
+  return useSyncExternalStore<boolean | T>(
+    (onStoreChange) => {
       const mql = window.matchMedia(query);
       mql.addEventListener("change", onStoreChange);
       return () => mql.removeEventListener("change", onStoreChange);
     },
-    [query],
-  );
-
-  const getSnapshot = useCallback(
     () => window.matchMedia(query).matches,
-    [query],
+    () => serverSnapshot,
   );
-
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

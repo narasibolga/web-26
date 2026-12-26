@@ -25,6 +25,7 @@ function Marquee({
       {Array.from({ length: repeat }, (_, i) => (
         <div
           key={i}
+          aria-hidden={i > 0 || undefined}
           className={cn(
             "flex shrink-0 animate-marquee flex-row justify-around gap-(--gap) motion-reduce:[animation:none]",
             pauseOnHover && "group-hover:[animation-play-state:paused]",

@@ -97,7 +97,7 @@ export function MapMarkers({
         >
           <button
             type="button"
-            className="flex size-11 items-center justify-center"
+            className="flex size-11 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label={t("clusterLabel", { count: group.items.length })}
           >
             <span
@@ -140,7 +140,7 @@ export function MapMarkers({
       >
         <button
           type="button"
-          className="group relative flex size-11 items-center justify-center"
+          className="group relative flex size-11 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-pressed={isActive}
           aria-label={item.label}
         >

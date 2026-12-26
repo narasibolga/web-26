@@ -6,7 +6,6 @@ import {
   Tick02Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useQuery } from "@tanstack/react-query";
 import { cn } from "cn";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
@@ -33,7 +32,6 @@ import { Spinner } from "@/components/ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Link } from "@/i18n/navigation";
 import { useUpdateSearchParams } from "@/i18n/search-params";
-import type { Earthquake } from "@/lib/bmkg";
 import {
   categoryMeta,
   categoryOrder,
@@ -53,6 +51,7 @@ import {
   type NavSnap,
 } from "./map-nav-panel";
 import { HazardPanel, TourismPanel } from "./map-panels";
+import { useBmkgHazards } from "./use-bmkg-hazards";
 
 const TOURISM_ITEMS = normalizeLocations(locations);
 
@@ -62,6 +61,7 @@ const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), {
 });
 
 export function MapPageClient() {
+  const t = useTranslations("map");
   const locale = useLocale();
   const searchParams = useSearchParams();
   const selectedId = searchParams.get("location");
@@ -77,16 +77,8 @@ export function MapPageClient() {
     INITIAL_COLLAPSED_HEIGHT,
   );
 
-  const { data, isPending, isError, isFetching, refetch } = useQuery({
-    queryKey: ["bmkg-hazards"],
-    queryFn: async () => {
-      const res = await fetch("/api/bmkg/hazards");
-      if (!res.ok) throw new Error(`bmkg upstream ${res.status}`);
-      return (await res.json()) as { earthquakes: Earthquake[] };
-    },
-    enabled: mode === "hazard",
-    staleTime: 5 * 60 * 1000,
-  });
+  const { earthquakes, isPending, isError, isFetching, refetch } =
+    useBmkgHazards(mode === "hazard");
 
   const selectLocation = (id: string | null) => {
     updateSearchParams((params) => {
@@ -129,7 +121,7 @@ export function MapPageClient() {
       .includes(trimmedQuery);
   });
 
-  const hazardItems = normalizeQuakes(data?.earthquakes ?? []);
+  const hazardItems = normalizeQuakes(earthquakes);
   const items = mode === "tourism" ? filteredTourism : hazardItems;
   const selectedItem = items.find((i) => i.id === selectedId) ?? null;
 
@@ -139,9 +131,11 @@ export function MapPageClient() {
       style={{ "--map-bottom-inset": `${collapsedHeight}px` }}
       className="relative flex min-h-0 flex-1 flex-col overflow-hidden [&_.maplibregl-ctrl-attrib]:mt-4! max-lg:[&_.maplibregl-ctrl-bottom-right]:bottom-(--map-bottom-inset)! [&_.maplibregl-ctrl-group]:overflow-hidden [&_.maplibregl-ctrl-group]:rounded-xl! [&_.maplibregl-ctrl-group]:border [&_.maplibregl-ctrl-group]:border-foreground/10 [&_.maplibregl-ctrl-group]:bg-background! [&_.maplibregl-ctrl-group]:shadow-md! [&_.maplibregl-ctrl-group_button]:size-9!"
     >
+      <h1 className="sr-only">{t("title")}</h1>
       <MapView
         items={items}
         mode={mode}
+        isPending={mode === "hazard" && isPending}
         selectedId={selectedId}
         onSelect={selectAndExpand}
         bottomInset={collapsedHeight}
@@ -339,6 +333,7 @@ function FilterBar({ activeCategories, onChangeCategories }: FilterBarProps) {
     <ToggleGroup
       multiple
       spacing={1}
+      aria-label={t("filterBarLabel")}
       value={activeCategories}
       onValueChange={onChangeCategories}
       className="pointer-events-auto min-w-0 touch-pan-x [scrollbar-width:none] overflow-x-auto overscroll-x-contain mask-r-from-[calc(100%-4rem)] p-1 pr-16 max-lg:hidden"

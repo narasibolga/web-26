@@ -14,10 +14,10 @@ import {
 import { cn } from "cn";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
+import { useEffect } from "react";
 
 import { LocationImagePlaceholder } from "@/components/location-image-placeholder";
-import { Button } from "@/components/ui/button";
-import { buttonVariants } from "@/components/ui/button-variants";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Carousel,
   CarouselContent,
@@ -55,6 +55,14 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
   const tag = isHazard
     ? t(`severity.${item.severity}`)
     : t(`kategori.${item.category}`);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onBack();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onBack]);
 
   return (
     <div className="flex min-w-0 flex-col bg-background text-foreground">
@@ -100,8 +108,10 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
             )}
             onClick={() => share({ title: heading, url: window.location.href })}
           >
-            <HugeiconsIcon icon={Share08Icon} />
-            {copied ? t("linkCopied") : t("share")}
+            <HugeiconsIcon icon={Share08Icon} aria-hidden="true" />
+            <span aria-live="polite">
+              {copied ? t("linkCopied") : t("share")}
+            </span>
           </Button>
         </div>
 
@@ -153,7 +163,10 @@ function DetailMedia({ item }: { item: TourismItem }) {
                   <CarouselIndicator
                     key={src}
                     page={i + 1}
-                    aria-label={`${i + 1}`}
+                    aria-label={t("carousel.goTo", {
+                      n: i + 1,
+                      total: item.images.length,
+                    })}
                     className="h-1.5 w-1.5 rounded-full bg-white/60 transition-[width] duration-200 aria-selected:w-4 aria-selected:bg-white motion-reduce:transition-none"
                   />
                 ))}
@@ -176,6 +189,11 @@ function DetailMedia({ item }: { item: TourismItem }) {
 function HazardDetailBody({ quake }: { quake: Earthquake }) {
   const t = useTranslations("map");
   const locale = useLocale();
+  const formattedDateTime = formatLocaleDate(
+    quake.datetime,
+    locale,
+    "quakeDateTime",
+  );
   return (
     <dl className="flex flex-col gap-3 font-sans text-base text-muted-foreground tabular-nums">
       <Row label={t("quake.region")} value={quake.region} />
@@ -185,10 +203,9 @@ function HazardDetailBody({ quake }: { quake: Earthquake }) {
         label={t("quake.coordinates")}
         value={formatCoord(quake.lat, quake.lng)}
       />
-      <Row
-        label={t("quake.datetime")}
-        value={formatLocaleDate(quake.datetime, locale, "quakeDateTime")}
-      />
+      {formattedDateTime && (
+        <Row label={t("quake.datetime")} value={formattedDateTime} />
+      )}
       <Row
         label={t("quake.tsunami")}
         value={

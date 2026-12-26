@@ -59,11 +59,15 @@ describe("normalizeQuakes", () => {
     expect(items[0].quake?.magnitude).toBe(6.0);
   });
 
-  it("preserves id, lat, lng from quake", () => {
+  it("preserves id, lat, lng from quake and falls back to coordinates when region is empty", () => {
     const [item] = normalizeQuakes([baseQuake]);
     expect(item.id).toBe(baseQuake.id);
     expect(item.lat).toBe(baseQuake.lat);
     expect(item.lng).toBe(baseQuake.lng);
+    expect(item.label).toBe("M5.5 · Tapanuli");
+
+    const [noRegion] = normalizeQuakes([{ ...baseQuake, region: "" }]);
+    expect(noRegion.label).toBe("M5.5 · 1.50, 98.50");
   });
 });
 

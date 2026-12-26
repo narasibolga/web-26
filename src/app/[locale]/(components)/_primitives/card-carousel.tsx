@@ -19,6 +19,8 @@ type CardCarouselProps = {
   controlsClassName?: string;
   controlVariant?: ComponentProps<typeof Button>["variant"];
   controlButtonClassName?: string;
+  previousLabel?: string;
+  nextLabel?: string;
 };
 
 export function CardCarousel({
@@ -28,6 +30,8 @@ export function CardCarousel({
   controlsClassName = "mt-10",
   controlVariant = "outline-foreground",
   controlButtonClassName,
+  previousLabel,
+  nextLabel,
 }: CardCarouselProps) {
   return (
     <Carousel align="start" dragFree className={cn("relative", className)}>
@@ -50,11 +54,13 @@ export function CardCarousel({
         <CarouselPrevious
           variant={controlVariant}
           size="icon-lg"
+          label={previousLabel}
           className={cn("static inset-auto my-0", controlButtonClassName)}
         />
         <CarouselNext
           variant={controlVariant}
           size="icon-lg"
+          label={nextLabel}
           className={cn("static inset-auto my-0", controlButtonClassName)}
         />
       </div>

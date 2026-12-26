@@ -4,6 +4,7 @@ import { ArrowLeft01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "cn";
 import { useTranslations } from "next-intl";
+import { useEffect, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { QuizQuestion } from "@/lib/pathfinder";
@@ -41,9 +42,14 @@ export function QuizScreen({
   onPrevious,
 }: QuizScreenProps) {
   const t = useTranslations("pathfinder");
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const leavingQuiz =
     (leaving === "pick" && questionNumber === total) ||
     (leaving === "back" && questionNumber === 1);
+
+  useEffect(() => {
+    headingRef.current?.focus({ preventScroll: true });
+  }, [question.id]);
 
   return (
     <>
@@ -76,9 +82,7 @@ export function QuizScreen({
         >
           <div className={textFade(leaving)}>
             <h1
-              key={question.id}
-              // The answer that had focus is gone, so start each question here.
-              ref={(node) => node?.focus({ preventScroll: true })}
+              ref={headingRef}
               tabIndex={-1}
               className="text-[2rem] leading-[1.1] font-medium tracking-tight text-balance outline-none md:text-5xl"
             >

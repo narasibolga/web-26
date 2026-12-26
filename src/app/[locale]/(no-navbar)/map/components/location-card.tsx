@@ -22,12 +22,15 @@ export function LocationCard({ item, selected, onSelect }: LocationCardProps) {
   const color = itemColor(item);
   const icon = itemIcon(item);
   const photo = item.mode === "tourism" ? item.images[0] : undefined;
+  const quakeDate =
+    item.mode === "hazard"
+      ? formatLocaleDate(item.quake.datetime, locale, "quakeDate")
+      : "";
 
   return (
     <button
       type="button"
       aria-pressed={selected}
-      aria-label={item.label}
       onClick={() => onSelect(item.id)}
       className={cn(
         "group relative w-full rounded-xl p-2 text-left transition-colors outline-none after:absolute after:right-2 after:bottom-0 after:left-[76px] after:h-px after:bg-foreground/[0.07] last:after:hidden focus-visible:ring-2 focus-visible:ring-primary",
@@ -66,10 +69,12 @@ export function LocationCard({ item, selected, onSelect }: LocationCardProps) {
           {item.mode === "hazard" ? (
             <span className="flex items-center gap-1.5 font-sans text-xs text-muted-foreground uppercase">
               {t(`severity.${item.severity}`)}
-              <span aria-hidden="true">·</span>
-              <span>
-                {formatLocaleDate(item.quake.datetime, locale, "quakeDate")}
-              </span>
+              {quakeDate && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{quakeDate}</span>
+                </>
+              )}
             </span>
           ) : (
             <span className="font-sans text-sm text-foreground/80">

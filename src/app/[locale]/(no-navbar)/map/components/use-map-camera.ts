@@ -67,6 +67,7 @@ type UseMapCameraOptions = {
   mapRef: RefObject<MapRef | null>;
   items: MapItem[];
   mode: MapMode;
+  isPending: boolean;
   selectedId: string | null;
   isDesktop: boolean;
   reduceMotion: boolean;
@@ -77,6 +78,7 @@ export function useMapCamera({
   mapRef,
   items,
   mode,
+  isPending,
   selectedId,
   isDesktop,
   reduceMotion,
@@ -104,7 +106,10 @@ export function useMapCamera({
     const map = mapRef.current?.getMap();
     if (!map) return;
     if (items.length === 0) {
-      // Leave framedMode alone so hazard items still get framed on arrival.
+      // Leave framedMode alone while hazard items are still loading so they
+      // get framed on arrival; once settled empty, mark framed so refetches
+      // don't hijack the user's pan/zoom.
+      if (!isPending) framedMode.current = mode;
       map.flyTo({
         center: [BAY_CENTER.lng, BAY_CENTER.lat],
         zoom: RESTING_ZOOM - 2,
@@ -170,7 +175,7 @@ export function useMapCamera({
 
   useEffect(() => {
     onItemsChange();
-  }, [mode, items]);
+  }, [mode, items, isPending]);
 
   return { onLoaded, zoomInto };
 }

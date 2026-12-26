@@ -4,6 +4,7 @@ import { Share08Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "cn";
 import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useShare } from "@/hooks/use-share";
@@ -24,15 +25,18 @@ export function ResultScreen({
   const t = useTranslations("pathfinder");
   const locale = useLocale();
   const { share, copied } = useShare();
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const name = t(`archetypes.${resolved.code}.name` as const);
   const traits = resolved.traits.map((dim) => t(`traits.${dim}` as const));
+
+  useEffect(() => {
+    if (focusHeading) headingRef.current?.focus({ preventScroll: true });
+  }, [focusHeading, resolved.code]);
 
   return (
     <div className="flex flex-col items-start gap-6 transition-[opacity,translate] delay-150 duration-500 ease-out motion-reduce:transition-opacity starting:translate-y-4 starting:opacity-0">
       <h1
-        ref={(node) => {
-          if (focusHeading) node?.focus({ preventScroll: true });
-        }}
+        ref={headingRef}
         tabIndex={-1}
         className="font-serif text-5xl tracking-tighter outline-none md:text-8xl"
       >

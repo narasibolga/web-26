@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Container } from "@/components/layout/container";
 import { useLocalStorage } from "@/hooks/use-local-storage";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import {
   archetypePhotos,
   introPhoto,
@@ -12,6 +13,7 @@ import {
   type QuizQuestion,
   quizQuestions,
   rankLocations,
+  type ResolvedArchetype,
   type ScoredLocation,
   tallyScores,
 } from "@/lib/pathfinder";
@@ -52,8 +54,11 @@ function quizPhoto(current: number, selections: Record<string, string>) {
 }
 
 function usePathfinderQuiz() {
-  const [storedResult, setStoredResult, hydrated] =
-    useLocalStorage<StoredResult | null>(STORAGE_KEY, null);
+  const [storedResult, setStoredResult] = useLocalStorage<StoredResult | null>(
+    STORAGE_KEY,
+    null,
+  );
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [chosenStage, setChosenStage] = useState<
     "intro" | "quiz" | "results" | null
   >(null);
@@ -69,6 +74,10 @@ function usePathfinderQuiz() {
 
   function leave(how: "pick" | "back", next: () => void) {
     clearTimeout(leaveTimer.current);
+    if (reduceMotion) {
+      next();
+      return;
+    }
     setLeaving(how);
     leaveTimer.current = setTimeout(() => {
       setLeaving(null);
@@ -116,7 +125,6 @@ function usePathfinderQuiz() {
       : null;
 
   return {
-    hydrated,
     stage,
     chosenStage,
     current,
@@ -130,58 +138,73 @@ function usePathfinderQuiz() {
   };
 }
 
+function resolveSceneProps(
+  stage: "intro" | "quiz" | "results",
+  resolved: ResolvedArchetype | null,
+  current: number,
+  selections: Record<string, string>,
+) {
+  if (resolved) {
+    return { photo: archetypePhotos[resolved.code], upcoming: [] };
+  }
+  if (stage === "quiz" && quizQuestions[current]) {
+    return {
+      photo: quizPhoto(current, selections),
+      upcoming: photosOf(quizQuestions.slice(current, current + 2)),
+    };
+  }
+  return { photo: introPhoto, upcoming: photosOf(quizQuestions.slice(0, 1)) };
+}
+
 export function PathfinderClient() {
   const quiz = usePathfinderQuiz();
-
-  if (!quiz.hydrated) return <Scene photo={introPhoto} />;
-
-  const { resolved, stage, question, current, selections } = quiz;
-  const isQuiz = !resolved && stage === "quiz" && Boolean(question);
-  const photo = resolved
-    ? archetypePhotos[resolved.code]
-    : isQuiz
-      ? quizPhoto(current, selections)
-      : introPhoto;
-  const upcoming = resolved
-    ? []
-    : photosOf(
-        isQuiz
-          ? quizQuestions.slice(current, current + 2)
-          : quizQuestions.slice(0, 1),
-      );
-  const picks = resolved ? rankLocations(resolved.totals, 6) : [];
+  const { photo, upcoming } = resolveSceneProps(
+    quiz.stage,
+    quiz.resolved,
+    quiz.current,
+    quiz.selections,
+  );
+  const picks = quiz.resolved ? rankLocations(quiz.resolved.totals, 6) : [];
 
   return (
     <>
       <Scene
         photo={photo}
         upcoming={upcoming}
-        showPlace={stage !== "quiz"}
-        className={resolved ? "min-h-[85svh]" : undefined}
+        showPlace={quiz.stage !== "quiz"}
+        className={quiz.resolved ? "min-h-[85svh]" : undefined}
       >
-        {resolved ? (
-          <ResultScreen
-            resolved={resolved}
-            focusHeading={quiz.chosenStage === "results"}
-            onRetake={quiz.start}
-          />
-        ) : isQuiz && question ? (
-          <QuizScreen
-            question={question}
-            questionNumber={current + 1}
-            total={quizQuestions.length}
-            selected={selections[question.id] ?? null}
-            leaving={quiz.leaving}
-            onPick={quiz.pick}
-            onPrevious={quiz.previous}
-          />
-        ) : (
-          <IntroScreen onStart={quiz.start} />
-        )}
+        <StageScreen quiz={quiz} />
       </Scene>
       {picks.length > 0 && <ResultPicks picks={picks} />}
     </>
   );
+}
+
+function StageScreen({ quiz }: { quiz: ReturnType<typeof usePathfinderQuiz> }) {
+  if (quiz.resolved) {
+    return (
+      <ResultScreen
+        resolved={quiz.resolved}
+        focusHeading={quiz.chosenStage === "results"}
+        onRetake={quiz.start}
+      />
+    );
+  }
+  if (quiz.stage === "quiz" && quiz.question) {
+    return (
+      <QuizScreen
+        question={quiz.question}
+        questionNumber={quiz.current + 1}
+        total={quizQuestions.length}
+        selected={quiz.selections[quiz.question.id] ?? null}
+        leaving={quiz.leaving}
+        onPick={quiz.pick}
+        onPrevious={quiz.previous}
+      />
+    );
+  }
+  return <IntroScreen onStart={quiz.start} />;
 }
 
 function ResultPicks({ picks }: { picks: ScoredLocation[] }) {

@@ -92,6 +92,15 @@ export async function TimelineSection() {
         {t("timeline.heading")}
       </SectionHeading>
 
+      <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-primary-foreground/80">
+        {Object.values(indicators).map(({ icon, labelKey }) => (
+          <li key={labelKey} className="flex items-center gap-2">
+            <HugeiconsIcon icon={icon} className="size-4" aria-hidden="true" />
+            <span>{t(`timeline.indicators.${labelKey}`)}</span>
+          </li>
+        ))}
+      </ul>
+
       <div className="mt-6 flex w-full max-w-5xl flex-col gap-6 text-left">
         {itinerary.map((period) => (
           <section key={period.periodKey}>
@@ -135,7 +144,7 @@ export async function TimelineSection() {
                                 render={
                                   <button
                                     type="button"
-                                    className="flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
+                                    className="flex size-9 items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
                                     aria-label={label}
                                   />
                                 }

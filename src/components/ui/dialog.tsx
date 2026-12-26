@@ -45,6 +45,7 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  closeLabel = "Close",
   fullscreen = false,
   ...props
 }: Omit<
@@ -53,6 +54,7 @@ function DialogContent({
 > & {
   children?: React.ReactNode;
   showCloseButton?: boolean;
+  closeLabel?: string;
   fullscreen?: boolean;
 }) {
   return (
@@ -79,7 +81,7 @@ function DialogContent({
             }
           >
             <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{closeLabel}</span>
           </DialogPrimitive.DialogClose>
         )}
       </DialogPrimitive.DialogContent>
