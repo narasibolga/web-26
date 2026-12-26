@@ -9,7 +9,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -18,6 +18,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Spinner } from "@/components/ui/spinner";
 import {
   galleryImagePath,
   type GalleryPhoto,
@@ -27,9 +28,12 @@ import {
 export type LightboxPhoto = GalleryPhoto & { alt: string };
 
 const SWIPE_THRESHOLD_PX = 48;
+const CONTROL_BTN =
+  "rounded-full border-white/25 bg-black/55 text-white backdrop-blur-sm hover:bg-black/80 hover:text-white";
 
 type LightboxProps = {
   weekKey: GalleryWeekKey;
+  weekLabel: string;
   photos: LightboxPhoto[];
   open: boolean;
   /** Kept while closing, so the photo fades out with the backdrop. */
@@ -40,6 +44,7 @@ type LightboxProps = {
 
 export function Lightbox({
   weekKey,
+  weekLabel,
   photos,
   open,
   index,
@@ -49,8 +54,11 @@ export function Lightbox({
   const t = useTranslations("gallery.lightbox");
   const panelRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
 
   const currentPhoto = photos[index];
+  const currentKey = currentPhoto ? `${weekKey}-${currentPhoto.id}` : null;
+  const isImageLoading = currentKey !== null && loadedKey !== currentKey;
   const previousIndex = (index - 1 + photos.length) % photos.length;
   const nextIndex = (index + 1) % photos.length;
   const neighborIndices =
@@ -112,15 +120,23 @@ export function Lightbox({
               className="absolute inset-0 cursor-default"
             />
 
+            {isImageLoading && (
+              <Spinner
+                aria-hidden="true"
+                className="pointer-events-none absolute z-1 size-7 text-white/75"
+              />
+            )}
+
             <div className="pointer-events-none relative h-full w-full max-w-5xl select-none">
               <Image
-                key={currentPhoto.id}
+                key={currentKey}
                 src={galleryImagePath(weekKey, currentPhoto.id)}
                 alt={currentPhoto.alt}
                 fill
                 sizes="100vw"
                 draggable={false}
                 loading="eager"
+                onLoad={() => setLoadedKey(currentKey)}
                 className="pointer-events-none object-contain select-none"
               />
             </div>
@@ -138,14 +154,12 @@ export function Lightbox({
               />
             ))}
 
-            {photos.length > 1 && (
-              <p
-                aria-live="polite"
-                className="pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-black/50 px-3 py-1 font-sans text-xs font-medium text-white tabular-nums"
-              >
-                {index + 1} / {photos.length}
-              </p>
-            )}
+            <p
+              aria-live="polite"
+              className="pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-black/60 px-3 py-1.5 font-sans text-xs font-medium text-white tabular-nums backdrop-blur-sm"
+            >
+              {weekLabel} · {index + 1} / {photos.length}
+            </p>
 
             <DialogClose
               render={
@@ -153,7 +167,7 @@ export function Lightbox({
                   variant="outline"
                   size="icon-lg"
                   aria-label={t("close")}
-                  className="absolute top-2 right-2 z-10 rounded-none"
+                  className={`absolute top-2 right-2 z-10 ${CONTROL_BTN}`}
                 />
               }
             >
@@ -167,7 +181,7 @@ export function Lightbox({
                   size="icon-lg"
                   onClick={goPrev}
                   aria-label={t("previous")}
-                  className="absolute inset-y-0 left-2 z-10 my-auto rounded-none"
+                  className={`absolute inset-y-0 left-2 z-10 my-auto ${CONTROL_BTN}`}
                 >
                   <HugeiconsIcon icon={ArrowLeft01Icon} className="size-6" />
                 </Button>
@@ -176,10 +190,16 @@ export function Lightbox({
                   size="icon-lg"
                   onClick={goNext}
                   aria-label={t("next")}
-                  className="absolute inset-y-0 right-2 z-10 my-auto rounded-none"
+                  className={`absolute inset-y-0 right-2 z-10 my-auto ${CONTROL_BTN}`}
                 >
                   <HugeiconsIcon icon={ArrowRight01Icon} className="size-6" />
                 </Button>
+                <p
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-2 left-1/2 z-10 hidden -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 font-sans text-xs text-white/75 backdrop-blur-sm sm:block"
+                >
+                  ← / → · Esc
+                </p>
               </>
             )}
           </div>

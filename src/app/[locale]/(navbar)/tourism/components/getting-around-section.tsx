@@ -21,7 +21,8 @@ export async function GettingAroundSection() {
 
   return (
     <Section
-      className="bg-background text-foreground"
+      id="transport"
+      className="scroll-mt-20 bg-background text-foreground"
       containerClassName="gap-12 md:gap-16"
     >
       <SectionHeading className="max-w-3xl text-balance">
@@ -32,7 +33,7 @@ export async function GettingAroundSection() {
         {transports.map((item, index) => (
           <article
             key={item.name}
-            className="flex min-h-80 flex-col bg-background p-7"
+            className="flex flex-col bg-background p-7 md:min-h-80"
           >
             <HugeiconsIcon
               icon={transportIcons[index] ?? Car01Icon}

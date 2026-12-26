@@ -85,21 +85,31 @@ export async function TimelineSection() {
   const t = await getTranslations("tourism");
   return (
     <Section
-      className="bg-primary text-primary-foreground"
+      id="itinerary"
+      className="scroll-mt-20 bg-primary text-primary-foreground"
       containerClassName="items-center gap-10 text-center"
     >
       <SectionHeading className="max-w-2xl text-balance">
         {t("timeline.heading")}
       </SectionHeading>
 
-      <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-primary-foreground/80">
-        {Object.values(indicators).map(({ icon, labelKey }) => (
-          <li key={labelKey} className="flex items-center gap-2">
-            <HugeiconsIcon icon={icon} className="size-4" aria-hidden="true" />
-            <span>{t(`timeline.indicators.${labelKey}`)}</span>
-          </li>
-        ))}
-      </ul>
+      <div className="flex flex-col items-center gap-2">
+        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-primary-foreground/85">
+          {Object.values(indicators).map(({ icon, labelKey }) => (
+            <li key={labelKey} className="flex items-center gap-2">
+              <HugeiconsIcon
+                icon={icon}
+                className="size-4"
+                aria-hidden="true"
+              />
+              <span>{t(`timeline.indicators.${labelKey}`)}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs tracking-wider text-primary-foreground/65 uppercase">
+          {t("timeline.timezone")}
+        </p>
+      </div>
 
       <div className="mt-6 flex w-full max-w-5xl flex-col gap-6 text-left">
         {itinerary.map((period) => (
@@ -121,7 +131,7 @@ export async function TimelineSection() {
               {period.items.map((item) => (
                 <li
                   key={item.activityKey}
-                  className="grid gap-3 border-primary-foreground/25 py-4 sm:grid-cols-[12rem_1fr_auto] sm:items-center sm:gap-8"
+                  className="grid gap-3 border-b border-primary-foreground/20 py-4 last:border-b-0 sm:grid-cols-[12rem_1fr_auto] sm:items-center sm:gap-8"
                 >
                   <time className="font-sans text-sm tracking-widest tabular-nums opacity-70">
                     {item.time}

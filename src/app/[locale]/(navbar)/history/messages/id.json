@@ -11,7 +11,7 @@
     "heading": "Sejarah Sibolga",
     "subheading": "Dari Poncan Ketek ke Sibolga modern",
     "paragraphs": [
-      "Sebelum kota di daratan berdiri, teluk ini dijangkarkan oleh Pulau Poncan Ketek, tempat Datuk Bandar mengawasi perdagangan kapur barus, damar, rempah-rempah, dan emas.",
+      "Sebelum kota di daratan berdiri, pusat perdagangan teluk ini berada di Pulau Poncan Ketek, tempat Datuk Bandar mengawasi perdagangan kapur barus, damar, rempah-rempah, dan emas.",
       "Pada abad ke-19, Belanda memindahkan pelabuhan ke daratan sebagai Bandar Baru. Sibolga menjadi ibu kota Residensi Tapanuli dan mengirim kopi, karet, serta damar hutan ke Eropa.",
       "Setelah merdeka, Sibolga menjadi Daerah Otonom pada tahun 1946 dan Kotapraja pada tahun 1956. Kini Sibolga adalah kotamadya terkecil di Indonesia, pelabuhan transit menuju Nias, dan rumah bagi banyak budaya."
     ]
@@ -38,5 +38,10 @@
       "imageAlt": "Gudang perdagangan yang didirikan di Sibolga pada tahun 1950",
       "attribution": "Kompas.com"
     }
-  ]
+  ],
+  "next": {
+    "heading": "Lanjutkan menjelajahi Sibolga",
+    "map": "Jelajahi situs bersejarah di peta",
+    "atlas": "Buka atlas Angin Nauli"
+  }
 }

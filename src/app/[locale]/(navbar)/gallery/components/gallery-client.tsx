@@ -41,6 +41,9 @@ export function GalleryClient() {
     }));
   };
   const activePhotos = photosForWeek(activeWeek);
+  const activeWeekLabel = t("week", {
+    n: Number(activeWeek.replace("week-", "")),
+  });
 
   return (
     <Tabs
@@ -62,17 +65,25 @@ export function GalleryClient() {
       >
         <TabsList
           variant="line"
-          className="z-10 mx-auto flex-wrap gap-4 bg-transparent p-0 group-data-horizontal/tabs:h-auto"
+          className="z-10 mx-auto flex-wrap justify-center gap-x-3 gap-y-1 bg-transparent p-0 group-data-horizontal/tabs:h-auto"
         >
-          {allWeeks.map((key) => (
-            <TabsTrigger
-              key={key}
-              value={key}
-              className="flex-none rounded-none border-none px-0 py-0 text-sm font-medium text-white/80 uppercase after:hidden hover:text-white data-[selected]:bg-transparent data-[selected]:text-white data-[selected]:underline"
-            >
-              {t("week", { n: Number(key.replace("week-", "")) })}
-            </TabsTrigger>
-          ))}
+          {allWeeks.map((key) => {
+            const count = getWeekPhotos(key).length;
+            return (
+              <TabsTrigger
+                key={key}
+                value={key}
+                className="flex-none gap-1.5 rounded-none border-none px-2 py-2 text-sm font-medium text-white/80 uppercase decoration-2 underline-offset-8 after:hidden hover:text-white data-[selected]:bg-transparent data-[selected]:text-white data-[selected]:underline"
+              >
+                <span>
+                  {t("week", { n: Number(key.replace("week-", "")) })}
+                </span>
+                <span className="text-xs text-white/60 tabular-nums">
+                  {count}
+                </span>
+              </TabsTrigger>
+            );
+          })}
         </TabsList>
       </PageHero>
 
@@ -136,6 +147,7 @@ export function GalleryClient() {
 
       <Lightbox
         weekKey={activeWeek}
+        weekLabel={activeWeekLabel}
         photos={activePhotos}
         open={lightboxOpen}
         index={lightboxIndex}

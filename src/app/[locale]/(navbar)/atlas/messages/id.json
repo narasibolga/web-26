@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Atlas Angin Nauli",
-    "description": "Jelajahi peta tematik Angin Nauli tentang kemiringan lereng, tata guna lahan, dan sebaran flora karya tim kami."
+    "description": "Jelajahi peta tematik Angin Nauli tentang kemiringan lereng, tata guna lahan, sebaran flora, dan titik longsor."
   },
   "hero": {
     "heading": "Atlas",
@@ -16,7 +16,13 @@
     ]
   },
   "actions": {
-    "viewPdf": "Lihat peta lengkap (PDF)"
+    "viewPdf": "Lihat peta lengkap (PDF · {size})",
+    "download": "Unduh"
+  },
+  "next": {
+    "heading": "Lanjutkan menjelajahi Sibolga",
+    "map": "Buka peta interaktif",
+    "history": "Baca sejarah Sibolga"
   },
   "maps": [
     {

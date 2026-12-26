@@ -38,5 +38,10 @@
       "imageAlt": "A trading warehouse established in Sibolga in 1950",
       "attribution": "Kompas.com"
     }
-  ]
+  ],
+  "next": {
+    "heading": "Continue exploring Sibolga",
+    "map": "Explore historic sites on the map",
+    "atlas": "Open the Angin Nauli atlas"
+  }
 }

@@ -4,13 +4,16 @@ import { PageHero } from "@/app/[locale]/(components)/_primitives/page-hero";
 import { JsonLd } from "@/components/json-ld";
 import { Container } from "@/components/layout/container";
 import { PageBreadcrumb } from "@/components/page-breadcrumb";
+import { Button } from "@/components/ui/button";
 import {
   Empty,
+  EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import {
   buildBreadcrumbJsonLd,
@@ -50,7 +53,7 @@ export default async function ProgramsPage({ params }: Props) {
       />
 
       <section className="bg-background">
-        <Container className="pt-8">
+        <Container className="pt-8 pb-20">
           <PageBreadcrumb
             ariaLabel={tNav("accessibility.breadcrumb")}
             homeLabel={tNav("links.home")}
@@ -68,6 +71,23 @@ export default async function ProgramsPage({ params }: Props) {
                   {t("comingSoon.description")}
                 </EmptyDescription>
               </EmptyHeader>
+              <EmptyContent className="flex-row flex-wrap justify-center gap-2">
+                <Button render={<Link href="/gallery" />}>
+                  {t("comingSoon.gallery")}
+                </Button>
+                <Button
+                  variant="outline-foreground"
+                  render={<Link href="/map" />}
+                >
+                  {t("comingSoon.map")}
+                </Button>
+                <Button
+                  variant="outline-foreground"
+                  render={<Link href="/atlas" />}
+                >
+                  {t("comingSoon.atlas")}
+                </Button>
+              </EmptyContent>
             </Empty>
           </div>
         </Container>

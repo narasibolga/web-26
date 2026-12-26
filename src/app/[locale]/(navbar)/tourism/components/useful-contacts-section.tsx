@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
+import { CopyNumberButton } from "./copy-number-button";
 
 type Contact = {
   name: string;
@@ -22,7 +23,8 @@ export async function UsefulContactsSection() {
 
   return (
     <Section
-      className="bg-primary text-primary-foreground"
+      id="contacts"
+      className="scroll-mt-20 bg-primary text-primary-foreground"
       containerClassName="gap-10 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-16"
     >
       <SectionHeading className="text-balance">
@@ -40,23 +42,32 @@ export async function UsefulContactsSection() {
               {contact.numbers.map(({ number, href }) => {
                 const isExternal = href.startsWith("http");
                 return (
-                  <a
+                  <span
                     key={href}
-                    href={href}
-                    target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noopener noreferrer" : undefined}
-                    className="flex items-center justify-between gap-4 py-2 text-xl leading-7 font-medium tabular-nums underline-offset-4 hover:underline sm:justify-end"
+                    className="flex items-center justify-between gap-2 sm:justify-end"
                   >
-                    {number}
-                    <HugeiconsIcon
-                      icon={actionIcons[contact.action]}
-                      className="size-5 shrink-0"
-                      aria-hidden="true"
+                    <a
+                      href={href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      className="flex items-center gap-3 py-2 text-xl leading-7 font-medium tabular-nums underline-offset-4 hover:underline"
+                    >
+                      {number}
+                      <HugeiconsIcon
+                        icon={actionIcons[contact.action]}
+                        className="size-5 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span className="sr-only">
+                        {t(`contacts.${contact.action}`)} {contact.name}
+                      </span>
+                    </a>
+                    <CopyNumberButton
+                      number={number}
+                      copyLabel={t("contacts.copy")}
+                      copiedLabel={t("contacts.copied")}
                     />
-                    <span className="sr-only">
-                      {t(`contacts.${contact.action}`)} {contact.name}
-                    </span>
-                  </a>
+                  </span>
                 );
               })}
             </span>

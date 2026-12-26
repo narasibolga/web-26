@@ -1,10 +1,11 @@
-import { FileViewIcon } from "@hugeicons/core-free-icons";
+import { Download01Icon, FileViewIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "cn";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import { ArticleIntroSection } from "@/app/[locale]/(components)/_primitives/article-intro-section";
+import { ArticleNextSection } from "@/app/[locale]/(components)/_primitives/article-next-section";
 import { SectionHeading } from "@/app/[locale]/(components)/_primitives/section-heading";
 import { Container } from "@/components/layout/container";
 import { buttonVariants } from "@/components/ui/button";
@@ -14,6 +15,7 @@ const maps = [
     index: 0,
     image: "/images/atlas/slope.webp",
     pdf: "/maps/atlas/slope-map.pdf",
+    size: "4.1 MB",
     className: "bg-secondary text-secondary-foreground",
     buttonVariant: "tertiary" as const,
   },
@@ -21,6 +23,7 @@ const maps = [
     index: 1,
     image: "/images/atlas/land-use.webp",
     pdf: "/maps/atlas/land-use-map.pdf",
+    size: "4.1 MB",
     className: "bg-primary text-primary-foreground",
     buttonVariant: "tertiary" as const,
   },
@@ -28,6 +31,7 @@ const maps = [
     index: 2,
     image: "/images/atlas/flora.webp",
     pdf: "/maps/atlas/flora-distribution-map.pdf",
+    size: "4.3 MB",
     className: "bg-background text-foreground",
     buttonVariant: "outline-foreground" as const,
   },
@@ -35,6 +39,7 @@ const maps = [
     index: 3,
     image: "/images/atlas/landslide.webp",
     pdf: "/maps/atlas/landslide-map.pdf",
+    size: "3.9 MB",
     className: "bg-secondary text-secondary-foreground",
     buttonVariant: "tertiary" as const,
   },
@@ -55,52 +60,86 @@ export async function AtlasArticle() {
         paragraphs={[t("intro.paragraphs.0"), t("intro.paragraphs.1")]}
       />
 
-      {maps.map(({ index, image, pdf, className, buttonVariant }) => (
-        <section className={className} key={index}>
-          <Container className="items-center gap-8 py-24 text-center md:py-32">
-            <SectionHeading className="max-w-xl">
-              {t(`maps.${index}.title`)}
-            </SectionHeading>
+      {maps.map(({ index, image, pdf, size, className, buttonVariant }) => {
+        const title = t(`maps.${index}.title`);
+        const viewLabel = t("actions.viewPdf", { size });
+        return (
+          <section className={className} key={index}>
+            <Container className="items-center gap-8 py-24 text-center md:py-32">
+              <SectionHeading className="max-w-xl">{title}</SectionHeading>
 
-            <figure className="w-full max-w-5xl">
-              <div className="relative aspect-[842/595] overflow-hidden rounded-lg">
-                <Image
-                  src={image}
-                  alt={t(`maps.${index}.imageAlt`)}
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 768px) calc(100vw - 2rem), 1216px"
-                />
+              <figure className="w-full max-w-5xl">
+                <a
+                  href={pdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${viewLabel}: ${title}`}
+                  className="group relative block aspect-[842/595] overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-current"
+                >
+                  <Image
+                    src={image}
+                    alt={t(`maps.${index}.imageAlt`)}
+                    fill
+                    className="object-contain transition-[scale] duration-300 ease-out group-hover:scale-[1.01] motion-reduce:transition-none"
+                    sizes="(max-width: 768px) calc(100vw - 2rem), 1024px"
+                  />
+                </a>
+                <figcaption className="mt-3 text-xs opacity-75">
+                  {t(`maps.${index}.attribution`)}
+                </figcaption>
+              </figure>
+
+              <div className="flex max-w-prose flex-col items-center gap-6">
+                <p className="text-left leading-relaxed md:text-lg md:leading-8">
+                  {t(`maps.${index}.description`)}
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${viewLabel}: ${title}`}
+                    className={cn(
+                      buttonVariants({ variant: buttonVariant, size: "lg" }),
+                    )}
+                  >
+                    {viewLabel}
+                    <HugeiconsIcon
+                      icon={FileViewIcon}
+                      data-icon="inline-end"
+                      aria-hidden="true"
+                    />
+                  </a>
+                  <a
+                    href={pdf}
+                    download
+                    aria-label={`${t("actions.download")}: ${title}`}
+                    className={cn(
+                      buttonVariants({ variant: "ghost", size: "lg" }),
+                      "text-current hover:bg-current/10 hover:text-current",
+                    )}
+                  >
+                    {t("actions.download")}
+                    <HugeiconsIcon
+                      icon={Download01Icon}
+                      data-icon="inline-end"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
               </div>
-              <figcaption className="mt-3 text-xs opacity-70">
-                {t(`maps.${index}.attribution`)}
-              </figcaption>
-            </figure>
+            </Container>
+          </section>
+        );
+      })}
 
-            <div className="flex max-w-lg flex-col items-center gap-6">
-              <p className="text-left leading-relaxed">
-                {t(`maps.${index}.description`)}
-              </p>
-              <a
-                href={pdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${t("actions.viewPdf")}: ${t(`maps.${index}.title`)}`}
-                className={cn(
-                  buttonVariants({ variant: buttonVariant, size: "lg" }),
-                )}
-              >
-                {t("actions.viewPdf")}
-                <HugeiconsIcon
-                  icon={FileViewIcon}
-                  data-icon="inline-end"
-                  aria-hidden="true"
-                />
-              </a>
-            </div>
-          </Container>
-        </section>
-      ))}
+      <ArticleNextSection
+        heading={t("next.heading")}
+        links={[
+          { href: "/map", label: t("next.map"), primary: true },
+          { href: "/history", label: t("next.history") },
+        ]}
+      />
     </article>
   );
 }

@@ -9,6 +9,9 @@
   },
   "comingSoon": {
     "title": "Program segera hadir",
-    "description": "Kami sedang menyiapkan cerita dan detail setiap program. Kunjungi kembali segera untuk menjelajahinya."
+    "description": "Kami sedang merangkum cerita di balik setiap program. Sambil menunggu, jelajahi foto mingguan di lapangan, atlas tematik, atau peta interaktif Sibolga.",
+    "gallery": "Lihat galeri foto",
+    "map": "Buka peta",
+    "atlas": "Lihat atlas"
   }
 }

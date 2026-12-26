@@ -12,11 +12,20 @@ import { CardCarousel } from "@/app/[locale]/(components)/_primitives/card-carou
 import { Section } from "@/app/[locale]/(components)/_primitives/section";
 import { SectionHeading } from "@/app/[locale]/(components)/_primitives/section-heading";
 import { buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 
 import { planningStopImageSources } from "../tourism-images";
 
 type CostItem = { name: string; detail: string; price: string };
 type MapItem = { name: string; href: string };
+
+const STOP_LOCATION_IDS = [
+  "pantai-pandan",
+  "pulau-mursala",
+  "seafood-malaya",
+  "keripik-sambal-special",
+  "bukit-panomboman",
+] as const;
 
 export async function PlanningSection() {
   const t = await getTranslations("tourism");
@@ -25,46 +34,64 @@ export async function PlanningSection() {
   const maps = t.raw("maps.items") as MapItem[];
   const openMapLabel = t("maps.open");
 
-  const stopSlides = maps.map((stop, index) => ({
-    key: stop.href,
-    content: (
-      <article className="relative h-80 overflow-hidden rounded-2xl md:h-104">
-        <Image
-          src={
-            planningStopImageSources[index] ??
-            planningStopImageSources[planningStopImageSources.length - 1]
-          }
-          alt={stop.name}
-          fill
-          sizes="(max-width: 640px) 85vw, (max-width: 768px) 50vw, (max-width: 1024px) 45vw, 28vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent" />
+  const stopSlides = maps.map((stop, index) => {
+    const locationId = STOP_LOCATION_IDS[index];
+    return {
+      key: stop.href,
+      content: (
+        <article className="relative h-80 overflow-hidden rounded-2xl md:h-104">
+          <Image
+            src={
+              planningStopImageSources[index] ??
+              planningStopImageSources[planningStopImageSources.length - 1]
+            }
+            alt={stop.name}
+            fill
+            sizes="(max-width: 640px) 85vw, (max-width: 768px) 50vw, (max-width: 1024px) 45vw, 28vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/25 to-transparent" />
 
-        <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-5 p-6">
-          <h4 className="font-serif text-2xl text-white">{stop.name}</h4>
-          <a
-            href={stop.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${openMapLabel}: ${stop.name}`}
-            className={cn(buttonVariants({ variant: "tertiary" }), "w-full")}
-          >
-            {openMapLabel}
-            <HugeiconsIcon
-              icon={ExternalLinkIcon}
-              data-icon="inline-end"
-              aria-hidden="true"
-            />
-          </a>
-        </div>
-      </article>
-    ),
-  }));
+          <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-3 p-6">
+            <h4 className="font-serif text-2xl text-white">{stop.name}</h4>
+            <div className="flex w-full flex-col gap-2">
+              <a
+                href={stop.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${openMapLabel}: ${stop.name}`}
+                className={cn(
+                  buttonVariants({ variant: "tertiary" }),
+                  "w-full",
+                )}
+              >
+                {openMapLabel}
+                <HugeiconsIcon
+                  icon={ExternalLinkIcon}
+                  data-icon="inline-end"
+                  aria-hidden="true"
+                />
+              </a>
+              {locationId && (
+                <Link
+                  href={{ pathname: "/map", query: { location: locationId } }}
+                  aria-label={`${t("viewOnMap")}: ${stop.name}`}
+                  className="text-center text-xs font-medium tracking-wider text-white/85 uppercase underline-offset-4 hover:text-white hover:underline"
+                >
+                  {t("viewOnMap")}
+                </Link>
+              )}
+            </div>
+          </div>
+        </article>
+      ),
+    };
+  });
 
   return (
     <Section
-      className="bg-background"
+      id="planning"
+      className="scroll-mt-20 bg-background"
       containerClassName="items-center gap-10 text-foreground md:gap-14"
     >
       <div className="max-w-2xl text-center">

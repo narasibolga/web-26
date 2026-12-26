@@ -13,6 +13,16 @@
     "heading": "One day, three sides of the coast.",
     "description": "This itinerary covers the beach, island scenery, local food, and a sunset panorama in one route."
   },
+  "viewOnMap": "View on map",
+  "jumpLinks": {
+    "label": "Jump to section",
+    "itinerary": "Itinerary",
+    "planning": "Budget & stops",
+    "packages": "Packages",
+    "cafes": "Cafés",
+    "transport": "Transport",
+    "contacts": "Contacts"
+  },
   "destinations": {
     "heading": "From the shoreline to the evening light",
     "items": [
@@ -38,6 +48,7 @@
   },
   "timeline": {
     "heading": "13 hours around Sibolga",
+    "timezone": "All times WIB (UTC+7)",
     "indicators": {
       "signup": "Requires sign-up",
       "recreation": "Recreation activity",
@@ -222,7 +233,7 @@
         "contact": "0813 1992 9112"
       },
       {
-        "name": "Brotherscoffee.Co",
+        "name": "Brotherscoffee.co",
         "address": "Jl. Imam Bonjol No.55, Pasar Baru",
         "hours": "2 PM–midnight",
         "price": "IDR 20,000–50,000",
@@ -274,6 +285,8 @@
     "heading": "Emergency and travel contacts",
     "call": "Call",
     "message": "Open WhatsApp",
+    "copy": "Copy number",
+    "copied": "Copied",
     "items": [
       {
         "name": "Police emergency service",

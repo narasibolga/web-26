@@ -22,7 +22,8 @@ export async function PackageOptionsSection() {
 
   return (
     <Section
-      className="bg-foreground text-background"
+      id="packages"
+      className="scroll-mt-20 bg-foreground text-background"
       containerClassName="gap-12 md:gap-16"
     >
       <SectionHeading className="max-w-xl text-balance">
@@ -49,7 +50,7 @@ export async function PackageOptionsSection() {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${t("packages.open")}: ${item.name}`}
+              aria-label={`${t("packages.open")}: ${item.name} (${item.provider})`}
               className={cn(
                 buttonVariants({ variant: "tertiary", size: "sm" }),
                 "w-fit",

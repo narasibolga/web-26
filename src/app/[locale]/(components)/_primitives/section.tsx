@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Container } from "@/components/layout/container";
 
 type SectionProps = {
+  id?: string;
   className?: string;
   containerClassName?: string;
   containerRender?: RenderProp;
@@ -11,12 +12,13 @@ type SectionProps = {
 };
 
 export const Section = ({
+  id,
   className,
   containerClassName,
   containerRender,
   children,
 }: SectionProps) => (
-  <section className={className}>
+  <section id={id} className={className}>
     <Container className={containerClassName} render={containerRender}>
       {children}
     </Container>

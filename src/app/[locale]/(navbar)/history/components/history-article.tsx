@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import { ArticleIntroSection } from "@/app/[locale]/(components)/_primitives/article-intro-section";
+import { ArticleNextSection } from "@/app/[locale]/(components)/_primitives/article-next-section";
 import { SectionHeading } from "@/app/[locale]/(components)/_primitives/section-heading";
 import { Container } from "@/components/layout/container";
 
@@ -61,20 +62,28 @@ export async function HistoryArticle() {
                   alt={t(`eras.${index}.imageAlt`)}
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) calc(100vw - 2rem), 896px"
+                  sizes="(max-width: 768px) calc(100vw - 2rem), 672px"
                 />
               </div>
-              <figcaption className="mt-3 text-xs opacity-70">
+              <figcaption className="mt-3 text-xs opacity-75">
                 {t(`eras.${index}.attribution`)}
               </figcaption>
             </figure>
 
-            <p className="max-w-lg text-left leading-relaxed">
+            <p className="max-w-prose text-left leading-relaxed md:text-lg md:leading-8">
               {t(`eras.${index}.description`)}
             </p>
           </Container>
         </section>
       ))}
+
+      <ArticleNextSection
+        heading={t("next.heading")}
+        links={[
+          { href: "/map", label: t("next.map"), primary: true },
+          { href: "/atlas", label: t("next.atlas") },
+        ]}
+      />
     </article>
   );
 }

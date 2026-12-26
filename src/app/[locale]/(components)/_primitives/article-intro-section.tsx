@@ -33,7 +33,7 @@ export function ArticleIntroSection({
         <p className="max-w-md text-xs tracking-wide text-muted-foreground uppercase">
           {subheading}
         </p>
-        <div className="mt-6 flex max-w-lg flex-col gap-6 text-left leading-relaxed">
+        <div className="mt-6 flex max-w-prose flex-col gap-6 text-left leading-relaxed md:text-lg md:leading-8">
           {paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

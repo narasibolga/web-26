@@ -9,6 +9,9 @@
   },
   "comingSoon": {
     "title": "Programs coming soon",
-    "description": "We’re preparing the stories and details behind each program. Check back soon to explore them."
+    "description": "We’re documenting the stories behind each program. In the meantime, browse our weekly field photos, thematic atlas, or interactive map of Sibolga.",
+    "gallery": "Browse photo gallery",
+    "map": "Open map",
+    "atlas": "View atlas"
   }
 }

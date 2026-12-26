@@ -13,6 +13,16 @@
     "heading": "Satu hari, tiga wajah pesisir.",
     "description": "Rencana perjalanan ini merangkai pantai, pulau, kuliner khas, dan panorama matahari terbenam dalam satu rute."
   },
+  "viewOnMap": "Lihat di peta",
+  "jumpLinks": {
+    "label": "Loncat ke bagian",
+    "itinerary": "Jadwal",
+    "planning": "Biaya & titik",
+    "packages": "Paket",
+    "cafes": "Kafe",
+    "transport": "Transportasi",
+    "contacts": "Kontak"
+  },
   "destinations": {
     "heading": "Dari garis pantai ke cahaya senja",
     "items": [
@@ -38,6 +48,7 @@
   },
   "timeline": {
     "heading": "13 jam menyusuri Sibolga",
+    "timezone": "Semua waktu dalam WIB (UTC+7)",
     "indicators": {
       "signup": "Perlu mendaftar",
       "recreation": "Kegiatan rekreasi",
@@ -55,7 +66,7 @@
       "crossing": "Menuju dermaga di kawasan Pandan untuk menyeberang ke Pulau Mursala.",
       "island": "Menjelajahi Pulau Mursala dan air terjunnya.",
       "return": "Kembali menuju Kota Sibolga.",
-      "lunch": "Makan di Seafood Malaya.",
+      "lunch": "Makan siang di Seafood Malaya.",
       "souvenirs": "Menuju pusat oleh-oleh dan berbelanja Keripik Sambal khas Sibolga.",
       "hillTravel": "Perjalanan menuju Bukit Panomboman.",
       "sunset": "Menikmati panorama Kota Sibolga dan matahari terbenam di Bukit Panomboman.",
@@ -222,7 +233,7 @@
         "contact": "0813 1992 9112"
       },
       {
-        "name": "Brotherscoffee.Co",
+        "name": "Brotherscoffee.co",
         "address": "Jl. Imam Bonjol No.55, Pasar Baru",
         "hours": "14.00–00.00 WIB",
         "price": "Rp20.000–50.000",
@@ -274,6 +285,8 @@
     "heading": "Kontak darurat dan perjalanan",
     "call": "Telepon",
     "message": "Kirim WhatsApp",
+    "copy": "Salin nomor",
+    "copied": "Disalin",
     "items": [
       {
         "name": "Layanan darurat kepolisian",

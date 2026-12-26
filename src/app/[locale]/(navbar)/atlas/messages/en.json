@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Atlas of Angin Nauli",
-    "description": "Explore thematic maps of Angin Nauli covering slope, land use, and flora distribution, created by our team."
+    "description": "Explore thematic maps of Angin Nauli covering slope, land use, flora distribution, and landslide points."
   },
   "hero": {
     "heading": "Atlas",
@@ -16,7 +16,13 @@
     ]
   },
   "actions": {
-    "viewPdf": "View full map (PDF)"
+    "viewPdf": "View full map (PDF · {size})",
+    "download": "Download"
+  },
+  "next": {
+    "heading": "Continue exploring Sibolga",
+    "map": "Open interactive map",
+    "history": "Read Sibolga’s history"
   },
   "maps": [
     {
