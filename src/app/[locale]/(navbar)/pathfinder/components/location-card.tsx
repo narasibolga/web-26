@@ -6,13 +6,17 @@ import Image from "next/image";
 import { LocationImagePlaceholder } from "@/components/location-image-placeholder";
 import { Link } from "@/i18n/navigation";
 import type { PathfinderLocationSummary } from "@/lib/location-meta";
+import type { Dimension } from "@/lib/pathfinder";
 
 export function PathfinderLocationCard({
   location,
+  matchedTraits = [],
 }: {
   location: PathfinderLocationSummary;
+  matchedTraits?: Dimension[];
 }) {
   const tMap = useTranslations("map");
+  const tPathfinder = useTranslations("pathfinder");
 
   return (
     <Link
@@ -36,9 +40,18 @@ export function PathfinderLocationCard({
           />
         )}
       </div>
-      <span className="text-xs font-medium tracking-wider text-foreground/60 uppercase">
-        {tMap(`kategori.${location.category}`)}
-      </span>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+        <span className="text-xs font-medium tracking-wider text-foreground/60 uppercase">
+          {tMap(`kategori.${location.category}`)}
+        </span>
+        {matchedTraits.length > 0 && (
+          <span className="text-xs text-muted-foreground">
+            {matchedTraits
+              .map((dim) => tPathfinder(`traits.${dim}` as const))
+              .join(" · ")}
+          </span>
+        )}
+      </div>
       <h3 className="font-serif text-2xl leading-tight">{location.name}</h3>
       <p className="line-clamp-2 text-foreground/70">{location.description}</p>
     </Link>

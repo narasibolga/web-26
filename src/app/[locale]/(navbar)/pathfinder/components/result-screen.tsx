@@ -1,6 +1,6 @@
 "use client";
 
-import { Share08Icon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon, Share08Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "cn";
 import { useLocale, useTranslations } from "next-intl";
@@ -75,6 +75,17 @@ export function ResultScreen({
           {t("retake")}
         </Button>
       </div>
+      <a
+        href="#your-picks"
+        className="inline-flex items-center gap-1.5 text-sm text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
+      >
+        <span>{t("seePicks")}</span>
+        <HugeiconsIcon
+          icon={ArrowDown01Icon}
+          className="size-4"
+          aria-hidden="true"
+        />
+      </a>
     </div>
   );
 }

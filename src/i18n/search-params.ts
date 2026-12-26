@@ -14,6 +14,6 @@ export function useUpdateSearchParams() {
     const params = new URLSearchParams(searchParams.toString());
     mutate(params);
     const qs = params.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname);
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
 }

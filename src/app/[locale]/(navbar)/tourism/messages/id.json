@@ -85,7 +85,7 @@
       },
       {
         "name": "Parkir kendaraan",
-        "detail": "Jika membawa kendaraan pribadi",
+        "detail": "Jika membawa kendaraan pribadi, ditambah uang tunai kecil untuk camilan",
         "price": "Motor Rp5.000 · Mobil Rp10.000"
       }
     ]
@@ -108,11 +108,11 @@
       },
       {
         "name": "Seafood Malaya",
-        "href": "https://www.google.com/maps/search/?api=1&query=Seafood%20Malaya%2C%20Jalan%20Marganti%20Sitompul%2C%20Sibolga"
+        "href": "https://www.google.com/maps/search/?api=1&query=Seafood%20Malaya%2C%20Jl.%20S.%20Parman%20No.34%2C%20Sibolga"
       },
       {
         "name": "Keripik Sambal Sibolga",
-        "href": "https://www.google.com/maps/search/?api=1&query=Toko%20Kerupuk%20Sambal%20Special%2C%20Jalan%20Patuan%20Anggi%2C%20Sibolga"
+        "href": "https://www.google.com/maps/search/?api=1&query=Keripik%20Sambal%20Special%2C%20Jl.%20MH.%20Thamrin%20No.58%2C%20Sibolga"
       }
     ]
   },

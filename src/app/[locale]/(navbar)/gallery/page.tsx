@@ -1,5 +1,6 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 
 import { JsonLd } from "@/components/json-ld";
 import { getClientMessages } from "@/i18n/client-messages";
@@ -34,7 +35,9 @@ export default async function GalleryPage({ params }: Props) {
         })}
       />
       <NextIntlClientProvider locale={locale} messages={messages}>
-        <GalleryClient />
+        <Suspense fallback={<div className="min-h-screen bg-background" />}>
+          <GalleryClient />
+        </Suspense>
       </NextIntlClientProvider>
     </>
   );

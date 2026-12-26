@@ -68,11 +68,15 @@ describe("rankLocations", () => {
     expect(result.length).toBeLessThanOrEqual(3);
   });
 
-  it("sorts by descending score", () => {
+  it("sorts by descending score and includes up to 2 matchedTraits", () => {
     const totals = tallyScores({ "q1-vibes": "laut-pantai" });
     const result = rankLocations(totals, 10);
     for (let i = 1; i < result.length; i++) {
       expect(result[i].score).toBeLessThanOrEqual(result[i - 1].score);
+    }
+    for (const item of result) {
+      expect(item.matchedTraits.length).toBeGreaterThan(0);
+      expect(item.matchedTraits.length).toBeLessThanOrEqual(2);
     }
   });
 });

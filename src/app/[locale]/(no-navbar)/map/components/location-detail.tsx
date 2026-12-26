@@ -2,8 +2,11 @@
 
 import {
   ArrowLeft01Icon,
+  ArrowRight01Icon,
+  Cancel01Icon,
   Copy01Icon,
   ExternalLinkIcon,
+  FullScreenIcon,
   Navigation03Icon,
   Share08Icon,
   Tick02Icon,
@@ -13,6 +16,7 @@ import {
   CarouselIndicator,
   CarouselIndicatorGroup,
 } from "@ui-sdk/react/carousel";
+import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { cn } from "cn";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
@@ -27,6 +31,12 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import { useShare } from "@/hooks/use-share";
 import type { Earthquake } from "@/lib/bmkg";
@@ -190,54 +200,169 @@ function CopyButton({ value }: { value: string }) {
 
 function DetailMedia({ item }: { item: TourismItem }) {
   const t = useTranslations("map");
-  if (item.images.length > 0) {
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
+  const viewerOpen = viewerIndex !== null;
+  const activeIndex = viewerIndex ?? 0;
+  const total = item.images.length;
+
+  useShortcut(
+    "ArrowLeft",
+    () => setViewerIndex((i) => (i === null ? null : (i - 1 + total) % total)),
+    { when: () => viewerOpen && total > 1 },
+  );
+
+  useShortcut(
+    "ArrowRight",
+    () => setViewerIndex((i) => (i === null ? null : (i + 1) % total)),
+    { when: () => viewerOpen && total > 1 },
+  );
+
+  if (total > 0) {
     return (
-      <div className="shrink-0 overflow-hidden rounded-xl bg-muted">
-        <Carousel loop aria-label={item.label}>
-          <CarouselContent className="me-0">
-            {item.images.map((src, i) => (
-              <CarouselItem key={src} className="pe-0">
-                <div className="relative aspect-4/3 w-full overflow-hidden">
-                  <Image
-                    src={src}
-                    alt={t("photoAlt", { name: item.label, index: i + 1 })}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 340px"
-                    className="object-cover"
+      <>
+        <div className="shrink-0 overflow-hidden rounded-xl bg-muted">
+          <Carousel loop aria-label={item.label}>
+            <CarouselContent className="me-0">
+              {item.images.map((src, i) => (
+                <CarouselItem key={src} className="pe-0">
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-label={`${t("carousel.openFull")}: ${t("photoAlt", { name: item.label, index: i + 1 })}`}
+                    onClick={() => setViewerIndex(i)}
+                    className="group relative block aspect-4/3 w-full overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
+                  >
+                    <Image
+                      src={src}
+                      alt={t("photoAlt", { name: item.label, index: i + 1 })}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 340px"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full bg-black/55 px-2 py-1 text-[0.7rem] font-medium text-white tabular-nums backdrop-blur-sm"
+                    >
+                      {total > 1 && (
+                        <span>
+                          {i + 1} / {total}
+                        </span>
+                      )}
+                      <HugeiconsIcon
+                        icon={FullScreenIcon}
+                        className="size-3.5 opacity-85 transition-opacity group-hover:opacity-100"
+                      />
+                    </span>
+                  </button>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            {total > 1 && (
+              <>
+                <CarouselPrevious
+                  label={t("carousel.previous")}
+                  variant="secondary"
+                  className="left-2 border-border bg-background text-foreground shadow-md hover:bg-muted"
+                />
+                <CarouselNext
+                  label={t("carousel.next")}
+                  variant="secondary"
+                  className="right-2 border-border bg-background text-foreground shadow-md hover:bg-muted"
+                />
+                <CarouselIndicatorGroup className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/35 px-2 py-1.5 backdrop-blur-sm">
+                  {item.images.map((src, i) => (
+                    <CarouselIndicator
+                      key={src}
+                      page={i + 1}
+                      aria-label={t("carousel.goTo", {
+                        n: i + 1,
+                        total,
+                      })}
+                      className="h-1.5 w-1.5 rounded-full bg-white/60 transition-[width] duration-200 aria-selected:w-4 aria-selected:bg-white motion-reduce:transition-none"
+                    />
+                  ))}
+                </CarouselIndicatorGroup>
+              </>
+            )}
+          </Carousel>
+        </div>
+
+        <Dialog
+          open={viewerOpen}
+          onOpenChange={(open) => {
+            if (!open) setViewerIndex(null);
+          }}
+        >
+          <DialogContent
+            showCloseButton={false}
+            className="inset-0 top-0 left-0 flex h-dvh w-screen max-w-none translate-x-0 translate-y-0 flex-col items-center justify-center rounded-none border-none bg-black/90 p-4 shadow-none ring-0 backdrop-blur-sm"
+          >
+            <DialogTitle className="sr-only">
+              {t("photoAlt", { name: item.label, index: activeIndex + 1 })}
+            </DialogTitle>
+
+            <div className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-center justify-between p-4">
+              <span className="rounded-full bg-black/55 px-3 py-1.5 font-sans text-xs font-medium text-white tabular-nums backdrop-blur-sm">
+                {item.label}
+                {total > 1 ? ` · ${activeIndex + 1} / ${total}` : ""}
+              </span>
+              <DialogClose
+                render={
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    aria-label={t("carousel.closeFull")}
+                    className="pointer-events-auto rounded-full border-white/25 bg-black/55 text-white backdrop-blur-sm hover:bg-black/80 hover:text-white"
                   />
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          {item.images.length > 1 && (
-            <>
-              <CarouselPrevious
-                label={t("carousel.previous")}
-                variant="secondary"
-                className="left-2 border-border bg-background text-foreground shadow-md hover:bg-muted"
+                }
+              >
+                <HugeiconsIcon icon={Cancel01Icon} />
+              </DialogClose>
+            </div>
+
+            {total > 1 && (
+              <>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  aria-label={t("carousel.previous")}
+                  onClick={() =>
+                    setViewerIndex((activeIndex - 1 + total) % total)
+                  }
+                  className="fixed top-1/2 left-4 z-20 -translate-y-1/2 rounded-full border-white/25 bg-black/55 text-white backdrop-blur-sm hover:bg-black/80 hover:text-white"
+                >
+                  <HugeiconsIcon icon={ArrowLeft01Icon} />
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  aria-label={t("carousel.next")}
+                  onClick={() => setViewerIndex((activeIndex + 1) % total)}
+                  className="fixed top-1/2 right-4 z-20 -translate-y-1/2 rounded-full border-white/25 bg-black/55 text-white backdrop-blur-sm hover:bg-black/80 hover:text-white"
+                >
+                  <HugeiconsIcon icon={ArrowRight01Icon} />
+                </Button>
+              </>
+            )}
+
+            <div className="relative h-[80dvh] w-full max-w-4xl">
+              <Image
+                src={item.images[activeIndex]}
+                alt={t("photoAlt", {
+                  name: item.label,
+                  index: activeIndex + 1,
+                })}
+                fill
+                sizes="100vw"
+                className="object-contain"
               />
-              <CarouselNext
-                label={t("carousel.next")}
-                variant="secondary"
-                className="right-2 border-border bg-background text-foreground shadow-md hover:bg-muted"
-              />
-              <CarouselIndicatorGroup className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/35 px-2 py-1.5 backdrop-blur-sm">
-                {item.images.map((src, i) => (
-                  <CarouselIndicator
-                    key={src}
-                    page={i + 1}
-                    aria-label={t("carousel.goTo", {
-                      n: i + 1,
-                      total: item.images.length,
-                    })}
-                    className="h-1.5 w-1.5 rounded-full bg-white/60 transition-[width] duration-200 aria-selected:w-4 aria-selected:bg-white motion-reduce:transition-none"
-                  />
-                ))}
-              </CarouselIndicatorGroup>
-            </>
-          )}
-        </Carousel>
-      </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      </>
     );
   }
   return (

@@ -12,13 +12,16 @@
   "clear": "Clear",
   "filterLabel": "{count, plural, =0 {Filter places} other {Filter places, # selected}}",
   "filterBarLabel": "Filter places by category",
+  "removeFilter": "Remove {category} filter",
   "resetFilter": "Clear filters",
   "mapLoading": "Loading map…",
   "backToList": "Back to list",
   "carousel": {
     "previous": "Previous photo",
     "next": "Next photo",
-    "goTo": "Photo {n} of {total}"
+    "goTo": "Photo {n} of {total}",
+    "openFull": "View full photo",
+    "closeFull": "Close photo"
   },
   "viewInGoogleMaps": "View in Google Maps",
   "hazardsLoading": "Loading earthquake data…",

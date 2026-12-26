@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Cancel01Icon,
   CheckmarkCircle02Icon,
   RefreshIcon,
   SearchRemoveIcon,
@@ -20,6 +21,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Spinner } from "@/components/ui/spinner";
+import type { LocationCategory } from "@/lib/location-meta";
 
 import {
   hazardColor,
@@ -78,18 +80,22 @@ function ItemList({
 type TourismPanelProps = {
   filteredTourism: TourismItem[];
   totalCount: number;
+  activeCategories: LocationCategory[];
   hasActiveFilters: boolean;
   selectedId: string | null;
   onSelect: (id: string | null) => void;
+  onRemoveCategory: (category: LocationCategory) => void;
   onResetFilters: () => void;
 };
 
 export function TourismPanel({
   filteredTourism,
   totalCount,
+  activeCategories,
   hasActiveFilters,
   selectedId,
   onSelect,
+  onRemoveCategory,
   onResetFilters,
 }: TourismPanelProps) {
   const t = useTranslations("map");
@@ -134,6 +140,29 @@ export function TourismPanel({
           </button>
         )}
       </div>
+      {activeCategories.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 px-4 pb-2 lg:hidden">
+          {activeCategories.map((category) => {
+            const label = t(`kategori.${category}`);
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-label={t("removeFilter", { category: label })}
+                onClick={() => onRemoveCategory(category)}
+                className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 font-sans text-xs font-medium text-primary transition-colors hover:bg-primary/20"
+              >
+                <span>{label}</span>
+                <HugeiconsIcon
+                  icon={Cancel01Icon}
+                  className="size-3"
+                  aria-hidden="true"
+                />
+              </button>
+            );
+          })}
+        </div>
+      )}
       <ItemList
         items={filteredTourism}
         selectedId={selectedId}

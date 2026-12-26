@@ -12,13 +12,16 @@
   "clear": "Hapus",
   "filterLabel": "{count, plural, =0 {Filter tempat} other {Filter tempat, # dipilih}}",
   "filterBarLabel": "Filter tempat berdasarkan kategori",
+  "removeFilter": "Hapus filter {category}",
   "resetFilter": "Hapus filter",
   "mapLoading": "Memuat peta…",
   "backToList": "Kembali ke daftar",
   "carousel": {
     "previous": "Foto sebelumnya",
     "next": "Foto berikutnya",
-    "goTo": "Foto {n} dari {total}"
+    "goTo": "Foto {n} dari {total}",
+    "openFull": "Lihat foto penuh",
+    "closeFull": "Tutup foto"
   },
   "viewInGoogleMaps": "Lihat di Google Maps",
   "hazardsLoading": "Memuat data gempa…",

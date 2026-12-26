@@ -229,7 +229,10 @@ function ResultPicks({
 }) {
   const t = useTranslations("pathfinder");
   return (
-    <Container className="max-w-none gap-10 px-6 md:px-12 lg:px-20">
+    <Container
+      id="your-picks"
+      className="max-w-none scroll-mt-20 gap-10 px-6 md:px-12 lg:px-20"
+    >
       <SectionHeading>{t("yourPicks")}</SectionHeading>
       <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {picks.map((result) => {
@@ -237,7 +240,10 @@ function ResultPicks({
           if (!location) return null;
           return (
             <li key={result.locationId}>
-              <PathfinderLocationCard location={location} />
+              <PathfinderLocationCard
+                location={location}
+                matchedTraits={result.matchedTraits}
+              />
             </li>
           );
         })}

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import { PageHero } from "@/app/[locale]/(components)/_primitives/page-hero";
@@ -15,6 +16,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useUpdateSearchParams } from "@/i18n/search-params";
 import {
   galleryImagePath,
   type GalleryWeekKey,
@@ -28,11 +30,20 @@ import { Lightbox, type LightboxPhoto } from "./lightbox";
 export function GalleryClient() {
   const t = useTranslations("gallery");
   const tNav = useTranslations("navbar");
-  const [activeWeek, setActiveWeek] = useState<GalleryWeekKey>("week-1");
+  const searchParams = useSearchParams();
+  const updateSearchParams = useUpdateSearchParams();
+  const allWeeks = getAllWeekKeys();
+  const weekParam = searchParams.get("week");
+  const candidateWeek = weekParam
+    ? (`week-${weekParam}` as GalleryWeekKey)
+    : null;
+  const activeWeek: GalleryWeekKey =
+    candidateWeek && allWeeks.includes(candidateWeek)
+      ? candidateWeek
+      : "week-1";
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
-  const allWeeks = getAllWeekKeys();
   const photosForWeek = (key: GalleryWeekKey): LightboxPhoto[] => {
     const weekNumber = Number(key.replace("week-", ""));
     return getWeekPhotos(key).map((photo) => ({
@@ -50,7 +61,11 @@ export function GalleryClient() {
       value={activeWeek}
       onValueChange={(value) => {
         if (value) {
-          setActiveWeek(value);
+          const weekNum = value.replace("week-", "");
+          updateSearchParams((params) => {
+            if (weekNum === "1") params.delete("week");
+            else params.set("week", weekNum);
+          });
           setLightboxIndex(0);
         }
       }}

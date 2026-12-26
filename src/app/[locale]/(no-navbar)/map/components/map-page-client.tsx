@@ -228,9 +228,15 @@ export function MapPageClient({
             <TourismPanel
               filteredTourism={filteredTourism}
               totalCount={tourismItems.length}
+              activeCategories={activeCategories}
               hasActiveFilters={hasActiveFilters}
               selectedId={selectedId}
               onSelect={selectAndExpand}
+              onRemoveCategory={(category) =>
+                setActiveCategories(
+                  activeCategories.filter((c) => c !== category),
+                )
+              }
               onResetFilters={resetFilters}
             />
           ) : (

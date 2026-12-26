@@ -322,6 +322,7 @@ export type ScoredLocation = {
   locationId: string;
   score: number;
   rank: number;
+  matchedTraits: Dimension[];
 };
 
 export type ResolvedArchetype = {
@@ -388,10 +389,21 @@ export function rankLocations(
   const scored = Object.entries(locationScores)
     .flatMap(([locationId, scores]) => {
       let score = 0;
+      const contributions: { dim: Dimension; value: number }[] = [];
       for (const dim of dimensions) {
-        score += (scores[dim] ?? 0) * totals[dim];
+        const value = (scores[dim] ?? 0) * totals[dim];
+        score += value;
+        if (value > 0) contributions.push({ dim, value });
       }
-      return score > 0 ? [{ locationId, score }] : [];
+      if (score <= 0) return [];
+      contributions.sort((a, b) => b.value - a.value);
+      return [
+        {
+          locationId,
+          score,
+          matchedTraits: contributions.slice(0, 2).map((c) => c.dim),
+        },
+      ];
     })
     .sort((a, b) => b.score - a.score);
 
@@ -399,5 +411,6 @@ export function rankLocations(
     locationId: s.locationId,
     score: s.score,
     rank: i + 1,
+    matchedTraits: s.matchedTraits,
   }));
 }
