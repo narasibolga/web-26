@@ -2,20 +2,15 @@ import { cn } from "cn";
 import type { ComponentPropsWithoutRef } from "react";
 
 type MarqueeProps = ComponentPropsWithoutRef<"div"> & {
-  className?: string;
-  reverse?: boolean;
   pauseOnHover?: boolean;
   children: React.ReactNode;
-  vertical?: boolean;
   repeat?: number;
 };
 
 function Marquee({
   className,
-  reverse = false,
   pauseOnHover = false,
   children,
-  vertical = false,
   repeat = 4,
   ...props
 }: MarqueeProps) {
@@ -23,32 +18,21 @@ function Marquee({
     <div
       {...props}
       className={cn(
-        "group flex gap-(--gap) overflow-hidden p-2 [--duration:40s] [--gap:1rem]",
-        {
-          "flex-row": !vertical,
-          "flex-col": vertical,
-        },
+        "group flex flex-row gap-(--gap) overflow-hidden p-2 [--duration:40s] [--gap:1rem]",
         className,
       )}
     >
-      {Array(repeat)
-        .fill(0)
-        .map((_, i) => (
-          <div
-            key={i}
-            className={cn(
-              "flex shrink-0 justify-around gap-(--gap) motion-reduce:[animation:none]",
-              {
-                "animate-marquee flex-row": !vertical,
-                "animate-marquee-vertical flex-col": vertical,
-                "group-hover:[animation-play-state:paused]": pauseOnHover,
-                "[animation-direction:reverse]": reverse,
-              },
-            )}
-          >
-            {children}
-          </div>
-        ))}
+      {Array.from({ length: repeat }, (_, i) => (
+        <div
+          key={i}
+          className={cn(
+            "flex shrink-0 animate-marquee flex-row justify-around gap-(--gap) motion-reduce:[animation:none]",
+            pauseOnHover && "group-hover:[animation-play-state:paused]",
+          )}
+        >
+          {children}
+        </div>
+      ))}
     </div>
   );
 }

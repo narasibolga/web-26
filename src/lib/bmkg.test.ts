@@ -76,6 +76,17 @@ describe("toEarthquake", () => {
     expect(q?.tsunamiPotential).toBe(true);
   });
 
+  it("does not flag 'Tidak berpotensi tsunami' as tsunami potential", () => {
+    const q = toEarthquake({
+      DateTime: "2026-01-01T00:00:00Z",
+      point: { coordinates: "1.5,98.5" },
+      Magnitude: "5.4",
+      Potensi: "Tidak berpotensi tsunami",
+    });
+    expect(q).not.toBeNull();
+    expect(q?.tsunamiPotential).toBe(false);
+  });
+
   it("preserves felt field when present", () => {
     const q = toEarthquake({
       DateTime: "2026-01-01T00:00:00Z",
@@ -114,12 +125,14 @@ describe("dedupeByDatetime", () => {
     tsunamiPotential: false,
   };
 
-  it("keeps first-seen on duplicate datetime", () => {
-    const a = { ...base, id: "a" };
-    const b = { ...base, id: "b" };
+  it("keeps first-seen on duplicate datetime and merges felt/tsunamiPotential", () => {
+    const a = { ...base, id: "a", tsunamiPotential: true };
+    const b = { ...base, id: "b", felt: "Sibolga" };
     const result = dedupeByDatetime([a, b]);
     expect(result).toHaveLength(1);
     expect(result[0].id).toBe("a");
+    expect(result[0].felt).toBe("Sibolga");
+    expect(result[0].tsunamiPotential).toBe(true);
   });
 
   it("preserves order for unique datetimes", () => {

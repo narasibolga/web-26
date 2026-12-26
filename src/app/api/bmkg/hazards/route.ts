@@ -9,65 +9,51 @@ import {
 
 export const revalidate = 300;
 
-const FEEDS = {
-  recent: "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.xml",
-  felt: "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.xml",
-} as const;
+const FETCH_TIMEOUT_MS = 8000;
+
+const FEEDS = [
+  "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.xml",
+  "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.xml",
+] as const;
 
 const parser = new XMLParser({
   ignoreAttributes: false,
   parseTagValue: true,
+  isArray: (name) => name === "gempa",
 });
 
+async function fetchFeed(url: string): Promise<RawGempa[]> {
+  const res = await fetch(url, {
+    next: { revalidate },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const xml = await res.text();
+  const parsed = parser.parse(xml) as { Infogempa?: { gempa?: RawGempa[] } };
+  return parsed.Infogempa?.gempa ?? [];
+}
+
 export async function GET() {
-  try {
-    const [recentRes, feltRes] = await Promise.all([
-      fetch(FEEDS.recent, { next: { revalidate } }),
-      fetch(FEEDS.felt, { next: { revalidate } }),
-    ]);
+  const results = await Promise.allSettled(FEEDS.map(fetchFeed));
+  const fulfilled = results.filter(
+    (r): r is PromiseFulfilledResult<RawGempa[]> => r.status === "fulfilled",
+  );
 
-    if (!recentRes.ok || !feltRes.ok) {
-      return Response.json(
-        {
-          error: "upstream_unavailable",
-          recent: recentRes.status,
-          felt: feltRes.status,
-        },
-        { status: 502 },
-      );
-    }
-
-    const [recentXml, feltXml] = await Promise.all([
-      recentRes.text(),
-      feltRes.text(),
-    ]);
-
-    const recentParsed = parser.parse(recentXml) as {
-      Infogempa?: { gempa?: RawGempa[] };
-    };
-    const feltParsed = parser.parse(feltXml) as {
-      Infogempa?: { gempa?: RawGempa[] };
-    };
-
-    const recentRaw = recentParsed.Infogempa?.gempa ?? [];
-    const feltRaw = feltParsed.Infogempa?.gempa ?? [];
-    const raw = [...recentRaw, ...feltRaw];
-
-    const events = dedupeByDatetime(
-      raw
-        .flatMap((g) => {
-          const e = toEarthquake(g);
-          return e && withinBounds(e.lat, e.lng) ? [e] : [];
-        })
-        .sort((a, b) => b.datetime.localeCompare(a.datetime)),
-    );
-
-    return Response.json({ earthquakes: events });
-  } catch (error) {
+  if (fulfilled.length === 0) {
     console.error(
-      "bmkg/hazards: fetch/parse failed",
-      error instanceof Error ? error.message : error,
+      "bmkg/hazards: all feeds failed",
+      results.map((r) => (r.status === "rejected" ? String(r.reason) : "ok")),
     );
-    return Response.json({ error: "fetch_failed" }, { status: 502 });
+    return Response.json({ error: "upstream_unavailable" }, { status: 502 });
   }
+
+  const raw = fulfilled.flatMap((r) => r.value);
+  const events = dedupeByDatetime(
+    raw.flatMap((g) => {
+      const e = toEarthquake(g);
+      return e && withinBounds(e.lat, e.lng) ? [e] : [];
+    }),
+  ).sort((a, b) => Date.parse(b.datetime) - Date.parse(a.datetime));
+
+  return Response.json({ earthquakes: events });
 }

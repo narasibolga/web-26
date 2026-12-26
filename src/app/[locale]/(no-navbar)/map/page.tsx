@@ -42,7 +42,7 @@ export default async function MapPage({ params }: Props) {
     ? {
         "@context": "https://schema.org",
         "@type": "Place",
-        name: primary.name[verified] ?? primary.name.en,
+        name: primary.name,
         geo: {
           "@type": "GeoCoordinates",
           latitude: primary.lat,

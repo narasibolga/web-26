@@ -70,21 +70,6 @@ function TabsTrigger({
   );
 }
 
-function TabsIndicator({
-  className,
-  ...props
-}: React.ComponentProps<typeof TabsPrimitive.TabsIndicator>) {
-  return (
-    <TabsPrimitive.TabsIndicator
-      className={cn(
-        "pointer-events-none absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) transition-[top,left,width,height] duration-200 ease-out motion-reduce:transition-none",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
 function TabsContent({
   className,
   ...props
@@ -97,11 +82,4 @@ function TabsContent({
   );
 }
 
-export {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsIndicator,
-  TabsContent,
-  tabsListVariants,
-};
+export { Tabs, TabsList, TabsTrigger, TabsContent };

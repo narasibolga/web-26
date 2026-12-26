@@ -31,14 +31,12 @@ export function PathfinderLocationCard({ result }: { result: ScoredLocation }) {
         ) : (
           <LocationImagePlaceholder
             category={location.category}
-            name={location.name[locale]}
+            name={location.name}
             className="h-full w-full"
           />
         )}
       </div>
-      <h3 className="font-serif text-2xl leading-tight">
-        {location.name[locale]}
-      </h3>
+      <h3 className="font-serif text-2xl leading-tight">{location.name}</h3>
       <p className="line-clamp-2 text-foreground/70">
         {location.description[locale]}
       </p>

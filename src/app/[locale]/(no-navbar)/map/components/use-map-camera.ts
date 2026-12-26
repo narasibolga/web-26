@@ -145,9 +145,12 @@ export function useMapCamera({
 
   // Runs when the basemap loads: flies to the selection, or frames all items.
   function onLoaded() {
-    framedMode.current = mode;
-    if (selected) focusOn(selected);
-    else frameItems(ENTRANCE_DURATION);
+    if (selected) {
+      framedMode.current = mode;
+      focusOn(selected);
+    } else {
+      frameItems(ENTRANCE_DURATION);
+    }
   }
 
   const onSelectedChange = useEffectEvent(() => {

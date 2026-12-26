@@ -3,17 +3,13 @@
 import { ArrowLeft01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "cn";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import type { QuizQuestion } from "@/lib/pathfinder";
 
 /** Why the current question is on its way out, if it is. */
 export type Leaving = "pick" | "back" | null;
-
-// How long each kind of exit takes: a pick shows its tick for 250ms first,
-// then the text fades for 150ms. Matches the classes in `textFade`.
-export const LEAVE_MS = { pick: 400, back: 150 } as const;
 
 function textFade(leaving: Leaving) {
   return cn(
@@ -45,7 +41,6 @@ export function QuizScreen({
   onPrevious,
 }: QuizScreenProps) {
   const t = useTranslations("pathfinder");
-  const locale = useLocale();
   const leavingQuiz =
     (leaving === "pick" && questionNumber === total) ||
     (leaving === "back" && questionNumber === 1);
@@ -87,7 +82,7 @@ export function QuizScreen({
               tabIndex={-1}
               className="text-[2rem] leading-[1.1] font-medium tracking-tight text-balance outline-none md:text-5xl"
             >
-              {question.prompt[locale]}
+              {t(`questions.${question.id}.prompt`)}
             </h1>
           </div>
 
@@ -108,7 +103,7 @@ export function QuizScreen({
                     )}
                   >
                     <span className={textFade(leaving)}>
-                      {answer.label[locale]}
+                      {t(`questions.${question.id}.answers.${answer.id}`)}
                     </span>
                     <HugeiconsIcon
                       icon={Tick02Icon}

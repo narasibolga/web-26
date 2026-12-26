@@ -30,10 +30,8 @@ export async function HeroSection() {
           {t("hero.heading")}
         </h1>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium uppercase">
-          {facts.map((fact, _index) => (
-            <div key={fact} className="flex items-center gap-5">
-              {fact}
-            </div>
+          {facts.map((fact) => (
+            <span key={fact}>{fact}</span>
           ))}
         </div>
       </div>

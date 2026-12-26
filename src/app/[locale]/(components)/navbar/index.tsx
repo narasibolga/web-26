@@ -22,16 +22,7 @@ import {
 } from "@/components/ui/segmented-control";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
-
-const menuLinks = [
-  { key: "home", href: "/" },
-  { key: "map", href: "/map" },
-  { key: "atlas", href: "/atlas" },
-  { key: "history", href: "/history" },
-  { key: "programs", href: "/programs" },
-  { key: "gallery", href: "/gallery" },
-  { key: "tourism", href: "/tourism" },
-] as const;
+import { COPYRIGHT, NAV_LINKS } from "@/lib/site";
 
 export const Navbar = () => {
   const { scrollY } = useScroll();
@@ -50,7 +41,10 @@ export const Navbar = () => {
 
   function switchLocale(nextLocale: Locale) {
     if (nextLocale === locale) return;
-    router.replace(pathname, { locale: nextLocale });
+    const search = window.location.search;
+    router.replace(search ? `${pathname}${search}` : pathname, {
+      locale: nextLocale,
+    });
   }
 
   return (
@@ -145,7 +139,9 @@ export const Navbar = () => {
             }
           >
             <MenuIcon isOpen />
-            <span className="max-sm:hidden">{t("menu")}</span>
+            <span aria-hidden="true" className="max-sm:hidden">
+              {t("menu")}
+            </span>
           </DialogClose>
         </div>
 
@@ -173,7 +169,7 @@ export const Navbar = () => {
           aria-label={t("menu")}
           className="group mt-10 flex max-w-lg flex-wrap items-center justify-center gap-x-8 gap-y-4"
         >
-          {menuLinks.map((link) => (
+          {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -198,7 +194,7 @@ export const Navbar = () => {
         <Container className="hidden gap-4 py-0 md:mt-auto md:flex md:w-full md:flex-col md:items-center">
           <div className="flex flex-col items-center gap-2">
             <span className="text-xs tracking-[0.2em] text-background/70 uppercase">
-              © 2026 KKN PPM UGM NaraSibolga
+              {COPYRIGHT}
             </span>
 
             <p className="font-serif text-xl font-extralight text-background/70 italic">

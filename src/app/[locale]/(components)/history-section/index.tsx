@@ -5,11 +5,13 @@ import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 
+import { SectionHeading } from "../_primitives/section-heading";
+
 export async function HistorySection() {
   const t = await getTranslations("history-section");
 
   return (
-    <Container className="relative min-h-[50vh] items-center justify-center overflow-hidden">
+    <section className="relative overflow-hidden">
       <Image
         src="/images/sibolga-bay-1880-1910.jpg"
         alt={t("imageAlt")}
@@ -19,10 +21,10 @@ export async function HistorySection() {
       />
       <div className="absolute inset-0 bg-black/35" />
 
-      <div className="z-10 flex flex-col items-center px-4 text-center text-white">
-        <h2 className="max-w-xl font-serif text-5xl tracking-tighter">
+      <Container className="relative z-10 min-h-[50vh] items-center justify-center text-center text-white">
+        <SectionHeading className="max-w-xl text-white">
           {t("heading")}
-        </h2>
+        </SectionHeading>
 
         <Button
           variant="secondary"
@@ -31,7 +33,7 @@ export async function HistorySection() {
         >
           {t("button")}
         </Button>
-      </div>
-    </Container>
+      </Container>
+    </section>
   );
 }

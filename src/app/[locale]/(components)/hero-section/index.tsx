@@ -18,6 +18,7 @@ export async function Hero() {
             muted
             loop
             playsInline
+            poster="/images/cover.webp"
             preload="metadata"
             className="pointer-events-none h-full w-full object-cover select-none"
           >

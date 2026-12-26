@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
+import { DetailRow } from "./detail-row";
 
 type Transport = {
   name: string;
@@ -34,19 +35,22 @@ export async function GettingAroundSection() {
             className="flex min-h-80 flex-col bg-background p-7"
           >
             <HugeiconsIcon
-              icon={transportIcons[index]}
+              icon={transportIcons[index] ?? Car01Icon}
               className="mb-10 size-9"
               strokeWidth={1.2}
+              aria-hidden="true"
             />
             <h3 className="font-serif text-3xl">{item.name}</h3>
             <dl className="mt-6 flex flex-col gap-4 text-sm">
-              <TransportDetail
+              <DetailRow
                 label={t("transport.coverage")}
                 value={item.coverage}
+                labelClassName="text-muted-foreground"
               />
-              <TransportDetail
+              <DetailRow
                 label={t("transport.payment")}
                 value={item.payment}
+                labelClassName="text-muted-foreground"
               />
             </dl>
             <p className="mt-auto border-t border-border pt-5 text-sm leading-6 text-foreground/60">
@@ -56,14 +60,5 @@ export async function GettingAroundSection() {
         ))}
       </div>
     </Section>
-  );
-}
-
-function TransportDetail({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="text-xs text-muted-foreground uppercase">{label}</dt>
-      <dd className="mt-1 font-heading leading-6">{value}</dd>
-    </div>
   );
 }

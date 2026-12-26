@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { PageHero } from "@/app/[locale]/(components)/_primitives/page-hero";
 import type { Locale } from "@/i18n/routing";
 import { buildLocalePageMetadata, localeStaticParams } from "@/lib/metadata";
 
-import { AtlasContent } from "./(components)/atlas-content";
+import { AtlasArticle } from "./(components)/atlas-content/atlas-article";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -25,10 +26,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AtlasPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "atlas" });
 
   return (
     <main>
-      <AtlasContent />
+      <PageHero
+        imageSrc="/images/cover.webp"
+        imageAlt={t("hero.imageAlt")}
+        heading={t("hero.heading")}
+        scrimClassName="from-black/75 via-black/25 to-black/45"
+      />
+      <AtlasArticle />
     </main>
   );
 }

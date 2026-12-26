@@ -1,10 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
+import { ArticleIntroSection } from "@/app/[locale]/(components)/_primitives/article-intro-section";
+import { SectionHeading } from "@/app/[locale]/(components)/_primitives/section-heading";
 import { Container } from "@/components/layout/container";
-
-import { ArticleIntroSection } from "../../../../../(components)/_primitives/article-intro-section";
-import { SectionHeading } from "../../../../../(components)/_primitives/section-heading";
 
 const eras = [
   {

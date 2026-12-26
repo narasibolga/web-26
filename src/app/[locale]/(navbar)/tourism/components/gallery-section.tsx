@@ -1,15 +1,27 @@
 import { getTranslations } from "next-intl/server";
+import Image from "next/image";
 
-import { Section } from "../../../(components)/_primitives/section";
-import { SectionHeading } from "../../../(components)/_primitives/section-heading";
+import { CardCarousel } from "@/app/[locale]/(components)/_primitives/card-carousel";
+import { Section } from "@/app/[locale]/(components)/_primitives/section";
+import { SectionHeading } from "@/app/[locale]/(components)/_primitives/section-heading";
+
 import { galleryImages } from "../tourism-images";
-import { GalleryCarousel } from "./gallery-carousel";
 
 export async function GallerySection() {
   const t = await getTranslations("tourism");
-  const images = galleryImages.map(({ src, altKey }) => ({
-    src,
-    alt: t(`gallery.images.${altKey}`),
+  const slides = galleryImages.map(({ src, altKey }) => ({
+    key: src,
+    content: (
+      <article className="relative aspect-3/2 overflow-hidden rounded-2xl">
+        <Image
+          src={src}
+          alt={t(`gallery.images.${altKey}`)}
+          fill
+          sizes="(max-width: 640px) 85vw, (max-width: 768px) 50vw, (max-width: 1024px) 45vw, 28vw"
+          className="object-cover"
+        />
+      </article>
+    ),
   }));
 
   return (
@@ -17,7 +29,11 @@ export async function GallerySection() {
       <SectionHeading className="max-w-2xl text-balance">
         {t("gallery.heading")}
       </SectionHeading>
-      <GalleryCarousel images={images} />
+      <CardCarousel
+        items={slides}
+        className="mt-8 w-full"
+        controlButtonClassName="bg-transparent hover:bg-foreground/10"
+      />
     </Section>
   );
 }

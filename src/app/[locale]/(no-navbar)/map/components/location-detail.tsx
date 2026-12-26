@@ -47,20 +47,17 @@ const ACTION_TILE =
 
 export function LocationDetail({ item, onBack }: LocationDetailProps) {
   const t = useTranslations("map");
-  const locale = useLocale();
   const { share, copied } = useShare();
   const destination = `${item.lat},${item.lng}`;
+  const isHazard = item.mode === "hazard";
 
-  const heading =
-    item.mode === "hazard" ? quakeMagnitude(item.quake) : item.label[locale];
-
-  const tag =
-    item.mode === "tourism"
-      ? t(`kategori.${item.category}`)
-      : t(`severity.${item.severity}`);
+  const heading = isHazard ? quakeMagnitude(item.quake) : item.label;
+  const tag = isHazard
+    ? t(`severity.${item.severity}`)
+    : t(`kategori.${item.category}`);
 
   return (
-    <div className="flex h-full min-w-0 flex-col bg-background text-foreground">
+    <div className="flex min-w-0 flex-col bg-background text-foreground">
       <div className="shrink-0 px-4 pt-1 pb-3">
         <Button variant="link" size="none" className="w-fit" onClick={onBack}>
           <HugeiconsIcon icon={ArrowLeft01Icon} size={16} />
@@ -68,8 +65,8 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
         </Button>
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pb-6">
-        {item.mode === "tourism" && <DetailMedia item={item} />}
+      <div className="flex min-w-0 flex-col gap-4 px-4 pb-6">
+        {!isHazard && <DetailMedia item={item} />}
 
         <header className="flex flex-col gap-2">
           <h2 className="font-serif text-3xl leading-tight wrap-break-word text-foreground tabular-nums">
@@ -79,27 +76,21 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
         </header>
 
         <div className="grid grid-cols-2 gap-2">
-          {item.mode === "hazard" ? (
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${destination}`}
-              target="_blank"
-              rel="noreferrer"
-              className={cn(buttonVariants({ size: "none" }), ACTION_TILE)}
-            >
-              <HugeiconsIcon icon={ExternalLinkIcon} />
-              {t("viewInGoogleMaps")}
-            </a>
-          ) : (
-            <a
-              href={`https://www.google.com/maps/dir/?api=1&destination=${destination}`}
-              target="_blank"
-              rel="noreferrer"
-              className={cn(buttonVariants({ size: "none" }), ACTION_TILE)}
-            >
-              <HugeiconsIcon icon={Navigation03Icon} />
-              {t("directions")}
-            </a>
-          )}
+          <a
+            href={
+              isHazard
+                ? `https://www.google.com/maps/search/?api=1&query=${destination}`
+                : `https://www.google.com/maps/dir/?api=1&destination=${destination}`
+            }
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ size: "none" }), ACTION_TILE)}
+          >
+            <HugeiconsIcon
+              icon={isHazard ? ExternalLinkIcon : Navigation03Icon}
+            />
+            {t(isHazard ? "viewInGoogleMaps" : "directions")}
+          </a>
           <Button
             variant="ghost"
             size="none"
@@ -114,7 +105,7 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
           </Button>
         </div>
 
-        {item.mode === "hazard" ? (
+        {isHazard ? (
           <HazardDetailBody quake={item.quake} />
         ) : (
           <TourismDetailBody item={item} />
@@ -126,18 +117,17 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
 
 function DetailMedia({ item }: { item: TourismItem }) {
   const t = useTranslations("map");
-  const locale = useLocale();
   if (item.images.length > 0) {
     return (
       <div className="shrink-0 overflow-hidden rounded-xl bg-muted">
-        <Carousel loop aria-label={item.label[locale]}>
+        <Carousel loop aria-label={item.label}>
           <CarouselContent className="me-0">
             {item.images.map((src, i) => (
               <CarouselItem key={src} className="pe-0">
                 <div className="relative aspect-4/3 w-full overflow-hidden">
                   <Image
                     src={src}
-                    alt={`${item.label[locale]}, photo ${i + 1}`}
+                    alt={t("photoAlt", { name: item.label, index: i + 1 })}
                     fill
                     sizes="(max-width: 1024px) 100vw, 340px"
                     className="object-cover"
@@ -177,7 +167,7 @@ function DetailMedia({ item }: { item: TourismItem }) {
   return (
     <LocationImagePlaceholder
       category={item.category}
-      name={item.label[locale]}
+      name={item.label}
       className="aspect-4/3 w-full shrink-0 overflow-hidden rounded-xl"
     />
   );
@@ -276,16 +266,16 @@ const visitInfoKeys = [
 
 function VisitInfoSection({ visitInfo }: { visitInfo: VisitInformation }) {
   const t = useTranslations("map");
+  const locale = useLocale();
   return (
     <DetailSection title={t("detail.plan")}>
       <dl className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
-        {visitInfoKeys.map((key) => (
-          <LocalizedRow
-            key={key}
-            label={t(`detail.${key}`)}
-            value={visitInfo[key]}
-          />
-        ))}
+        {visitInfoKeys.map((key) => {
+          const value = visitInfo[key];
+          return value ? (
+            <Row key={key} label={t(`detail.${key}`)} value={value[locale]} />
+          ) : null;
+        })}
         {visitInfo.contact && (
           <Row label={t("detail.contact")} value={visitInfo.contact} />
         )}
@@ -328,18 +318,6 @@ function ChipList({ title, items }: { title: string; items: LocalizedText[] }) {
       </ul>
     </DetailSection>
   );
-}
-
-function LocalizedRow({
-  label,
-  value,
-}: {
-  label: string;
-  value?: LocalizedText;
-}) {
-  const locale = useLocale();
-  if (!value) return null;
-  return <Row label={label} value={value[locale]} />;
 }
 
 function Row({ label, value }: { label: string; value: string }) {

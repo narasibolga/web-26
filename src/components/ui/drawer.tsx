@@ -45,10 +45,12 @@ function Drawer({
   swipeDirection?: SwipeDirection;
 }) {
   const hasSnapPoints = snapPoints != null && snapPoints.length > 0;
-  const contextValue = React.useMemo(
-    () => ({ hasSnapPoints, modal, showSwipeHandle, swipeDirection }),
-    [hasSnapPoints, modal, showSwipeHandle, swipeDirection],
-  );
+  const contextValue = {
+    hasSnapPoints,
+    modal,
+    showSwipeHandle,
+    swipeDirection,
+  };
 
   return (
     <DrawerContext.Provider value={contextValue}>
@@ -60,18 +62,6 @@ function Drawer({
       />
     </DrawerContext.Provider>
   );
-}
-
-function DrawerTrigger({
-  ...props
-}: React.ComponentProps<typeof DrawerPrimitive.DrawerTrigger>) {
-  return <DrawerPrimitive.DrawerTrigger {...props} />;
-}
-
-function DrawerClose({
-  ...props
-}: React.ComponentProps<typeof DrawerPrimitive.DrawerClose>) {
-  return <DrawerPrimitive.DrawerClose {...props} />;
 }
 
 function DrawerOverlay({
@@ -163,53 +153,4 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="drawer-footer"
-      className={cn("mt-auto flex shrink-0 flex-col gap-2 p-4 pt-0", className)}
-      {...props}
-    />
-  );
-}
-
-function DrawerTitle({
-  className,
-  ...props
-}: React.ComponentProps<typeof DrawerPrimitive.DrawerTitle>) {
-  return (
-    <DrawerPrimitive.DrawerTitle
-      className={cn(
-        "font-heading text-base font-medium text-foreground",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function DrawerDescription({
-  className,
-  ...props
-}: React.ComponentProps<typeof DrawerPrimitive.DrawerDescription>) {
-  return (
-    <DrawerPrimitive.DrawerDescription
-      className={cn("text-sm text-balance text-muted-foreground", className)}
-      {...props}
-    />
-  );
-}
-
-export {
-  type SnapPoint,
-  Drawer,
-  DrawerOverlay,
-  DrawerSwipeHandle,
-  DrawerTrigger,
-  DrawerClose,
-  DrawerContent,
-  DrawerHeader,
-  DrawerFooter,
-  DrawerTitle,
-  DrawerDescription,
-};
+export { type SnapPoint, Drawer, DrawerContent, DrawerHeader };

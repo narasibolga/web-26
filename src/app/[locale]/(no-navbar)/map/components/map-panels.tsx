@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/empty";
 import { Spinner } from "@/components/ui/spinner";
 
-import type { HazardItem, TourismItem } from "../lib/hazard";
+import type { HazardItem, MapItem, TourismItem } from "../lib/hazard";
 import { LocationCard, LocationCardSkeleton } from "./location-card";
 
 type PanelEmptyProps = {
@@ -44,18 +44,41 @@ function PanelEmpty({ icon, title, description, action }: PanelEmptyProps) {
   );
 }
 
+function ItemList({
+  items,
+  selectedId,
+  onSelect,
+}: {
+  items: MapItem[];
+  selectedId: string | null;
+  onSelect: (id: string | null) => void;
+}) {
+  return (
+    <div className="flex flex-col px-2 pb-2">
+      {items.map((item) => (
+        <LocationCard
+          key={item.id}
+          item={item}
+          selected={item.id === selectedId}
+          onSelect={onSelect}
+        />
+      ))}
+    </div>
+  );
+}
+
 type TourismPanelProps = {
   filteredTourism: TourismItem[];
   selectedId: string | null;
   onSelect: (id: string | null) => void;
-  onResetCategories: () => void;
+  onResetFilters: () => void;
 };
 
 export function TourismPanel({
   filteredTourism,
   selectedId,
   onSelect,
-  onResetCategories,
+  onResetFilters,
 }: TourismPanelProps) {
   const t = useTranslations("map");
 
@@ -69,7 +92,7 @@ export function TourismPanel({
           <Button
             variant="outline-foreground"
             size="sm"
-            onClick={onResetCategories}
+            onClick={onResetFilters}
           >
             {t("resetFilter")}
           </Button>
@@ -79,16 +102,11 @@ export function TourismPanel({
   }
 
   return (
-    <div className="flex flex-col px-2 pb-2">
-      {filteredTourism.map((item) => (
-        <LocationCard
-          key={item.id}
-          item={item}
-          selected={item.id === selectedId}
-          onSelect={onSelect}
-        />
-      ))}
-    </div>
+    <ItemList
+      items={filteredTourism}
+      selectedId={selectedId}
+      onSelect={onSelect}
+    />
   );
 }
 
@@ -161,15 +179,6 @@ export function HazardPanel({
   }
 
   return (
-    <div className="flex flex-col px-2 pb-2">
-      {hazardItems.map((item) => (
-        <LocationCard
-          key={item.id}
-          item={item}
-          selected={item.id === selectedId}
-          onSelect={onSelect}
-        />
-      ))}
-    </div>
+    <ItemList items={hazardItems} selectedId={selectedId} onSelect={onSelect} />
   );
 }

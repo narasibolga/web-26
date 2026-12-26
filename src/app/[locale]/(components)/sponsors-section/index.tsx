@@ -6,18 +6,13 @@ import { Marquee } from "@/components/ui/marquee";
 
 import { SectionHeading } from "../_primitives/section-heading";
 
-const sponsorImages = [
+const sponsors = [
   { src: "/images/sponsors/gik.webp", alt: "GIK" },
   { src: "/images/sponsors/pacific-paint.webp", alt: "Pacific Paint" },
   { src: "/images/sponsors/pepsodent.webp", alt: "Pepsodent" },
   { src: "/images/sponsors/pertamina.webp", alt: "Pertamina" },
   { src: "/images/sponsors/rexona.webp", alt: "Rexona" },
 ];
-
-const sponsors = sponsorImages.map((sponsor, i) => ({
-  id: `sponsor-${i + 1}`,
-  ...sponsor,
-}));
 
 export async function SponsorsSection() {
   const t = await getTranslations("sponsors-section");
@@ -42,7 +37,7 @@ export async function SponsorsSection() {
           <Marquee pauseOnHover className="[--duration:30s] [--gap:1rem]">
             {sponsors.map((sponsor) => (
               <div
-                key={sponsor.id}
+                key={sponsor.src}
                 className="relative flex h-40 w-72 shrink-0 items-center justify-center border border-border bg-white px-8 md:h-48 md:w-80"
               >
                 <Image

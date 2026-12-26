@@ -3,7 +3,7 @@ import { hasLocale } from "next-intl";
 
 import { type Locale, routing } from "@/i18n/routing";
 
-import { OG_LOCALE_MAP, SITE_URL } from "./site";
+import { OG_LOCALE_MAP, SITE_NAME, SITE_URL } from "./site";
 
 const SOCIAL_IMAGE = {
   url: `${SITE_URL}/opengraph-image.png`,
@@ -38,14 +38,17 @@ export function buildLocalePageMetadata({
     description,
     alternates: {
       canonical: url,
-      languages: Object.fromEntries(
-        routing.locales.map((l) => [l, `${SITE_URL}/${l}${path}`]),
-      ),
+      languages: {
+        ...Object.fromEntries(
+          routing.locales.map((l) => [l, `${SITE_URL}/${l}${path}`]),
+        ),
+        "x-default": `${SITE_URL}/${routing.defaultLocale}${path}`,
+      },
     },
     openGraph: {
       type: "website",
       url,
-      siteName: title,
+      siteName: SITE_NAME,
       title,
       description,
       locale: OG_LOCALE_MAP[locale] ?? locale,

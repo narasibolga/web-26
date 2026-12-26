@@ -8,7 +8,7 @@ import Image from "next/image";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatLocaleDate } from "@/lib/datetime";
 
-import { itemColor, itemIcon, type MapItem, quakeTitle } from "../lib/hazard";
+import { itemColor, itemIcon, type MapItem } from "../lib/hazard";
 
 type LocationCardProps = {
   item: MapItem;
@@ -22,16 +22,12 @@ export function LocationCard({ item, selected, onSelect }: LocationCardProps) {
   const color = itemColor(item);
   const icon = itemIcon(item);
   const photo = item.mode === "tourism" ? item.images[0] : undefined;
-  const label =
-    item.mode === "hazard"
-      ? quakeTitle(item.quake, item.quake.region)
-      : item.label[locale];
 
   return (
     <button
       type="button"
       aria-pressed={selected}
-      aria-label={item.label[locale]}
+      aria-label={item.label}
       onClick={() => onSelect(item.id)}
       className={cn(
         "group relative w-full rounded-xl p-2 text-left transition-colors outline-none after:absolute after:right-2 after:bottom-0 after:left-[76px] after:h-px after:bg-foreground/[0.07] last:after:hidden focus-visible:ring-2 focus-visible:ring-primary",
@@ -65,7 +61,7 @@ export function LocationCard({ item, selected, onSelect }: LocationCardProps) {
               item.mode === "hazard" ? "line-clamp-1" : "line-clamp-2",
             )}
           >
-            {label}
+            {item.label}
           </span>
           {item.mode === "hazard" ? (
             <span className="flex items-center gap-1.5 font-sans text-xs text-muted-foreground uppercase">

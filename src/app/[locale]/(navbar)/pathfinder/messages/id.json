@@ -58,5 +58,97 @@
       "name": "Sang Penyusur",
       "blurb": "Kamu membiarkan arus membawamu ke tempat yang jauh dan tenang, tempat terumbu masih hidup dan pulau tidak menuntut apa pun darimu."
     }
+  },
+  "questions": {
+    "q1-vibes": {
+      "prompt": "Liburan seperti apa yang kamu cari?",
+      "answers": {
+        "sunyi-alami": "Tenang dan alami",
+        "laut-pantai": "Laut dan pantai",
+        "sejarah-budaya": "Sejarah dan budaya",
+        "petualangan": "Petualangan dan trekking"
+      }
+    },
+    "q2-jarak": {
+      "prompt": "Seberapa jauh kamu mau pergi dari pusat Kota Sibolga?",
+      "answers": {
+        "deket": "Dekat, maksimal 5 km",
+        "not-that-far": "10–30 menit perjalanan",
+        "lumayan-jauh": "30–60 menit perjalanan",
+        "jauh-kapal": "Lebih dari 1 jam naik perahu"
+      }
+    },
+    "q3-aktivitas": {
+      "prompt": "Apa yang paling kamu sukai saat liburan?",
+      "answers": {
+        "foto-konten": "Membuat foto dan video",
+        "snorkeling": "Berenang dan snorkeling",
+        "trekking": "Trekking dan mendaki",
+        "santai-aja": "Bersantai"
+      }
+    },
+    "q4-keramaian": {
+      "prompt": "Tempat seperti apa yang kamu suka?",
+      "answers": {
+        "ramai-meriah": "Ramai dan meriah",
+        "sepi-hidden-gem": "Tenang dan tersembunyi",
+        "seru-rame": "Seru untuk rombongan",
+        "solo-berdua": "Cocok untuk 1–2 orang"
+      }
+    },
+    "q5-prioritas": {
+      "prompt": "Apa prioritasmu saat memilih destinasi?",
+      "answers": {
+        "gratis-murah": "Gratis atau terjangkau",
+        "air-terjun-sungai": "Air terjun atau sungai",
+        "view-laut-pulau": "Pemandangan laut dan pulau",
+        "nilai-sejarah": "Sejarah dan keunikan"
+      }
+    },
+    "q6-fisik": {
+      "prompt": "Seberapa aktif liburan yang kamu mau?",
+      "answers": {
+        "santai-gamau-capek": "Santai saja",
+        "jalan-kaki-ringan": "Jalan kaki ringan",
+        "naik-turun-bukit": "Naik-turun bukit",
+        "basah-basahan": "Bermain air"
+      }
+    },
+    "q7-timing": {
+      "prompt": "Kapan kamu biasanya berwisata?",
+      "answers": {
+        "pagi-siang": "Pagi sampai siang",
+        "sore-senja": "Sore sampai senja",
+        "full-weekend": "Akhir pekan penuh",
+        "fleksibel": "Kapan saja"
+      }
+    },
+    "q8-teman": {
+      "prompt": "Biasanya kamu liburan sama siapa?",
+      "answers": {
+        "sendiri": "Sendiri",
+        "berdua": "Pasangan atau sahabat",
+        "grup-kecil": "Kelompok kecil, 3–5 orang",
+        "keluarga": "Keluarga"
+      }
+    },
+    "q9-alam": {
+      "prompt": "Alam seperti apa yang paling kamu suka?",
+      "answers": {
+        "laut-karang": "Laut biru dan terumbu karang",
+        "hutan-rindang": "Hutan yang rindang",
+        "bukit-panorama": "Pemandangan dari bukit",
+        "air-terjun-aliran": "Air terjun dan sungai"
+      }
+    },
+    "q10-momen": {
+      "prompt": "Apa yang paling berkesan setelah liburan?",
+      "answers": {
+        "foto-video": "Foto dan video yang bagus",
+        "damai-lepas": "Pikiran tenang dan segar",
+        "adrenalin-proud": "Berhasil menaklukkan tantangan",
+        "bareng-orang-tersayang": "Waktu bersama orang tersayang"
+      }
+    }
   }
 }

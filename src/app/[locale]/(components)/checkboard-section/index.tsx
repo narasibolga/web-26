@@ -14,7 +14,7 @@ export async function CheckboardSection() {
       <div className="relative min-h-100">
         <Image
           src="/images/map/pulau-poncan/1.webp"
-          alt={t("imageAlt")}
+          alt={t("islandImageAlt")}
           fill
           className="object-cover"
           sizes="(max-width: 768px) 100vw, 50vw"
@@ -40,7 +40,7 @@ export async function CheckboardSection() {
       <div className="relative min-h-100">
         <Image
           src="/images/boats.webp"
-          alt={t("imageAlt")}
+          alt={t("boatsImageAlt")}
           fill
           className="object-cover"
           sizes="(max-width: 768px) 100vw, 50vw"

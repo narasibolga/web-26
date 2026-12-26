@@ -24,9 +24,11 @@ import {
   type GalleryWeekKey,
 } from "@/lib/gallery";
 
+export type LightboxPhoto = GalleryPhoto & { alt: string };
+
 type LightboxProps = {
   weekKey: GalleryWeekKey;
-  photos: GalleryPhoto[];
+  photos: LightboxPhoto[];
   open: boolean;
   /** Kept while closing, so the photo fades out with the backdrop. */
   index: number;
@@ -48,9 +50,11 @@ export function Lightbox({
   const currentPhoto = photos[index];
   const previousIndex = (index - 1 + photos.length) % photos.length;
   const nextIndex = (index + 1) % photos.length;
-  const neighbors = [photos[previousIndex], photos[nextIndex]].filter(
-    (photo) => photo !== undefined && photo !== currentPhoto,
-  );
+  const neighborIndices =
+    previousIndex === nextIndex ? [previousIndex] : [previousIndex, nextIndex];
+  const neighbors = neighborIndices
+    .map((i) => photos[i])
+    .filter((photo) => photo !== undefined && photo !== currentPhoto);
 
   const goPrev = () => onIndexChange(previousIndex);
   const goNext = () => onIndexChange(nextIndex);
@@ -87,7 +91,6 @@ export function Lightbox({
             <div
               onContextMenu={(e) => e.preventDefault()}
               className="relative h-full w-full max-w-5xl select-none"
-              style={{ aspectRatio: currentPhoto.aspect }}
             >
               <Image
                 key={currentPhoto.id}

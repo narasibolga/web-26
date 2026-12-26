@@ -1,8 +1,16 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /** Opens the device's share sheet, or copies the link where there is none. */
 export function useShare() {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    },
+    [],
+  );
 
   function share(data: ShareData & { url: string }) {
     if (typeof navigator.share === "function") {
@@ -10,10 +18,15 @@ export function useShare() {
       navigator.share(data).catch(() => {});
       return;
     }
-    void navigator.clipboard.writeText(data.url).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
+    if (!navigator.clipboard?.writeText) return;
+    navigator.clipboard
+      .writeText(data.url)
+      .then(() => {
+        setCopied(true);
+        if (timerRef.current) clearTimeout(timerRef.current);
+        timerRef.current = setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   }
 
   return { share, copied };

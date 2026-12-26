@@ -10,8 +10,6 @@ import {
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
 
-import type { Dimension } from "@/lib/pathfinder/types";
-
 export const BAY_CENTER = { lat: 1.7431, lng: 98.7833 };
 
 function toDMS(value: number, isLat: boolean): string {
@@ -26,48 +24,20 @@ export function formatCoord(lat: number, lng: number): string {
   return `${toDMS(lat, true)} ${toDMS(lng, false)}`;
 }
 
-export type LocationCategory =
-  | "bahari"
-  | "tematik"
-  | "alam-panorama"
-  | "sejarah-rekreasi"
-  | "akomodasi"
-  | "kuliner"
-  | "kafe"
-  | "oleh-oleh";
+export const categoryMeta = {
+  bahari: { color: "oklch(0.58 0.14 220)", icon: BeachIcon },
+  tematik: { color: "oklch(0.6 0.16 335)", icon: PaintBoardIcon },
+  "alam-panorama": { color: "oklch(0.52 0.1 140)", icon: MountainIcon },
+  "sejarah-rekreasi": { color: "oklch(0.58 0.09 60)", icon: LandmarkIcon },
+  akomodasi: { color: "oklch(0.55 0.13 285)", icon: Hotel01Icon },
+  kuliner: { color: "oklch(0.62 0.16 35)", icon: RestaurantIcon },
+  kafe: { color: "oklch(0.57 0.11 72)", icon: CafeIcon },
+  "oleh-oleh": { color: "oklch(0.66 0.12 85)", icon: GiftIcon },
+} satisfies Record<string, { color: string; icon: IconSvgElement }>;
 
-export const categoryColor: Record<LocationCategory, string> = {
-  bahari: "oklch(0.58 0.14 220)",
-  tematik: "oklch(0.6 0.16 335)",
-  "alam-panorama": "oklch(0.52 0.1 140)",
-  "sejarah-rekreasi": "oklch(0.58 0.09 60)",
-  akomodasi: "oklch(0.55 0.13 285)",
-  kuliner: "oklch(0.62 0.16 35)",
-  kafe: "oklch(0.57 0.11 72)",
-  "oleh-oleh": "oklch(0.66 0.12 85)",
-};
+export type LocationCategory = keyof typeof categoryMeta;
 
-export const categoryIcon: Record<LocationCategory, IconSvgElement> = {
-  bahari: BeachIcon,
-  tematik: PaintBoardIcon,
-  "alam-panorama": MountainIcon,
-  "sejarah-rekreasi": LandmarkIcon,
-  akomodasi: Hotel01Icon,
-  kuliner: RestaurantIcon,
-  kafe: CafeIcon,
-  "oleh-oleh": GiftIcon,
-};
-
-export const categoryOrder: LocationCategory[] = [
-  "bahari",
-  "tematik",
-  "alam-panorama",
-  "sejarah-rekreasi",
-  "akomodasi",
-  "kuliner",
-  "kafe",
-  "oleh-oleh",
-];
+export const categoryOrder = Object.keys(categoryMeta) as LocationCategory[];
 
 export type LocalizedText = { en: string; id: string };
 
@@ -90,7 +60,7 @@ export type VisitInformation = {
 
 export type Location = {
   id: string;
-  name: LocalizedText;
+  name: string;
   category: LocationCategory;
   lat: number;
   lng: number;
@@ -103,52 +73,39 @@ export type Location = {
   notes?: LocalizedText[];
 };
 
+type LocationSeed = Omit<Location, "images"> & { imageCount?: number };
+
 // Coordinates audited against named map features and published field coordinates.
-export const locations: Location[] = [
+const locationSeeds: LocationSeed[] = [
   {
     id: "tangga-seratus",
-    name: { en: "Tangga Seratus", id: "Tangga Seratus" },
     category: "sejarah-rekreasi",
     lat: 1.7445,
     lng: 98.7778,
-    images: [
-      "/images/map/tangga-seratus/1.webp",
-      "/images/map/tangga-seratus/2.webp",
-    ],
     description: {
       en: "Climb 298 steps through a setting rich in local history. At the top, you will find sweeping sea views, a Japanese-era cave, and a former Dutch waterworks building.",
       id: "Naiki 298 anak tangga sambil menyusuri jejak sejarah setempat. Di puncak, kamu akan menemukan panorama laut, gua peninggalan Jepang, dan bangunan bekas perusahaan air minum Belanda.",
     },
+    name: "Tangga Seratus",
+    imageCount: 2,
   },
   {
     id: "pantai-ujung-sibolga",
-    name: {
-      en: "Pantai Ujung Sibolga (Pajus)",
-      id: "Pantai Ujung Sibolga (Pajus)",
-    },
     category: "bahari",
     lat: 1.7431585,
     lng: 98.7734728,
-    images: [
-      "/images/map/pantai-ujung-sibolga/1.webp",
-      "/images/map/pantai-ujung-sibolga/2.webp",
-    ],
     description: {
       en: "Pantai Pajus offers soft sand and gentle waves for an easy seaside escape. Swim, relax by the shore, or stay to watch the sunset.",
       id: "Pantai Pajus menawarkan pasir lembut dan ombak tenang untuk bersantai di tepi laut. Kamu bisa bermain air, duduk menikmati suasana, atau menunggu matahari terbenam.",
     },
+    name: "Pantai Ujung Sibolga (Pajus)",
+    imageCount: 2,
   },
   {
     id: "pantai-pelabuhan-lama",
-    name: { en: "Pantai Pelabuhan Lama", id: "Pantai Pelabuhan Lama" },
     category: "sejarah-rekreasi",
     lat: 1.7407041,
     lng: 98.7741551,
-    images: [
-      "/images/map/pantai-pelabuhan-lama/1.webp",
-      "/images/map/pantai-pelabuhan-lama/2.webp",
-      "/images/map/pantai-pelabuhan-lama/3.webp",
-    ],
     address:
       "Jl. Com. Yos Sudarso, Kota Beringin, Sibolga Kota, Kota Sibolga, Sumatra Utara",
     description: {
@@ -183,27 +140,21 @@ export const locations: Location[] = [
         id: "Pengaturan parkir dapat berbeda di setiap area.",
       },
     ],
+    name: "Pantai Pelabuhan Lama",
+    imageCount: 3,
   },
   {
     id: "pulau-poncan",
-    name: { en: "Pulau Poncan", id: "Pulau Poncan" },
     category: "bahari",
     lat: 1.710590627,
     lng: 98.764286518,
-    images: [
-      "/images/map/pulau-poncan/1.webp",
-      "/images/map/pulau-poncan/2.webp",
-    ],
     description: {
       en: "Pulau Poncan is a small island destination off Sibolga with clear water, beaches, and a relaxed marine atmosphere. Visitors commonly arrive by boat for swimming, snorkeling, fishing, and a day away from the city.",
       id: "Pulau Poncan merupakan destinasi pulau kecil di lepas pantai Sibolga dengan air jernih, pantai, dan suasana bahari yang tenang. Pengunjung umumnya datang dengan perahu untuk berenang, snorkeling, memancing, dan menikmati waktu jauh dari keramaian kota.",
     },
     address: "Kota Sibolga, Sumatra Utara",
     visitInfo: {
-      bestTime: {
-        en: "Morning to midday",
-        id: "Pagi hingga siang hari",
-      },
+      bestTime: { en: "Morning to midday", id: "Pagi hingga siang hari" },
       visitDuration: { en: "About 3–5 hours", id: "Sekitar 3–5 jam" },
     },
     activities: [
@@ -221,29 +172,21 @@ export const locations: Location[] = [
       { en: "Ferry and boat access", id: "Akses feri dan perahu" },
       { en: "Beach area", id: "Area pantai" },
     ],
+    name: "Pulau Poncan",
+    imageCount: 2,
   },
   {
     id: "bukit-panomboman",
-    name: { en: "Bukit Panomboman", id: "Bukit Panomboman" },
     category: "alam-panorama",
     lat: 1.7571859,
     lng: 98.7717777,
-    images: [
-      "/images/map/bukit-panomboman/1.webp",
-      "/images/map/bukit-panomboman/2.webp",
-      "/images/map/bukit-panomboman/3.webp",
-      "/images/map/bukit-panomboman/4.webp",
-    ],
     address: "Mela I, Tapian Nauli, Kabupaten Tapanuli Tengah, Sumatra Utara",
     description: {
       en: "Bukit Panomboman is a hillside viewpoint with broad views over Sibolga, Tapian Nauli Bay, and the surrounding coastline. The cafés and seating areas make it especially popular near sunset.",
       id: "Bukit Panomboman merupakan titik pandang di perbukitan dengan panorama luas Kota Sibolga, Teluk Tapian Nauli, dan garis pantai di sekitarnya. Kafe dan area duduk membuat tempat ini ramai dikunjungi menjelang matahari terbenam.",
     },
     visitInfo: {
-      openingHours: {
-        en: "Open to the public*",
-        id: "Terbuka untuk umum*",
-      },
+      openingHours: { en: "Open to the public*", id: "Terbuka untuk umum*" },
       bestTime: { en: "Late afternoon, 5–7 PM", id: "Sore, 17.00–19.00 WIB" },
       visitDuration: { en: "About 1–2 hours", id: "Sekitar 1–2 jam" },
     },
@@ -268,188 +211,141 @@ export const locations: Location[] = [
         id: "Akses dan waktu operasional mengikuti pengelola tempat atau kafe.",
       },
     ],
+    name: "Bukit Panomboman",
+    imageCount: 4,
   },
   {
     id: "pantai-pandaratan-pondok-batu",
-    name: {
-      en: "Pantai Pandaratan Pondok Batu",
-      id: "Pantai Pandaratan Pondok Batu",
-    },
     category: "bahari",
     lat: 1.7197222,
     lng: 98.7836111,
-    images: [
-      "/images/map/pantai-pandaratan-pondok-batu/1.webp",
-      "/images/map/pantai-pandaratan-pondok-batu/2.webp",
-    ],
     description: {
       en: "This quiet, unspoiled beach is known for its white sand and exceptionally clear water. At the right time, you may also spot starfish along the shore.",
       id: "Pantai yang tenang dan masih alami ini dikenal dengan pasir putih serta air laut yang sangat jernih. Pada waktu yang tepat, kamu juga dapat menjumpai bintang laut di sekitar pantai.",
     },
+    name: "Pantai Pandaratan Pondok Batu",
+    imageCount: 2,
   },
   {
     id: "benteng-jepang-bukit-ketapang",
-    name: {
-      en: "Benteng Jepang (Bukit Ketapang)",
-      id: "Benteng Jepang (Bukit Ketapang)",
-    },
     category: "sejarah-rekreasi",
     lat: 1.748,
     lng: 98.772,
-    images: [
-      "/images/map/benteng-jepang-bukit-ketapang/1.webp",
-      "/images/map/benteng-jepang-bukit-ketapang/2.webp",
-    ],
     description: {
       en: "Explore six Japanese-era fortifications while taking in elevated views of Sibolga and Tapian Nauli Bay. The hill is especially memorable at sunset.",
       id: "Jelajahi enam benteng peninggalan Jepang sambil menikmati panorama Kota Sibolga dan Teluk Tapian Nauli dari ketinggian. Bukit ini terasa semakin istimewa saat matahari terbenam.",
     },
+    name: "Benteng Jepang (Bukit Ketapang)",
+    imageCount: 2,
   },
   {
     id: "batu-lubang-sibolga",
-    name: { en: "Batu Lubang Sibolga", id: "Batu Lubang Sibolga" },
     category: "sejarah-rekreasi",
     lat: 1.7655116,
     lng: 98.7971256,
-    images: [
-      "/images/map/batu-lubang-sibolga/1.webp",
-      "/images/map/batu-lubang-sibolga/2.webp",
-    ],
     description: {
       en: "This Dutch-era tunnel offers a glimpse into the area's past. A small waterfall beside it adds to the site's distinctive, slightly mysterious atmosphere.",
       id: "Terowongan peninggalan Belanda ini menyimpan jejak sejarah kawasan. Air terjun kecil di sampingnya menambah suasana khas yang sedikit misterius.",
     },
+    name: "Batu Lubang Sibolga",
+    imageCount: 2,
   },
   {
     id: "air-terjun-sihobuk",
-    name: { en: "Air Terjun Sihobuk", id: "Air Terjun Sihobuk" },
     category: "alam-panorama",
     lat: 1.7301132,
     lng: 98.8262,
-    images: [
-      "/images/map/air-terjun-sihobuk/1.webp",
-      "/images/map/air-terjun-sihobuk/2.webp",
-    ],
     description: {
       en: "This 12–17-meter waterfall flows into a natural pool that is inviting for a refreshing swim. Its relaxed setting makes it a popular choice for families.",
       id: "Air terjun setinggi sekitar 12–17 meter ini mengalir ke kolam alami yang nyaman untuk bermain air. Suasananya yang santai menjadikannya pilihan populer bagi keluarga.",
     },
+    name: "Air Terjun Sihobuk",
+    imageCount: 2,
   },
   {
     id: "bukit-tor-simarbarimbing",
-    name: { en: "Bukit Tor Simarbarimbing", id: "Bukit Tor Simarbarimbing" },
     category: "alam-panorama",
     lat: 1.752,
     lng: 98.785,
-    images: [
-      "/images/map/bukit-tor-simarbarimbing/1.webp",
-      "/images/map/bukit-tor-simarbarimbing/2.webp",
-    ],
     description: {
       en: "The route to this hill passes through a distinctive Nias community. From the summit, broad views over Sibolga reward the journey.",
       id: "Perjalanan menuju bukit ini melewati perkampungan masyarakat Nias yang khas. Setibanya di puncak, kamu akan disambut panorama luas Sibolga.",
     },
+    name: "Bukit Tor Simarbarimbing",
+    imageCount: 2,
   },
   {
     id: "pantai-kalangan-indah",
-    name: { en: "Pantai Kalangan Indah", id: "Pantai Kalangan Indah" },
     category: "bahari",
     lat: 1.6672222,
     lng: 98.8280556,
-    images: [
-      "/images/map/pantai-kalangan-indah/1.webp",
-      "/images/map/pantai-kalangan-indah/2.webp",
-    ],
     description: {
       en: "Set within a bay, this white-sand beach has gentle waves suited to family recreation. It is equally inviting for a quiet rest in the sea breeze.",
       id: "Berada di kawasan teluk, pantai berpasir putih ini memiliki ombak tenang yang cocok untuk rekreasi keluarga. Tempat ini juga nyaman untuk bersantai sambil menikmati angin laut.",
     },
+    name: "Pantai Kalangan Indah",
+    imageCount: 2,
   },
   {
     id: "pasir-putih-pandaratan",
-    name: { en: "Pasir Putih Pandaratan", id: "Pasir Putih Pandaratan" },
     category: "bahari",
     lat: 1.7197222,
     lng: 98.7836111,
-    images: [
-      "/images/map/pasir-putih-pandaratan/1.webp",
-      "/images/map/pasir-putih-pandaratan/2.webp",
-    ],
     description: {
       en: "Part of the same coastal area as Pondok Batu, this beach offers a broad stretch of white sand and a quieter atmosphere away from the crowds.",
       id: "Masih berada di kawasan pesisir Pondok Batu, pantai ini menawarkan hamparan pasir putih yang luas dan suasana yang lebih tenang, jauh dari keramaian.",
     },
+    name: "Pasir Putih Pandaratan",
+    imageCount: 2,
   },
   {
     id: "pulo-bangke",
-    name: { en: "Pulo Bangke", id: "Pulo Bangke" },
     category: "bahari",
     lat: 1.73,
     lng: 98.76,
-    images: [
-      "/images/map/pulo-bangke/1.webp",
-      "/images/map/pulo-bangke/2.webp",
-    ],
     description: {
       en: "This small island retains much of its natural beauty. Visit at low tide to explore more of its shoreline.",
       id: "Pulau kecil ini masih mempertahankan keindahan alaminya. Datanglah saat air laut surut agar kamu dapat menjelajahi garis pantainya dengan lebih leluasa.",
     },
+    name: "Pulo Bangke",
+    imageCount: 2,
   },
   {
     id: "air-terjun-labuhan-sonang",
-    name: { en: "Air Terjun Labuhan Sonang", id: "Air Terjun Labuhan Sonang" },
     category: "alam-panorama",
     lat: 1.7,
     lng: 98.76,
-    images: [
-      "/images/map/air-terjun-labuhan-sonang/1.webp",
-      "/images/map/air-terjun-labuhan-sonang/2.webp",
-    ],
     description: {
       en: "Although part of its flow supplies clean water, this area retains a peaceful natural character. A waterfall, beach, and surrounding hills come together in one landscape.",
       id: "Meski sebagian alirannya dimanfaatkan sebagai sumber air bersih, kawasan ini tetap memiliki suasana alami yang menenangkan. Air terjun, pantai, dan perbukitan berpadu dalam satu bentang alam.",
     },
+    name: "Air Terjun Labuhan Sonang",
+    imageCount: 2,
   },
   {
     id: "puncak-gm-panggabean",
-    name: { en: "Puncak GM Panggabean", id: "Puncak GM Panggabean" },
     category: "sejarah-rekreasi",
     lat: 1.745,
     lng: 98.79,
-    images: [
-      "/images/map/puncak-gm-panggabean/1.webp",
-      "/images/map/puncak-gm-panggabean/2.webp",
-    ],
     description: {
       en: "Alongside elevated views of Sibolga, this peak features a memorial with seven statues honoring local fighters. It brings scenery and history together in one visit.",
       id: "Selain menawarkan panorama Kota Sibolga dari ketinggian, puncak ini memiliki monumen perjuangan dengan tujuh patung pejuang. Pemandangan dan sejarah berpadu dalam satu kunjungan.",
     },
+    name: "Puncak GM Panggabean",
+    imageCount: 2,
   },
   {
     id: "pulau-kalimantung-na-menek",
-    name: {
-      en: "Pulau Kalimantung Na Menek",
-      id: "Pulau Kalimantung Na Menek",
-    },
     category: "bahari",
     lat: 1.5615309,
     lng: 98.5764404,
-    images: [
-      "/images/map/pulau-kalimantung-na-menek/1.webp",
-      "/images/map/pulau-kalimantung-na-menek/2.webp",
-      "/images/map/pulau-kalimantung-na-menek/3.webp",
-      "/images/map/pulau-kalimantung-na-menek/4.webp",
-    ],
     address: "Kecamatan Tapian Nauli, Kabupaten Tapanuli Tengah, Sumatra Utara",
     description: {
       en: "Pulau Kalimantung Na Menek is a small island with white sand, clear water, and a quiet tropical setting. It is commonly visited by boat as part of a marine trip around the Mursala island group.",
       id: "Pulau Kalimantung Na Menek merupakan pulau kecil dengan pasir putih, air jernih, dan suasana tropis yang tenang. Pulau ini umumnya dikunjungi dengan perahu sebagai bagian dari perjalanan bahari di gugusan Kepulauan Mursala.",
     },
     visitInfo: {
-      bestTime: {
-        en: "Morning to midday",
-        id: "Pagi hingga siang hari",
-      },
+      bestTime: { en: "Morning to midday", id: "Pagi hingga siang hari" },
       visitDuration: { en: "About 3–5 hours", id: "Sekitar 3–5 jam" },
     },
     activities: [
@@ -467,80 +363,62 @@ export const locations: Location[] = [
         id: "Pelampung, tergantung operator",
       },
     ],
+    name: "Pulau Kalimantung Na Menek",
+    imageCount: 4,
   },
   {
     id: "air-terjun-mursala",
-    name: { en: "Air Terjun Mursala", id: "Air Terjun Mursala" },
     category: "alam-panorama",
     lat: 1.6366,
     lng: 98.5107,
-    images: [
-      "/images/map/air-terjun-mursala/1.webp",
-      "/images/map/air-terjun-mursala/2.webp",
-    ],
     description: {
       en: "One of Central Tapanuli's best-known natural landmarks, this rare waterfall drops from an island cliff directly toward the sea. The surrounding area was also used as a filming location for King Kong (2005).",
       id: "Salah satu ikon alam Tapanuli Tengah ini memiliki air terjun langka yang mengalir dari tebing pulau langsung menuju laut. Kawasan sekitarnya juga pernah menjadi lokasi pengambilan gambar film King Kong (2005).",
     },
+    name: "Air Terjun Mursala",
+    imageCount: 2,
   },
   {
     id: "pulau-badalu",
-    name: { en: "Pulau Badalu", id: "Pulau Badalu" },
     category: "bahari",
     lat: 1.62,
     lng: 98.52,
-    images: [
-      "/images/map/pulau-badalu/1.webp",
-      "/images/map/pulau-badalu/2.webp",
-    ],
     description: {
       en: "Clear water, colorful fish, and well-preserved coral make this island a rewarding destination for snorkeling and diving.",
       id: "Air yang jernih, ikan berwarna-warni, dan terumbu karang yang masih terjaga menjadikan pulau ini destinasi menarik untuk snorkeling dan menyelam.",
     },
+    name: "Pulau Badalu",
+    imageCount: 2,
   },
   {
     id: "blue-spot-mursala",
-    name: { en: "Blue Spot Mursala", id: "Blue Spot Mursala" },
     category: "bahari",
     lat: 1.638,
     lng: 98.506,
-    images: [
-      "/images/map/blue-spot-mursala/1.webp",
-      "/images/map/blue-spot-mursala/2.webp",
-    ],
     description: {
       en: "Known for intensely blue, clear water, this spot is about five minutes by boat from Mursala Waterfall. It is striking in photographs, but visitors should remain cautious of the strong current.",
       id: "Dikenal dengan air laut yang biru dan sangat jernih, tempat ini berjarak sekitar lima menit dengan perahu dari Air Terjun Mursala. Pemandangannya menarik untuk difoto, tetapi kamu perlu berhati-hati terhadap arus yang cukup kuat.",
     },
+    name: "Blue Spot Mursala",
+    imageCount: 2,
   },
   {
     id: "pantai-pulau-putri",
-    name: { en: "Pantai Pulau Putri", id: "Pantai Pulau Putri" },
     category: "bahari",
     lat: 1.645,
     lng: 98.5975,
-    images: [
-      "/images/map/pantai-pulau-putri/1.webp",
-      "/images/map/pantai-pulau-putri/2.webp",
-    ],
     description: {
       en: "White sand, clear water, and rows of coconut palms shape this tropical beach. Visitors can snorkel, camp, or simply relax by the shore.",
       id: "Pasir putih, laut jernih, dan deretan pohon kelapa membentuk suasana tropis di pantai ini. Kamu dapat snorkeling, berkemah, atau sekadar bersantai di tepi pantai.",
     },
+    name: "Pantai Pulau Putri",
+    imageCount: 2,
   },
   {
     id: "pantai-pandan",
-    name: { en: "Pantai Pandan", id: "Pantai Pandan" },
     category: "bahari",
     lat: 1.6788889,
     lng: 98.8269444,
-    images: [
-      "/images/map/pantai-pandan/1.webp",
-      "/images/map/pantai-pandan/2.webp",
-      "/images/map/pantai-pandan/3.webp",
-      "/images/map/pantai-pandan/4.webp",
-      "/images/map/pantai-pandan/5.webp",
-    ],
     address:
       "Jl. Sibolga - Padang Sidempuan No.92, Kec. Pandan, Kabupaten Tapanuli Tengah, Sumatra Utara",
     description: {
@@ -549,10 +427,7 @@ export const locations: Location[] = [
     },
     visitInfo: {
       openingHours: { en: "Open 24 hours*", id: "Buka 24 jam*" },
-      bestTime: {
-        en: "Morning or late afternoon",
-        id: "Pagi atau sore hari",
-      },
+      bestTime: { en: "Morning or late afternoon", id: "Pagi atau sore hari" },
       visitDuration: { en: "About 1–2 hours", id: "Sekitar 1–2 jam" },
     },
     activities: [
@@ -569,32 +444,26 @@ export const locations: Location[] = [
       { en: "Food stalls", id: "Warung makan" },
       { en: "Nearby accommodation", id: "Penginapan sekitar" },
     ],
+    name: "Pantai Pandan",
+    imageCount: 5,
   },
   {
     id: "pantai-binasi",
-    name: { en: "Pantai Binasi", id: "Pantai Binasi" },
     category: "bahari",
     lat: 1.898105422,
     lng: 98.549738043,
-    images: [
-      "/images/map/pantai-binasi/1.webp",
-      "/images/map/pantai-binasi/2.webp",
-    ],
     description: {
       en: "This fine-sand beach in West Sorkam is known for memorable sunset views. A row of pine trees along the shore adds shade and a peaceful atmosphere.",
       id: "Pantai berpasir halus di Sorkam Barat ini dikenal dengan pemandangan matahari terbenam yang memukau. Deretan pohon pinus di tepinya menambah keteduhan dan suasana tenang.",
     },
+    name: "Pantai Binasi",
+    imageCount: 2,
   },
   {
     id: "kampung-pelangi",
-    name: { en: "Kampung Pelangi", id: "Kampung Pelangi" },
     category: "tematik",
     lat: 1.7378488,
     lng: 98.77666,
-    images: [
-      "/images/map/kampung-pelangi/1.webp",
-      "/images/map/kampung-pelangi/2.webp",
-    ],
     address: "Pasar Belakang, Sibolga Kota, Kota Sibolga, Sumatra Utara",
     description: {
       en: "Kampung Pelangi is a colorful coastal neighborhood in Sibolga. Painted homes and the Rainbow Bridge create a distinctive walking and photography stop while offering a glimpse of everyday life in a waterfront settlement.",
@@ -602,14 +471,8 @@ export const locations: Location[] = [
     },
     visitInfo: {
       admission: { en: "Free", id: "Gratis" },
-      bestTime: {
-        en: "Morning or late afternoon",
-        id: "Pagi atau sore hari",
-      },
-      visitDuration: {
-        en: "About 30–60 minutes",
-        id: "Sekitar 30–60 menit",
-      },
+      bestTime: { en: "Morning or late afternoon", id: "Pagi atau sore hari" },
+      visitDuration: { en: "About 30–60 minutes", id: "Sekitar 30–60 menit" },
     },
     activities: [
       { en: "Walk through the neighborhood", id: "Berjalan menyusuri kampung" },
@@ -631,27 +494,21 @@ export const locations: Location[] = [
       { en: "Pedestrian access", id: "Akses pejalan kaki" },
       { en: "Photo spots", id: "Spot foto" },
     ],
+    name: "Kampung Pelangi",
+    imageCount: 2,
   },
   {
     id: "pulau-mursala",
-    name: { en: "Pulau Mursala", id: "Pulau Mursala" },
     category: "bahari",
     lat: 1.6673976,
     lng: 98.4732718,
-    images: [
-      "/images/map/pulau-mursala/1.webp",
-      "/images/map/pulau-mursala/2.webp",
-    ],
     address: "Kecamatan Tapian Nauli, Kabupaten Tapanuli Tengah, Sumatra Utara",
     description: {
       en: "Pulau Mursala is a large island west of Tapanuli Tengah, recognized for its dramatic cliffs, clear sea, and the waterfall that drops toward the ocean. Reaching it requires a boat trip and suitable sea conditions.",
       id: "Pulau Mursala merupakan pulau besar di sebelah barat Tapanuli Tengah yang dikenal dengan tebing dramatis, laut jernih, dan air terjun yang mengalir menuju laut. Perjalanan ke pulau ini memerlukan perahu dan kondisi laut yang mendukung.",
     },
     visitInfo: {
-      bestTime: {
-        en: "Morning to midday",
-        id: "Pagi hingga siang hari",
-      },
+      bestTime: { en: "Morning to midday", id: "Pagi hingga siang hari" },
       visitDuration: { en: "About 4–6 hours", id: "Sekitar 4–6 jam" },
     },
     activities: [
@@ -668,14 +525,14 @@ export const locations: Location[] = [
         id: "Pelampung, tergantung operator",
       },
     ],
+    name: "Pulau Mursala",
+    imageCount: 2,
   },
   {
     id: "pantai-batu-gajah",
-    name: { en: "Pantai Batu Gajah", id: "Pantai Batu Gajah" },
     category: "bahari",
     lat: 1.6566578,
     lng: 98.831145,
-    images: [],
     address:
       "Desa Hajoran Indah, Kecamatan Pandan, Kabupaten Tapanuli Tengah, Sumatra Utara",
     description: {
@@ -683,10 +540,7 @@ export const locations: Location[] = [
       id: "Pantai Batu Gajah merupakan kawasan rekreasi pesisir di Hajoran Indah dengan formasi batu khas yang menyerupai gajah. Garis pantai terbuka dan pemandangan laut menjadikannya tempat santai bagi keluarga dan pencinta fotografi.",
     },
     visitInfo: {
-      bestTime: {
-        en: "Morning or late afternoon",
-        id: "Pagi atau sore hari",
-      },
+      bestTime: { en: "Morning or late afternoon", id: "Pagi atau sore hari" },
       visitDuration: { en: "About 1–2 hours", id: "Sekitar 1–2 jam" },
     },
     activities: [
@@ -704,17 +558,13 @@ export const locations: Location[] = [
       { en: "Toilet", id: "Toilet" },
       { en: "Food stalls", id: "Warung makan" },
     ],
+    name: "Pantai Batu Gajah",
   },
   {
     id: "hotel-wisata-indah-sibolga",
-    name: {
-      en: "Hotel Wisata Indah Sibolga",
-      id: "Hotel Wisata Indah Sibolga",
-    },
     category: "akomodasi",
     lat: 1.7400176,
     lng: 98.7750961,
-    images: [],
     address:
       "Jl. Brigjen Katamso No.51, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara 22522",
     description: {
@@ -732,14 +582,13 @@ export const locations: Location[] = [
       { en: "24-hour reception", id: "Resepsionis 24 jam" },
       { en: "Parking", id: "Area parkir" },
     ],
+    name: "Hotel Wisata Indah Sibolga",
   },
   {
     id: "prima-indah-hotel",
-    name: { en: "Prima Indah Hotel", id: "Prima Indah Hotel" },
     category: "akomodasi",
     lat: 1.7407333,
     lng: 98.7767853,
-    images: [],
     address:
       "Jl. Brigjen Katamso No.45-A-B, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara 22521",
     description: {
@@ -758,14 +607,13 @@ export const locations: Location[] = [
       { en: "Parking", id: "Area parkir" },
       { en: "Air conditioning", id: "Pendingin ruangan" },
     ],
+    name: "Prima Indah Hotel",
   },
   {
     id: "hotel-sopo-holong",
-    name: { en: "Hotel Sopo Holong", id: "Hotel Sopo Holong" },
     category: "akomodasi",
     lat: 1.745528,
     lng: 98.780833,
-    images: [],
     address:
       "Jl. DR. F. Lumban Tobing No.15, Huta Tonga-Tonga, Kec. Sibolga Utara, Kota Sibolga, Sumatra Utara 22513",
     description: {
@@ -785,14 +633,13 @@ export const locations: Location[] = [
       { en: "Non-smoking area", id: "Area bebas rokok" },
       { en: "Reception", id: "Resepsionis" },
     ],
+    name: "Hotel Sopo Holong",
   },
   {
     id: "satia-hotel",
-    name: { en: "Satia Hotel", id: "Satia Hotel" },
     category: "akomodasi",
     lat: 1.7454883,
     lng: 98.780216,
-    images: [],
     address:
       "Jl. Dr. F. Lumbantobing No.11, Huta Tonga-Tonga, Kec. Sibolga Utara, Kota Sibolga, Sumatra Utara 22512",
     description: {
@@ -813,17 +660,13 @@ export const locations: Location[] = [
       { en: "Karaoke", id: "Karaoke" },
       { en: "Air conditioning in every room", id: "AC di setiap kamar" },
     ],
+    name: "Satia Hotel",
   },
   {
     id: "hotel-syariah-cn-darussalam",
-    name: {
-      en: "Hotel Syariah CN Darussalam",
-      id: "Hotel Syariah CN Darussalam",
-    },
     category: "akomodasi",
     lat: 1.7402981,
     lng: 98.7800015,
-    images: [],
     address:
       "Jl. Imam Bonjol No.47, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara 22522",
     description: {
@@ -845,17 +688,13 @@ export const locations: Location[] = [
       { en: "Laundry", id: "Layanan penatu" },
       { en: "Meeting room", id: "Ruang pertemuan" },
     ],
+    name: "Hotel Syariah CN Darussalam",
   },
   {
     id: "seafood-malaya",
-    name: { en: "Seafood Malaya", id: "Seafood Malaya" },
     category: "kuliner",
     lat: 1.7408681,
     lng: 98.7778936,
-    images: [
-      "/images/map/seafood-malaya/1.webp",
-      "/images/map/seafood-malaya/2.webp",
-    ],
     address:
       "Jl. S. Parman No.34, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara",
     description: {
@@ -870,17 +709,14 @@ export const locations: Location[] = [
       },
       contact: "0813 7514 9833",
     },
+    name: "Seafood Malaya",
+    imageCount: 2,
   },
   {
     id: "ikan-bakar-sari-laut",
-    name: { en: "Ikan Bakar Sari Laut", id: "Ikan Bakar Sari Laut" },
     category: "kuliner",
     lat: 1.7388599,
     lng: 98.7775481,
-    images: [
-      "/images/map/ikan-bakar-sari-laut/1.webp",
-      "/images/map/ikan-bakar-sari-laut/2.webp",
-    ],
     address:
       "Jl. KH. Ahmad Dahlan, Aek Manis, Sibolga Selatan, Kota Sibolga, Sumatra Utara",
     description: {
@@ -895,14 +731,14 @@ export const locations: Location[] = [
       },
       contact: "0813 7570 6161",
     },
+    name: "Ikan Bakar Sari Laut",
+    imageCount: 2,
   },
   {
     id: "ikan-bakar-fukong",
-    name: { en: "Ikan Bakar Fukong", id: "Ikan Bakar Fukong" },
     category: "kuliner",
     lat: 1.7398676,
     lng: 98.7770463,
-    images: ["/images/map/ikan-bakar-fukong/1.webp"],
     address:
       "Jl. S. Parman, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara",
     description: {
@@ -916,14 +752,14 @@ export const locations: Location[] = [
         id: "Keluarga, rombongan, dan wisatawan",
       },
     },
+    name: "Ikan Bakar Fukong",
+    imageCount: 1,
   },
   {
     id: "martabak-bang-apoy",
-    name: { en: "Martabak Bang Apoy", id: "Martabak Bang Apoy" },
     category: "kuliner",
     lat: 1.7399566,
     lng: 98.7806865,
-    images: [],
     address:
       "Jl. Mesjid No.19, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara",
     description: {
@@ -942,17 +778,13 @@ export const locations: Location[] = [
       },
       contact: "0852 6188 8588",
     },
+    name: "Martabak Bang Apoy",
   },
   {
     id: "rm-minang-nauli-sibolga",
-    name: { en: "RM Minang Nauli", id: "RM Minang Nauli" },
     category: "kuliner",
     lat: 1.7377752,
     lng: 98.7828983,
-    images: [
-      "/images/map/rm-minang-nauli-sibolga/1.webp",
-      "/images/map/rm-minang-nauli-sibolga/2.webp",
-    ],
     address:
       "Jl. Ahmad Yani, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara",
     description: {
@@ -968,17 +800,14 @@ export const locations: Location[] = [
       menu: { en: "Minang dishes", id: "Masakan Minang" },
       contact: "0851 8274 0080",
     },
+    name: "RM Minang Nauli",
+    imageCount: 2,
   },
   {
     id: "warung-balam",
-    name: { en: "Warung Balam", id: "Warung Balam" },
     category: "kuliner",
     lat: 1.7302375,
     lng: 98.7917313,
-    images: [
-      "/images/map/warung-balam/1.webp",
-      "/images/map/warung-balam/2.webp",
-    ],
     address:
       "Jl. SM. Raja, Aek Parombunan, Sibolga Selatan, Kota Sibolga, Sumatra Utara",
     description: {
@@ -993,14 +822,14 @@ export const locations: Location[] = [
       menu: { en: "Seafood dishes", id: "Hidangan laut" },
       contact: "0822 7299 2525",
     },
+    name: "Warung Balam",
+    imageCount: 2,
   },
   {
     id: "mie-gomak-rinda",
-    name: { en: "Mie Gomak – Rinda", id: "Mie Gomak – Rinda" },
     category: "kuliner",
     lat: 1.7276139,
     lng: 98.7947179,
-    images: ["/images/map/mie-gomak-rinda/1.webp"],
     address:
       "Jl. SM. Raja, Aek Parombunan, Sibolga Selatan, Kota Sibolga, Sumatra Utara",
     description: {
@@ -1018,19 +847,14 @@ export const locations: Location[] = [
         id: "Gurih, berbumbu, dengan andaliman",
       },
     },
+    name: "Mie Gomak – Rinda",
+    imageCount: 1,
   },
   {
     id: "keripik-sambal-special",
-    name: { en: "Keripik Sambal Special", id: "Keripik Sambal Special" },
     category: "oleh-oleh",
     lat: 1.7420165,
     lng: 98.775803,
-    images: [
-      "/images/map/keripik-sambal-special/1.webp",
-      "/images/map/keripik-sambal-special/2.webp",
-      "/images/map/keripik-sambal-special/3.webp",
-      "/images/map/keripik-sambal-special/4.webp",
-    ],
     address:
       "Jl. MH. Thamrin No.58, Kota Beringin, Sibolga Kota, Kota Sibolga, Sumatra Utara 22521",
     description: {
@@ -1053,17 +877,14 @@ export const locations: Location[] = [
       },
       contact: "0813 6216 0875",
     },
+    name: "Keripik Sambal Special",
+    imageCount: 4,
   },
   {
     id: "aroma-prime-bakery-cake-shop",
-    name: {
-      en: "Aroma Prime Bakery & Cake Shop",
-      id: "Aroma Prime Bakery & Cake Shop",
-    },
     category: "oleh-oleh",
     lat: 1.734294,
     lng: 98.7843109,
-    images: [],
     address:
       "Jl. Ahmad Yani No.88, Aek Manis, Sibolga Selatan, Kota Sibolga, Sumatra Utara",
     description: {
@@ -1080,18 +901,13 @@ export const locations: Location[] = [
         id: "Produk segar, pilihan beragam, dan kemasan menarik",
       },
     },
+    name: "Aroma Prime Bakery & Cake Shop",
   },
-  // These pins use the coordinates exposed by their public Waze place pages.
   {
     id: "matahari-coffee-and-resto",
-    name: {
-      en: "Matahari Coffee and Resto",
-      id: "Matahari Coffee and Resto",
-    },
     category: "kafe",
     lat: 1.7368282,
     lng: 98.7796908,
-    images: [],
     address:
       "Jl. Ahmad Yani No.129, Aek Manis, Sibolga Selatan, Kota Sibolga, Sumatra Utara",
     description: {
@@ -1110,14 +926,13 @@ export const locations: Location[] = [
       },
       contact: "0811 626 1106",
     },
+    name: "Matahari Coffee and Resto",
   },
   {
     id: "kedai-kopi-bahagia",
-    name: { en: "Kedai Kopi Bahagia", id: "Kedai Kopi Bahagia" },
     category: "kafe",
     lat: 1.7394966,
     lng: 98.7785804,
-    images: [],
     address:
       "Jl. Imam Bonjol No.70, Pasar Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara",
     description: {
@@ -1136,197 +951,16 @@ export const locations: Location[] = [
       },
       contact: "0811 6250 458",
     },
+    name: "Kedai Kopi Bahagia",
   },
 ];
 
-export const locationScores: Record<
-  string,
-  Partial<Record<Dimension, number>>
-> = {
-  "blue-spot-mursala": {
-    bahari: 5,
-    alam: 3,
-    aktif: 4,
-    foto: 2,
-    sunyi: 3,
-    jauh: 4,
-  },
-  "air-terjun-mursala": {
-    bahari: 4,
-    alam: 4,
-    aktif: 2,
-    foto: 4,
-    sunyi: 2,
-    jauh: 4,
-  },
-  "pulau-poncan": {
-    bahari: 4,
-    alam: 1,
-    aktif: 2,
-    santai: 3,
-    foto: 3,
-    ramai: 3,
-    sedang: 3,
-  },
-  "pulau-kalimantung-na-menek": {
-    bahari: 4,
-    alam: 3,
-    aktif: 2,
-    santai: 1,
-    foto: 3,
-    sunyi: 3,
-    sedang: 2,
-    jauh: 2,
-  },
-  "pantai-pandan": {
-    bahari: 4,
-    aktif: 1,
-    santai: 3,
-    foto: 3,
-    ramai: 4,
-    sedang: 3,
-  },
-  "pulau-badalu": {
-    bahari: 3,
-    alam: 3,
-    aktif: 2,
-    santai: 1,
-    foto: 1,
-    sunyi: 4,
-    jauh: 3,
-  },
-  "pulo-bangke": {
-    bahari: 3,
-    alam: 3,
-    aktif: 2,
-    santai: 1,
-    foto: 1,
-    sunyi: 4,
-    jauh: 3,
-  },
-  "pantai-pulau-putri": {
-    bahari: 3,
-    alam: 1,
-    aktif: 1,
-    santai: 4,
-    foto: 3,
-    sunyi: 3,
-    jauh: 2,
-  },
-  "pantai-ujung-sibolga": { bahari: 3, santai: 4, foto: 4, ramai: 3, dekat: 5 },
-  "pantai-kalangan-indah": {
-    bahari: 3,
-    alam: 1,
-    aktif: 1,
-    santai: 3,
-    foto: 2,
-    sunyi: 2,
-    ramai: 1,
-    sedang: 2,
-  },
-  "pantai-pandaratan-pondok-batu": {
-    bahari: 3,
-    alam: 2,
-    aktif: 1,
-    santai: 2,
-    foto: 3,
-    sunyi: 2,
-    ramai: 1,
-    sedang: 2,
-  },
-  "pasir-putih-pandaratan": {
-    bahari: 3,
-    alam: 1,
-    santai: 3,
-    foto: 2,
-    sunyi: 2,
-    ramai: 1,
-    sedang: 2,
-  },
-  "pantai-binasi": {
-    bahari: 3,
-    alam: 4,
-    aktif: 1,
-    santai: 3,
-    foto: 2,
-    sunyi: 5,
-    jauh: 5,
-  },
-  "pantai-pelabuhan-lama": {
-    bahari: 2,
-    santai: 2,
-    foto: 2,
-    sejarah: 2,
-    sunyi: 1,
-    ramai: 1,
-    dekat: 5,
-  },
-  "bukit-tor-simarbarimbing": {
-    alam: 4,
-    aktif: 3,
-    santai: 2,
-    foto: 4,
-    sunyi: 2,
-    ramai: 1,
-    dekat: 2,
-  },
-  "bukit-panomboman": {
-    alam: 3,
-    aktif: 3,
-    santai: 1,
-    foto: 3,
-    sunyi: 2,
-    dekat: 2,
-  },
-  "puncak-gm-panggabean": {
-    alam: 4,
-    aktif: 3,
-    santai: 1,
-    foto: 4,
-    sunyi: 2,
-    sedang: 2,
-  },
-  "air-terjun-sihobuk": {
-    alam: 4,
-    aktif: 3,
-    santai: 1,
-    foto: 2,
-    sunyi: 3,
-    sedang: 2,
-  },
-  "air-terjun-labuhan-sonang": {
-    alam: 4,
-    aktif: 3,
-    santai: 1,
-    foto: 2,
-    sunyi: 3,
-    jauh: 2,
-  },
-  "tangga-seratus": {
-    alam: 1,
-    aktif: 1,
-    santai: 2,
-    foto: 4,
-    sejarah: 3,
-    ramai: 3,
-    dekat: 5,
-  },
-  "benteng-jepang-bukit-ketapang": {
-    alam: 2,
-    aktif: 2,
-    santai: 1,
-    foto: 3,
-    sejarah: 4,
-    sunyi: 2,
-    dekat: 2,
-  },
-  "batu-lubang-sibolga": {
-    alam: 1,
-    santai: 2,
-    foto: 3,
-    sejarah: 5,
-    sunyi: 1,
-    ramai: 1,
-    dekat: 3,
-  },
-};
+export const locations: Location[] = locationSeeds.map(
+  ({ imageCount = 0, ...loc }) => ({
+    ...loc,
+    images: Array.from(
+      { length: imageCount },
+      (_, i) => `/images/map/${loc.id}/${i + 1}.webp`,
+    ),
+  }),
+);

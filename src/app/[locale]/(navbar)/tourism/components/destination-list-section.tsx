@@ -18,6 +18,7 @@ export async function DestinationListSection() {
 
   return (
     <Section containerClassName="max-w-none gap-0 p-0 md:px-0">
+      <h2 className="sr-only">{t("destinations.heading")}</h2>
       {destinations.map((destination, index) => (
         <article
           key={destination.name}
@@ -30,7 +31,10 @@ export async function DestinationListSection() {
             )}
           >
             <Image
-              src={destinationImageSources[index]}
+              src={
+                destinationImageSources[index] ??
+                destinationImageSources[destinationImageSources.length - 1]
+              }
               alt={destination.alt}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -46,15 +50,11 @@ export async function DestinationListSection() {
                 : "bg-secondary text-secondary-foreground",
             )}
           >
-            <p className={cn("text-sm text-primary-foreground uppercase")}>
-              {destination.label}
-            </p>
+            <p className="text-sm uppercase">{destination.label}</p>
             <h3 className="font-serif text-4xl tracking-tighter md:text-5xl">
               {destination.name}
             </h3>
-            <p className={cn("max-w-md text-primary-foreground/75")}>
-              {destination.description}
-            </p>
+            <p className="max-w-md opacity-75">{destination.description}</p>
           </div>
         </article>
       ))}

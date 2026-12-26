@@ -1,16 +1,19 @@
 import type { MetadataRoute } from "next";
 
 import { routing } from "@/i18n/routing";
+import { archetypeCodes } from "@/lib/pathfinder";
 import { SITE_URL } from "@/lib/site";
 
 const ROUTES = [
   "",
   "pathfinder",
+  ...archetypeCodes.map((code) => `pathfinder/${code.toLowerCase()}`),
   "history",
   "map",
   "atlas",
   "gallery",
   "tourism",
+  "programs",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -26,11 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: route === "" ? "monthly" : "yearly",
       priority: route === "" ? 1 : 0.8,
       alternates: {
-        languages: Object.fromEntries(
-          routing.locales.flatMap((l) =>
-            l !== canonicalLocale ? [[l, `${SITE_URL}/${l}${path}`]] : [],
+        languages: {
+          ...Object.fromEntries(
+            routing.locales.map((l) => [l, `${SITE_URL}/${l}${path}`]),
           ),
-        ),
+          "x-default": url,
+        },
       },
     };
   });

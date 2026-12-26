@@ -1,67 +1,72 @@
-import { readdir, readFile } from "node:fs/promises";
-import { join, relative } from "node:path";
-
 import { getRequestConfig } from "next-intl/server";
 
 import { type Locale, routing } from "./routing";
 
-type MessageTree = Record<string, unknown>;
+type JsonModule = { default: Record<string, unknown> };
 
-async function loadMessagesForLocale(locale: string): Promise<MessageTree> {
-  const srcDir = join(process.cwd(), "src");
-  const files = await collectMessageFiles(srcDir, locale);
-  const contents = await Promise.all(
-    files.map(async ({ path }) => {
-      const raw = await readFile(path, "utf8");
-      try {
-        return JSON.parse(raw) as MessageTree;
-      } catch (e) {
-        throw new Error(
-          `i18n: invalid JSON in ${relative(srcDir, path)}: ${(e as Error).message}`,
-          { cause: e },
-        );
-      }
-    }),
-  );
-  const messages: MessageTree = {};
-  for (let i = 0; i < files.length; i++) {
-    const { path, namespace } = files[i];
-    if (namespace in messages) {
-      throw new Error(
-        `i18n: duplicate namespace "${namespace}" from ${relative(srcDir, path)}`,
-      );
-    }
-    messages[namespace] = contents[i];
-  }
-  return messages;
-}
+const entry = (ns: string) => (m: JsonModule) => [ns, m.default] as const;
 
-type MessageFileEntry = { path: string; namespace: string };
+async function loadMessagesForLocale(
+  locale: Locale,
+): Promise<Record<string, unknown>> {
+  const entries = await Promise.all([
+    import(
+      `@/app/[locale]/(components)/adventure-section/messages/${locale}.json`
+    ).then(entry("adventure-section")),
+    import(
+      `@/app/[locale]/(components)/checkboard-section/messages/${locale}.json`
+    ).then(entry("checkboard-section")),
+    import(
+      `@/app/[locale]/(components)/experience-section/messages/${locale}.json`
+    ).then(entry("experience-section")),
+    import(`@/app/[locale]/(components)/footer/messages/${locale}.json`).then(
+      entry("footer"),
+    ),
+    import(
+      `@/app/[locale]/(components)/hero-section/messages/${locale}.json`
+    ).then(entry("hero-section")),
+    import(
+      `@/app/[locale]/(components)/history-section/messages/${locale}.json`
+    ).then(entry("history-section")),
+    import(
+      `@/app/[locale]/(components)/instagram-section/messages/${locale}.json`
+    ).then(entry("instagram-section")),
+    import(`@/app/[locale]/(components)/navbar/messages/${locale}.json`).then(
+      entry("navbar"),
+    ),
+    import(
+      `@/app/[locale]/(components)/sponsors-section/messages/${locale}.json`
+    ).then(entry("sponsors-section")),
+    import(`@/app/[locale]/(navbar)/atlas/messages/${locale}.json`).then(
+      entry("atlas"),
+    ),
+    import(`@/app/[locale]/(navbar)/gallery/messages/${locale}.json`).then(
+      entry("gallery"),
+    ),
+    import(`@/app/[locale]/(navbar)/history/messages/${locale}.json`).then(
+      entry("history"),
+    ),
+    import(`@/app/[locale]/(navbar)/pathfinder/messages/${locale}.json`).then(
+      entry("pathfinder"),
+    ),
+    import(`@/app/[locale]/(navbar)/programs/messages/${locale}.json`).then(
+      entry("programs"),
+    ),
+    import(`@/app/[locale]/(navbar)/tourism/messages/${locale}.json`).then(
+      entry("tourism"),
+    ),
+    import(`@/app/[locale]/(no-navbar)/map/messages/${locale}.json`).then(
+      entry("map"),
+    ),
+    import(`@/app/[locale]/layout/messages/${locale}.json`).then(
+      entry("layout"),
+    ),
+    import(`@/app/[locale]/not-found/messages/${locale}.json`).then(
+      entry("not-found"),
+    ),
+  ]);
 
-async function collectMessageFiles(
-  dir: string,
-  locale: string,
-): Promise<MessageFileEntry[]> {
-  const children = await readdir(dir, { withFileTypes: true });
-  const nested = await Promise.all(
-    children.map(async (entry) => {
-      const fullPath = join(dir, entry.name);
-      if (!entry.isDirectory()) return [];
-      if (entry.name === "messages") {
-        const file = join(fullPath, `${locale}.json`);
-        const componentFolder = dir.split(/[\\/]/).pop() ?? "";
-        const namespace = normalizeNamespace(componentFolder, entry.name);
-        return [{ path: file, namespace }] as MessageFileEntry[];
-      }
-      return collectMessageFiles(fullPath, locale);
-    }),
-  );
-  return nested.flat();
-}
-
-function normalizeNamespace(componentFolder: string, messagesFolder: string) {
-  const raw = componentFolder.replace(/^\(|\)$/g, "").trim();
-  return raw || messagesFolder;
+  return Object.fromEntries(entries);
 }
 
 function isLocale(value: string | undefined): value is Locale {

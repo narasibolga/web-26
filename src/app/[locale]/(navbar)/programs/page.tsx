@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Image from "next/image";
 
+import { PageHero } from "@/app/[locale]/(components)/_primitives/page-hero";
 import { Container } from "@/components/layout/container";
 import { PageBreadcrumb } from "@/components/page-breadcrumb";
 import {
@@ -39,28 +39,13 @@ export default async function ProgramsPage({ params }: Props) {
 
   return (
     <main>
-      <section className="relative">
-        <Container
-          className="flex min-h-[80svh] flex-col justify-end pb-6"
-          render={<div />}
-        >
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/images/programs/cover.webp"
-              alt={t("hero.imageAlt")}
-              fill
-              preload
-              className="pointer-events-none h-full w-full object-cover select-none"
-              sizes="100vw"
-            />
-            <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-black/40" />
-          </div>
-
-          <h1 className="z-10 mt-auto mb-4 text-center font-serif text-5xl tracking-tighter text-white text-shadow-2xs">
-            {t("hero.heading")}
-          </h1>
-        </Container>
-      </section>
+      <PageHero
+        imageSrc="/images/programs/cover.webp"
+        imageAlt={t("hero.imageAlt")}
+        heading={t("hero.heading")}
+        containerClassName="pb-6"
+        headingClassName="mb-4"
+      />
 
       <section className="bg-background">
         <Container className="pt-8">

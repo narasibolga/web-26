@@ -58,5 +58,97 @@
       "name": "The Drifter",
       "blurb": "You let the current take you somewhere far and unhurried, where the reef is alive and the island asks nothing of you."
     }
+  },
+  "questions": {
+    "q1-vibes": {
+      "prompt": "What kind of holiday are you looking for?",
+      "answers": {
+        "sunyi-alami": "Quiet and natural",
+        "laut-pantai": "Sea and beach",
+        "sejarah-budaya": "History and culture",
+        "petualangan": "Adventure and trekking"
+      }
+    },
+    "q2-jarak": {
+      "prompt": "How far will you go from central Sibolga?",
+      "answers": {
+        "deket": "Nearby, up to 5 km",
+        "not-that-far": "10–30 minutes away",
+        "lumayan-jauh": "30–60 minutes away",
+        "jauh-kapal": "Over an hour by boat"
+      }
+    },
+    "q3-aktivitas": {
+      "prompt": "What do you like doing on holiday?",
+      "answers": {
+        "foto-konten": "Taking photos and videos",
+        "snorkeling": "Swimming and snorkeling",
+        "trekking": "Trekking and hiking",
+        "santai-aja": "Relaxing"
+      }
+    },
+    "q4-keramaian": {
+      "prompt": "What kind of place do you prefer?",
+      "answers": {
+        "ramai-meriah": "Busy and lively",
+        "sepi-hidden-gem": "Quiet and hidden",
+        "seru-rame": "Fun for a group",
+        "solo-berdua": "Good for one or two people"
+      }
+    },
+    "q5-prioritas": {
+      "prompt": "What matters most in a destination?",
+      "answers": {
+        "gratis-murah": "Free or affordable",
+        "air-terjun-sungai": "A waterfall or river",
+        "view-laut-pulau": "Sea and island views",
+        "nilai-sejarah": "History and character"
+      }
+    },
+    "q6-fisik": {
+      "prompt": "How active do you want to be?",
+      "answers": {
+        "santai-gamau-capek": "Take it easy",
+        "jalan-kaki-ringan": "Some light walking",
+        "naik-turun-bukit": "Hiking up and down hills",
+        "basah-basahan": "Getting in the water"
+      }
+    },
+    "q7-timing": {
+      "prompt": "When do you prefer to travel?",
+      "answers": {
+        "pagi-siang": "Morning to midday",
+        "sore-senja": "Afternoon to sunset",
+        "full-weekend": "A full weekend",
+        "fleksibel": "Any time"
+      }
+    },
+    "q8-teman": {
+      "prompt": "Who do you usually travel with?",
+      "answers": {
+        "sendiri": "On my own",
+        "berdua": "A partner or close friend",
+        "grup-kecil": "A small group of 3–5",
+        "keluarga": "Family"
+      }
+    },
+    "q9-alam": {
+      "prompt": "Which part of nature do you love most?",
+      "answers": {
+        "laut-karang": "Blue sea and coral reefs",
+        "hutan-rindang": "Shady forests",
+        "bukit-panorama": "Views from a hilltop",
+        "air-terjun-aliran": "Waterfalls and streams"
+      }
+    },
+    "q10-momen": {
+      "prompt": "What do you remember most after a trip?",
+      "answers": {
+        "foto-video": "Great photos and videos",
+        "damai-lepas": "Feeling calm and refreshed",
+        "adrenalin-proud": "Overcoming a challenge",
+        "bareng-orang-tersayang": "Time with loved ones"
+      }
+    }
   }
 }

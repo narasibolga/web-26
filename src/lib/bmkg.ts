@@ -40,20 +40,32 @@ export function withinBounds(lat: number, lng: number): boolean {
   );
 }
 
-export function parseDepth(raw: string | number | undefined): number {
+function parseFloatLocale(
+  raw: string | number | undefined,
+  stripUnits = false,
+): number {
   if (raw == null) return 0;
-  const n = Number.parseFloat(
-    String(raw)
-      .replace(/[^0-9.,-]/g, "")
-      .replace(",", "."),
-  );
+  const cleaned = stripUnits
+    ? String(raw).replace(/[^0-9.,-]/g, "")
+    : String(raw);
+  const n = Number.parseFloat(cleaned.replace(",", "."));
   return Number.isFinite(n) ? n : 0;
 }
 
+export function parseDepth(raw: string | number | undefined): number {
+  return parseFloatLocale(raw, true);
+}
+
 export function parseMagnitude(raw: string | number | undefined): number {
-  if (raw == null) return 0;
-  const n = Number.parseFloat(String(raw).replace(",", "."));
-  return Number.isFinite(n) ? n : 0;
+  return parseFloatLocale(raw);
+}
+
+function hasTsunamiPotential(potensi: string | undefined): boolean {
+  if (!potensi) return false;
+  return (
+    !/tidak\s+berpotensi\s+tsunami/i.test(potensi) &&
+    /berpotensi\s+tsunami/i.test(potensi)
+  );
 }
 
 export function parseCoordinates(raw: string | number | undefined): {
@@ -85,17 +97,23 @@ export function toEarthquake(g: RawGempa): Earthquake | null {
     region: g.Wilayah ?? "",
     datetime,
     felt: g.Dirasakan,
-    tsunamiPotential: /berpotensi tsunami/i.test(g.Potensi ?? ""),
+    tsunamiPotential: hasTsunamiPotential(g.Potensi),
   };
 }
 
 export function dedupeByDatetime(events: Earthquake[]): Earthquake[] {
-  const seen = new Set<string>();
-  const out: Earthquake[] = [];
+  const byDatetime = new Map<string, Earthquake>();
   for (const e of events) {
-    if (seen.has(e.datetime)) continue;
-    seen.add(e.datetime);
-    out.push(e);
+    const prev = byDatetime.get(e.datetime);
+    if (!prev) {
+      byDatetime.set(e.datetime, e);
+    } else {
+      byDatetime.set(e.datetime, {
+        ...prev,
+        felt: prev.felt ?? e.felt,
+        tsunamiPotential: prev.tsunamiPotential || e.tsunamiPotential,
+      });
+    }
   }
-  return out;
+  return [...byDatetime.values()];
 }

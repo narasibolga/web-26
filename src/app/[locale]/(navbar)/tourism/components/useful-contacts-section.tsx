@@ -37,23 +37,28 @@ export async function UsefulContactsSection() {
           >
             <span className="py-2 leading-7">{contact.name}</span>
             <span className="flex flex-col">
-              {contact.numbers.map(({ number, href }) => (
-                <a
-                  key={href}
-                  href={href}
-                  className="flex items-center justify-between gap-4 py-2 text-xl leading-7 font-medium tabular-nums underline-offset-4 hover:underline sm:justify-end"
-                >
-                  {number}
-                  <HugeiconsIcon
-                    icon={actionIcons[contact.action]}
-                    className="size-5 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span className="sr-only">
-                    {t(`contacts.${contact.action}`)} {contact.name}
-                  </span>
-                </a>
-              ))}
+              {contact.numbers.map(({ number, href }) => {
+                const isExternal = href.startsWith("http");
+                return (
+                  <a
+                    key={href}
+                    href={href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    className="flex items-center justify-between gap-4 py-2 text-xl leading-7 font-medium tabular-nums underline-offset-4 hover:underline sm:justify-end"
+                  >
+                    {number}
+                    <HugeiconsIcon
+                      icon={actionIcons[contact.action]}
+                      className="size-5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="sr-only">
+                      {t(`contacts.${contact.action}`)} {contact.name}
+                    </span>
+                  </a>
+                );
+              })}
             </span>
           </li>
         ))}

@@ -6,13 +6,10 @@ import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { COPYRIGHT, INSTAGRAM_URL, NAV_LINKS } from "@/lib/site";
 
 const pageLinks = [
-  { key: "home", href: "/" },
-  { key: "map", href: "/map" },
-  { key: "atlas", href: "/atlas" },
-  { key: "history", href: "/history" },
-  { key: "programs", href: "/programs" },
+  ...NAV_LINKS.slice(0, 5),
   { key: "tourism", href: "/tourism" },
   { key: "pathfinder", href: "/pathfinder" },
   { key: "gallery", href: "/gallery" },
@@ -40,8 +37,11 @@ export async function Footer() {
             />
           </div>
 
-          <nav className="md:col-span-3">
-            <h2 className="mb-6 text-sm font-semibold tracking-wider text-background/60 uppercase">
+          <nav aria-labelledby="footer-nav-heading" className="md:col-span-3">
+            <h2
+              id="footer-nav-heading"
+              className="mb-6 text-sm font-semibold tracking-wider text-background/60 uppercase"
+            >
               {t("headings.navigation")}
             </h2>
             <ul className="flex flex-col gap-3">
@@ -67,7 +67,7 @@ export async function Footer() {
             <div className="flex flex-col gap-3 text-sm tracking-wider text-background uppercase">
               <p className="leading-relaxed">{t("contact.address")}</p>
               <a
-                href="https://instagram.com/narasibolga"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-fit opacity-50 transition-opacity hover:opacity-70"
@@ -114,7 +114,7 @@ export async function Footer() {
 
         <div className="flex flex-col items-start justify-between gap-6 border-t border-background/10 pt-8 md:flex-row md:items-center">
           <span className="text-xs tracking-wider text-background/60 uppercase">
-            © 2026 KKN PPM UGM NaraSibolga
+            {COPYRIGHT}
           </span>
         </div>
       </Container>

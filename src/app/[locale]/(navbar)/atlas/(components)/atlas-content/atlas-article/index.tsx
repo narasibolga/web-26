@@ -3,11 +3,10 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
+import { ArticleIntroSection } from "@/app/[locale]/(components)/_primitives/article-intro-section";
+import { SectionHeading } from "@/app/[locale]/(components)/_primitives/section-heading";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
-
-import { ArticleIntroSection } from "../../../../../(components)/_primitives/article-intro-section";
-import { SectionHeading } from "../../../../../(components)/_primitives/section-heading";
 
 const maps = [
   {
@@ -91,7 +90,7 @@ export async function AtlasArticle() {
                     href={pdf}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={t("actions.viewPdf")}
+                    aria-label={`${t("actions.viewPdf")}: ${t(`maps.${index}.title`)}`}
                   />
                 }
               >

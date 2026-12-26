@@ -74,6 +74,7 @@
     "notes": "Perlu diketahui"
   },
   "clusterLabel": "{count} tempat, perbesar",
+  "photoAlt": "{name}, foto {index}",
   "directions": "Rute",
   "share": "Bagikan",
   "linkCopied": "Tautan disalin"

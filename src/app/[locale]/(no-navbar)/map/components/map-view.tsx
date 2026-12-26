@@ -4,13 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { FeatureCollection } from "geojson";
 import { setWorkerUrl } from "maplibre-gl";
 import { useLocale } from "next-intl";
-import {
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   Layer,
   type LayerProps,
@@ -102,20 +96,6 @@ function occluderData(groups: MarkerGroup[]): FeatureCollection {
   };
 }
 
-function subscribeToReducedMotion(onStoreChange: () => void) {
-  const mediaQuery = window.matchMedia(REDUCE_MOTION_QUERY);
-  mediaQuery.addEventListener("change", onStoreChange);
-  return () => mediaQuery.removeEventListener("change", onStoreChange);
-}
-
-function getReducedMotionSnapshot() {
-  return window.matchMedia(REDUCE_MOTION_QUERY).matches;
-}
-
-function getReducedMotionServerSnapshot() {
-  return false;
-}
-
 type MapViewProps = {
   items: MapItem[];
   mode: MapMode;
@@ -135,13 +115,8 @@ export function MapView({
   const locale = useLocale();
   const mapRef = useRef<MapRef>(null);
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  const reduceMotion = useMediaQuery(REDUCE_MOTION_QUERY);
   const [groups, setGroups] = useState<MarkerGroup[] | null>(null);
-
-  const reduceMotion = useSyncExternalStore(
-    subscribeToReducedMotion,
-    getReducedMotionSnapshot,
-    getReducedMotionServerSnapshot,
-  );
 
   const base =
     items.length === 1
@@ -166,10 +141,13 @@ export function MapView({
     if (map) setGroups(groupMarkers(map, items, selectedId));
   }
 
-  const onGroupInputsChange = useEffectEvent(regroup);
+  const syncGroups = useEffectEvent(() => {
+    const map = mapRef.current?.getMap();
+    if (map) setGroups(groupMarkers(map, items, selectedId));
+  });
 
   useEffect(() => {
-    onGroupInputsChange();
+    syncGroups();
   }, [items, selectedId]);
 
   const camera = useMapCamera({
@@ -184,10 +162,17 @@ export function MapView({
 
   function handleLoad() {
     const map = mapRef.current?.getMap();
-    map?.setPaintProperty("water", "fill-color", WATER_COLOR);
-    map?.setPaintProperty("background", "background-color", LAND_COLOR);
-    for (const id of HIDDEN_LAYERS)
-      map?.setLayoutProperty(id, "visibility", "none");
+    if (map) {
+      if (map.getLayer("water")) {
+        map.setPaintProperty("water", "fill-color", WATER_COLOR);
+      }
+      if (map.getLayer("background")) {
+        map.setPaintProperty("background", "background-color", LAND_COLOR);
+      }
+      for (const id of HIDDEN_LAYERS) {
+        if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "none");
+      }
+    }
     regroup();
     camera.onLoaded();
   }

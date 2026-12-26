@@ -85,8 +85,8 @@ export async function TimelineSection() {
   const t = await getTranslations("tourism");
   return (
     <Section
-      className="bg-primary"
-      containerClassName="items-center gap-10 text-center text-secondary-foreground"
+      className="bg-primary text-primary-foreground"
+      containerClassName="items-center gap-10 text-center"
     >
       <SectionHeading className="max-w-2xl text-balance">
         {t("timeline.heading")}
@@ -97,14 +97,14 @@ export async function TimelineSection() {
           <section key={period.periodKey}>
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-5">
               <span
-                className="w-full border-t border-secondary-foreground/40"
+                className="w-full border-t border-primary-foreground/40"
                 aria-hidden="true"
               />
               <h3 className="font-serif text-2xl italic opacity-70 sm:text-3xl">
                 {t(`timeline.periods.${period.periodKey}`)}
               </h3>
               <span
-                className="w-full border-t border-secondary-foreground/40"
+                className="w-full border-t border-primary-foreground/40"
                 aria-hidden="true"
               />
             </div>
@@ -112,7 +112,7 @@ export async function TimelineSection() {
               {period.items.map((item) => (
                 <li
                   key={item.activityKey}
-                  className="grid gap-3 border-secondary-foreground/25 py-4 sm:grid-cols-[12rem_1fr_auto] sm:items-center sm:gap-8"
+                  className="grid gap-3 border-primary-foreground/25 py-4 sm:grid-cols-[12rem_1fr_auto] sm:items-center sm:gap-8"
                 >
                   <time className="font-sans text-sm tracking-widest tabular-nums opacity-70">
                     {item.time}
@@ -121,10 +121,7 @@ export async function TimelineSection() {
                     {t(`timeline.items.${item.activityKey}`)}
                   </p>
                   {item.indicators.length > 0 && (
-                    <ul
-                      className="flex gap-3 text-secondary-foreground/70"
-                      aria-label={t("timeline.heading")}
-                    >
+                    <ul className="flex gap-3 text-primary-foreground/70">
                       {item.indicators.map((key) => {
                         const indicator = indicators[key];
                         const label = t(
@@ -146,6 +143,7 @@ export async function TimelineSection() {
                                 <HugeiconsIcon
                                   icon={indicator.icon}
                                   className="size-6"
+                                  aria-hidden="true"
                                 />
                               </TooltipTrigger>
                               <TooltipContent>{label}</TooltipContent>

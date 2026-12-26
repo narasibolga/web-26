@@ -3,6 +3,13 @@ import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 
+const CARDINALS = [
+  { label: "N", x: 100, y: 32, size: 14, weight: 600 },
+  { label: "S", x: 100, y: 176, size: 12, weight: 500 },
+  { label: "W", x: 28, y: 105, size: 12, weight: 500 },
+  { label: "E", x: 172, y: 105, size: 12, weight: 500 },
+] as const;
+
 export default async function NotFound() {
   const t = await getTranslations("not-found");
 
@@ -27,7 +34,7 @@ export default async function NotFound() {
               strokeWidth="2"
               strokeDasharray="6 8"
             />
-            {Array.from({ length: 12 }).map((_, i) => {
+            {Array.from({ length: 12 }, (_, i) => {
               const angle = (i * 30 * Math.PI) / 180;
               const inner = 78;
               const outer = i % 3 === 0 ? 68 : 74;
@@ -46,50 +53,20 @@ export default async function NotFound() {
             })}
           </g>
 
-          <text
-            x="100"
-            y="32"
-            textAnchor="middle"
-            fill="currentColor"
-            fontSize="14"
-            fontWeight="600"
-            letterSpacing="0.05em"
-          >
-            N
-          </text>
-          <text
-            x="100"
-            y="176"
-            textAnchor="middle"
-            fill="currentColor"
-            fontSize="12"
-            fontWeight="500"
-            letterSpacing="0.05em"
-          >
-            S
-          </text>
-          <text
-            x="28"
-            y="105"
-            textAnchor="middle"
-            fill="currentColor"
-            fontSize="12"
-            fontWeight="500"
-            letterSpacing="0.05em"
-          >
-            W
-          </text>
-          <text
-            x="172"
-            y="105"
-            textAnchor="middle"
-            fill="currentColor"
-            fontSize="12"
-            fontWeight="500"
-            letterSpacing="0.05em"
-          >
-            E
-          </text>
+          {CARDINALS.map(({ label, x, y, size, weight }) => (
+            <text
+              key={label}
+              x={x}
+              y={y}
+              textAnchor="middle"
+              fill="currentColor"
+              fontSize={size}
+              fontWeight={weight}
+              letterSpacing="0.05em"
+            >
+              {label}
+            </text>
+          ))}
 
           <g className="compass-needle origin-center">
             <polygon
@@ -105,7 +82,7 @@ export default async function NotFound() {
               cx="100"
               cy="100"
               r="5"
-              fill="hsl(var(--background))"
+              fill="var(--background)"
               stroke="currentColor"
               strokeWidth="2"
             />
@@ -126,43 +103,6 @@ export default async function NotFound() {
       >
         {t("backHome")}
       </Button>
-
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-        @keyframes compass-ring-spin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        @keyframes compass-needle-search {
-          0%, 100% { transform: rotate(-22deg); }
-          50% { transform: rotate(22deg); }
-        }
-        @keyframes compass-float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-6px); }
-        }
-        .compass-ring {
-          animation: compass-ring-spin 24s linear infinite;
-          transform-origin: 100px 100px;
-        }
-        .compass-needle {
-          animation: compass-needle-search 3s ease-in-out infinite;
-          transform-origin: 100px 100px;
-        }
-        .compass-float {
-          animation: compass-float 4s ease-in-out infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .compass-ring,
-          .compass-needle,
-          .compass-float {
-            animation: none;
-          }
-        }
-      `,
-        }}
-      />
     </main>
   );
 }

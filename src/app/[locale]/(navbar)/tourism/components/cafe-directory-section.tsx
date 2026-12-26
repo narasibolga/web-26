@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { Section } from "../../../(components)/_primitives/section";
 import { SectionHeading } from "../../../(components)/_primitives/section-heading";
+import { DetailRow } from "./detail-row";
 
 type Cafe = {
   name: string;
@@ -39,12 +40,21 @@ export async function CafeDirectorySection() {
               {cafe.address}
             </p>
             <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
-              <DirectoryDetail label={t("cafes.hours")} value={cafe.hours} />
-              <DirectoryDetail label={t("cafes.price")} value={cafe.price} />
-              <DirectoryDetail
+              <DetailRow
+                label={t("cafes.hours")}
+                value={cafe.hours}
+                labelClassName="text-secondary-foreground/50"
+              />
+              <DetailRow
+                label={t("cafes.price")}
+                value={cafe.price}
+                labelClassName="text-secondary-foreground/50"
+              />
+              <DetailRow
                 label={t("cafes.suitableFor")}
                 value={cafe.suitableFor}
                 className="col-span-2"
+                labelClassName="text-secondary-foreground/50"
               />
             </dl>
             {(cafe.contact || cafe.social) && (
@@ -61,13 +71,14 @@ export async function CafeDirectorySection() {
                   <a
                     href={cafe.social.href}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 underline-offset-4 hover:underline"
                   >
                     {cafe.social.label}
                     <HugeiconsIcon
                       icon={ExternalLinkIcon}
                       className="size-3.5"
+                      aria-hidden="true"
                     />
                   </a>
                 )}
@@ -77,24 +88,5 @@ export async function CafeDirectorySection() {
         ))}
       </div>
     </Section>
-  );
-}
-
-function DirectoryDetail({
-  label,
-  value,
-  className,
-}: {
-  label: string;
-  value: string;
-  className?: string;
-}) {
-  return (
-    <div className={className}>
-      <dt className="text-xs text-secondary-foreground/50 uppercase">
-        {label}
-      </dt>
-      <dd className="mt-1 font-heading leading-6">{value}</dd>
-    </div>
   );
 }

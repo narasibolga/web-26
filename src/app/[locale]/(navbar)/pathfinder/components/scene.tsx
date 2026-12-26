@@ -3,9 +3,8 @@
 import { Location01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "cn";
-import { useLocale } from "next-intl";
 import Image from "next/image";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { resolveScene, type ScenePhoto } from "@/lib/pathfinder";
 
@@ -26,22 +25,22 @@ export function Scene({
   className,
   children,
 }: SceneProps) {
-  const locale = useLocale();
   const requested = resolveScene(photo);
   const [base, setBase] = useState(requested);
   const [incoming, setIncoming] = useState<typeof requested>(null);
-  const [loaded, setLoaded] = useState<ReadonlySet<string>>(new Set());
+  const loadedRef = useRef<Set<string>>(new Set());
 
-  // One fade at a time, and only once the next photo is ready to paint. If the
-  // request changes mid-fade, the running fade finishes and then moves on.
-  if (
-    requested &&
-    !incoming &&
-    requested.src !== base?.src &&
-    loaded.has(requested.src)
-  ) {
-    setIncoming(requested);
-  }
+  // One fade at a time, and only once the next photo is ready to paint.
+  useEffect(() => {
+    if (
+      requested &&
+      !incoming &&
+      requested.src !== base?.src &&
+      loadedRef.current.has(requested.src)
+    ) {
+      setIncoming(requested);
+    }
+  }, [requested, incoming, base]);
 
   const scenes = new Map(
     [base, incoming, requested, ...upcoming.map(resolveScene)].flatMap(
@@ -75,10 +74,22 @@ export function Scene({
               sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
               style={{ objectPosition: focus }}
               loading="eager"
-              onLoad={() => setLoaded((prev) => new Set(prev).add(src))}
+              onLoad={() => {
+                loadedRef.current.add(src);
+                if (
+                  requested &&
+                  src === requested.src &&
+                  !incoming &&
+                  src !== base?.src
+                ) {
+                  setIncoming(requested);
+                }
+              }}
               onAnimationEnd={() => {
-                setBase(incoming);
-                setIncoming(null);
+                if (incoming && src === incoming.src) {
+                  setBase(incoming);
+                  setIncoming(null);
+                }
               }}
               className={cn(
                 "pointer-events-none object-cover select-none",
@@ -99,7 +110,7 @@ export function Scene({
         {showPlace && place && (
           <p className="flex items-center gap-1.5 text-sm text-white/80">
             <HugeiconsIcon icon={Location01Icon} size={16} aria-hidden="true" />
-            {place.name[locale]}
+            {place.name}
           </p>
         )}
       </div>

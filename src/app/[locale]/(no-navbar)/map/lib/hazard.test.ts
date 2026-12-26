@@ -74,7 +74,7 @@ describe("normalizeLocations", () => {
         id: "loc1",
         lat: 1.5,
         lng: 98.5,
-        name: { en: "Beach", id: "Pantai" },
+        name: "Beach",
         category: "bahari",
         images: ["/img1.webp"],
         description: { en: "desc", id: "desc id" },
@@ -85,7 +85,7 @@ describe("normalizeLocations", () => {
       },
     ]);
     expect(items[0].mode).toBe("tourism");
-    expect(items[0].label.en).toBe("Beach");
+    expect(items[0].label).toBe("Beach");
     expect(items[0].category).toBe("bahari");
     expect(items[0].address).toBe("Jl. Example No. 1");
     expect(items[0].visitInfo?.admission?.id).toBe("Gratis");

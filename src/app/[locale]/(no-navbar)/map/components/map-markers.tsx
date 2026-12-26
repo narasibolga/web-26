@@ -3,7 +3,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "cn";
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Marker, type MarkerEvent } from "react-map-gl/maplibre";
 
 import {
@@ -81,7 +81,6 @@ export function MapMarkers({
   onZoomInto,
 }: MapMarkersProps) {
   const t = useTranslations("map");
-  const locale = useLocale();
 
   return groups.map((group) => {
     if (group.items.length > 1) {
@@ -142,7 +141,8 @@ export function MapMarkers({
         <button
           type="button"
           className="group relative flex size-11 items-center justify-center"
-          aria-label={item.label[locale]}
+          aria-pressed={isActive}
+          aria-label={item.label}
         >
           <span
             aria-hidden="true"
@@ -165,9 +165,7 @@ export function MapMarkers({
               aria-hidden="true"
               className="pointer-events-none absolute top-full mt-2 max-w-48 truncate rounded-full border border-foreground/10 bg-background px-2.5 py-1 font-sans text-[0.8125rem] font-semibold text-foreground shadow-md"
             >
-              {item.mode === "hazard"
-                ? quakeMagnitude(item.quake)
-                : item.label[locale]}
+              {item.mode === "hazard" ? quakeMagnitude(item.quake) : item.label}
             </span>
           )}
         </button>

@@ -31,7 +31,7 @@ export default async function Home({ params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <>
+    <main>
       <Hero />
       <ExperienceSection />
       <CheckboardSection />
@@ -39,6 +39,6 @@ export default async function Home({ params }: Props) {
       <AdventureSection />
       <HistorySection />
       <InstagramSection />
-    </>
+    </main>
   );
 }

@@ -74,6 +74,7 @@
     "notes": "Good to know"
   },
   "clusterLabel": "{count} places, zoom in",
+  "photoAlt": "{name}, photo {index}",
   "directions": "Directions",
   "share": "Share",
   "linkCopied": "Link copied"

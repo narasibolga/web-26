@@ -48,14 +48,18 @@ export async function PackageOptionsSection() {
             <a
               href={item.href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className={cn(
                 buttonVariants({ variant: "tertiary", size: "sm" }),
                 "w-fit",
               )}
             >
               {t("packages.open")}
-              <HugeiconsIcon icon={ExternalLinkIcon} data-icon="inline-end" />
+              <HugeiconsIcon
+                icon={ExternalLinkIcon}
+                data-icon="inline-end"
+                aria-hidden="true"
+              />
             </a>
           </article>
         ))}

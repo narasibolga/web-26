@@ -39,10 +39,7 @@ function Carousel({
   className,
   ...props
 }: React.ComponentProps<typeof CarouselPrimitive.Carousel>) {
-  const layout = React.useMemo(
-    () => ({ orientation, align }),
-    [orientation, align],
-  );
+  const layout = { orientation, align };
 
   return (
     <CarouselLayoutContext.Provider value={layout}>
@@ -154,13 +151,10 @@ function CarouselNext({
   );
 }
 
-const createCarouselController = CarouselPrimitive.createCarouselController;
-
 export {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselPrevious,
   CarouselNext,
-  createCarouselController,
 };

@@ -1,11 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "cn";
 
-import {
-  categoryColor,
-  categoryIcon,
-  type LocationCategory,
-} from "@/lib/locations";
+import { categoryMeta, type LocationCategory } from "@/lib/locations";
 
 type LocationImagePlaceholderProps = {
   category: LocationCategory;
@@ -18,6 +14,7 @@ export function LocationImagePlaceholder({
   name,
   className,
 }: LocationImagePlaceholderProps) {
+  const { color, icon } = categoryMeta[category];
   return (
     <div
       role="img"
@@ -27,19 +24,15 @@ export function LocationImagePlaceholder({
         className,
       )}
       style={{
-        backgroundImage: `linear-gradient(145deg, color-mix(in oklch, ${categoryColor[category]} 28%, transparent), transparent 70%)`,
+        backgroundImage: `linear-gradient(145deg, color-mix(in oklch, ${color} 28%, transparent), transparent 70%)`,
       }}
     >
       <span
         aria-hidden="true"
         className="flex size-20 items-center justify-center rounded-full border border-background/60 bg-background/85 shadow-sm"
-        style={{ color: categoryColor[category] }}
+        style={{ color }}
       >
-        <HugeiconsIcon
-          icon={categoryIcon[category]}
-          size={36}
-          strokeWidth={1.5}
-        />
+        <HugeiconsIcon icon={icon} size={36} strokeWidth={1.5} />
       </span>
     </div>
   );
