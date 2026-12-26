@@ -5,7 +5,9 @@
   "introStart": "Mulai kuis",
   "progress": "Pertanyaan {n} dari {total}",
   "previous": "Sebelumnya",
+  "backToStart": "Kembali ke awal",
   "yourPicks": "Pilihan teratas untukmu",
+  "exploreMap": "Jelajahi semua tempat di peta",
   "retake": "Ulangi kuis",
   "share": "Bagikan hasil",
   "linkCopied": "Tautan disalin",
@@ -22,13 +24,13 @@
     "sunyi": "Pencari sunyi",
     "ramai": "Suka ramai",
     "dekat": "Suka yang dekat",
-    "sedang": "Suka jarak sedang",
+    "sedang": "Nyaman dengan perjalanan singkat",
     "jauh": "Siap pergi jauh"
   },
   "archetypes": {
     "MRN": {
       "name": "Sang Pengamat Pasang",
-      "blurb": "Kamu tertarik pada laut dan bertahan hingga matahari terbenam. Hari yang tenang, pasir lembut, dan kamera yang selalu siap. Pantai adalah tempatmu bernapas lega."
+      "blurb": "Kamu tertarik pada laut dan tinggal hingga matahari terbenam. Hari yang tenang, pasir lembut, dan kamera yang selalu siap. Pantai adalah tempatmu bernapas lega."
     },
     "VYG": {
       "name": "Sang Pelayar",
@@ -36,7 +38,7 @@
     },
     "TRK": {
       "name": "Sang Pendaki",
-      "blurb": "Kalau ada bukit, kamu naik. Keringat adalah cinderamata, dan panorama dari puncak adalah tanda terimanya."
+      "blurb": "Kalau ada bukit, kamu naik. Keringat adalah cenderamatanya, dan panorama dari puncak adalah hadiahnya."
     },
     "SKR": {
       "name": "Sang Pencari",
@@ -44,7 +46,7 @@
     },
     "ANC": {
       "name": "Sang Pertapa",
-      "blurb": "Kamu datang untuk menghilang sedikit. Pantai tersembunyi, air terjun yang sepi, angin di antara pohon. Keheningan adalah intinya."
+      "blurb": "Kamu datang untuk sejenak menghilang. Pantai tersembunyi, air terjun yang sepi, angin di antara pohon. Keheningan adalah intinya."
     },
     "SOC": {
       "name": "Sang Penikmat Suasana",
@@ -124,7 +126,7 @@
       }
     },
     "q8-teman": {
-      "prompt": "Biasanya kamu liburan sama siapa?",
+      "prompt": "Biasanya kamu liburan dengan siapa?",
       "answers": {
         "sendiri": "Sendiri",
         "berdua": "Pasangan atau sahabat",

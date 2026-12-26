@@ -2,10 +2,12 @@
 
 import {
   CheckmarkCircle02Icon,
+  RefreshIcon,
   SearchRemoveIcon,
   WifiError01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
+import { cn } from "cn";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -19,7 +21,13 @@ import {
 } from "@/components/ui/empty";
 import { Spinner } from "@/components/ui/spinner";
 
-import type { HazardItem, MapItem, TourismItem } from "../lib/hazard";
+import {
+  hazardColor,
+  type HazardItem,
+  type MapItem,
+  type Severity,
+  type TourismItem,
+} from "../lib/hazard";
 import { LocationCard, LocationCardSkeleton } from "./location-card";
 
 type PanelEmptyProps = {
@@ -69,6 +77,8 @@ function ItemList({
 
 type TourismPanelProps = {
   filteredTourism: TourismItem[];
+  totalCount: number;
+  hasActiveFilters: boolean;
   selectedId: string | null;
   onSelect: (id: string | null) => void;
   onResetFilters: () => void;
@@ -76,6 +86,8 @@ type TourismPanelProps = {
 
 export function TourismPanel({
   filteredTourism,
+  totalCount,
+  hasActiveFilters,
   selectedId,
   onSelect,
   onResetFilters,
@@ -102,15 +114,37 @@ export function TourismPanel({
   }
 
   return (
-    <ItemList
-      items={filteredTourism}
-      selectedId={selectedId}
-      onSelect={onSelect}
-    />
+    <>
+      <div className="flex items-center justify-between gap-2 px-4 pt-1 pb-2 font-sans text-xs text-muted-foreground">
+        <span aria-live="polite" className="tabular-nums">
+          {hasActiveFilters
+            ? t("filteredPlacesCount", {
+                shown: filteredTourism.length,
+                total: totalCount,
+              })
+            : t("placesCount", { total: totalCount })}
+        </span>
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={onResetFilters}
+            className="font-medium text-foreground underline-offset-4 hover:underline"
+          >
+            {t("clear")}
+          </button>
+        )}
+      </div>
+      <ItemList
+        items={filteredTourism}
+        selectedId={selectedId}
+        onSelect={onSelect}
+      />
+    </>
   );
 }
 
 const HAZARD_SKELETON_ROWS = 6;
+const SEVERITY_ORDER: Severity[] = ["red", "yellow", "green"];
 
 type HazardPanelProps = {
   isPending: boolean;
@@ -168,17 +202,55 @@ export function HazardPanel({
     );
   }
 
-  if (hazardItems.length === 0) {
-    return (
-      <PanelEmpty
-        icon={CheckmarkCircle02Icon}
-        title={t("noQuakesTitle")}
-        description={t("noQuakesDescription")}
-      />
-    );
-  }
-
   return (
-    <ItemList items={hazardItems} selectedId={selectedId} onSelect={onSelect} />
+    <>
+      <div className="flex flex-col gap-2 px-4 pt-1 pb-2 font-sans text-xs text-muted-foreground">
+        <div className="flex items-center justify-between gap-2">
+          <span aria-live="polite" className="tabular-nums">
+            {t("hazardsCount", { count: hazardItems.length })}
+          </span>
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            disabled={isFetching}
+            aria-label={t("hazardsRefresh")}
+            onClick={onRetry}
+            className="rounded-full"
+          >
+            <HugeiconsIcon
+              icon={RefreshIcon}
+              className={cn(isFetching && "animate-spin")}
+              aria-hidden="true"
+            />
+          </Button>
+        </div>
+        <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.7rem]">
+          {SEVERITY_ORDER.map((level) => (
+            <li key={level} className="flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className="size-2 shrink-0 rounded-full"
+                style={{ backgroundColor: hazardColor[level] }}
+              />
+              <span>{t(`legend.${level}`)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {hazardItems.length === 0 ? (
+        <PanelEmpty
+          icon={CheckmarkCircle02Icon}
+          title={t("noQuakesTitle")}
+          description={t("noQuakesDescription")}
+        />
+      ) : (
+        <ItemList
+          items={hazardItems}
+          selectedId={selectedId}
+          onSelect={onSelect}
+        />
+      )}
+    </>
   );
 }

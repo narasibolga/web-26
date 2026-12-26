@@ -7,7 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { buildLocalePageMetadata } from "@/lib/metadata";
-import { archetypeCodes, archetypePhotos } from "@/lib/pathfinder";
+import {
+  archetypeCodes,
+  archetypePhotos,
+  archetypeTraits,
+} from "@/lib/pathfinder";
 import { resolveScene } from "@/lib/pathfinder/resolve-scenes";
 import { SITE_URL } from "@/lib/site";
 
@@ -54,6 +58,9 @@ export default async function SharedResultPage({ params }: Props) {
   const code = findCode(type);
   const t = await getTranslations({ locale, namespace: "pathfinder" });
   const scene = resolveScene(archetypePhotos[code]);
+  const traits = archetypeTraits(code).map((dim) =>
+    t(`traits.${dim}` as const),
+  );
 
   return (
     <SceneShell
@@ -79,6 +86,7 @@ export default async function SharedResultPage({ params }: Props) {
         <p className="max-w-xl text-lg leading-relaxed md:text-xl">
           {t(`archetypes.${code}.blurb` as const)}
         </p>
+        <p className="text-white/80">{traits.join(" · ")}</p>
         <p className="text-lg font-medium">{t("sharedPrompt")}</p>
         <Button
           variant="tertiary"

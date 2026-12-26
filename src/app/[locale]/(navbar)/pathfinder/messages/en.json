@@ -5,7 +5,9 @@
   "introStart": "Start quiz",
   "progress": "Question {n} of {total}",
   "previous": "Previous",
+  "backToStart": "Back to start",
   "yourPicks": "Your top picks",
+  "exploreMap": "Explore all places on the map",
   "retake": "Retake the quiz",
   "share": "Share result",
   "linkCopied": "Link copied",
@@ -36,7 +38,7 @@
     },
     "TRK": {
       "name": "The Trailblazer",
-      "blurb": "If there's a hill, you climb it. The sweat is the souvenir, and the panorama from the top is the receipt."
+      "blurb": "If there’s a hill, you climb it. The sweat is the souvenir, and the panorama from the top is the receipt."
     },
     "SKR": {
       "name": "The Seeker",
@@ -44,7 +46,7 @@
     },
     "ANC": {
       "name": "The Anchorite",
-      "blurb": "You came to disappear a little. A hidden beach, a waterfall no one's at, the wind through the trees. Silence is the whole point."
+      "blurb": "You came to disappear a little. A hidden beach, a waterfall no one’s at, the wind through the trees. Silence is the whole point."
     },
     "SOC": {
       "name": "The Socialite",

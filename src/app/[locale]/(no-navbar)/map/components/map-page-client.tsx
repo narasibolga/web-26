@@ -10,7 +10,7 @@ import { cn } from "cn";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -58,6 +58,15 @@ const MapView = dynamic(() => import("./map-view").then((m) => m.MapView), {
   loading: () => <MapLoading />,
 });
 
+const VALID_CATEGORIES = new Set<string>(categoryOrder);
+
+function parseCategoryParam(raw: string | null): LocationCategory[] {
+  if (!raw) return [];
+  return raw
+    .split(",")
+    .filter((c): c is LocationCategory => VALID_CATEGORIES.has(c));
+}
+
 export function MapPageClient({
   locations,
 }: {
@@ -69,25 +78,46 @@ export function MapPageClient({
   const selectedId = searchParams.get("location");
   const mode: MapMode =
     searchParams.get("mode") === "hazard" ? "hazard" : "tourism";
+  const activeCategories = parseCategoryParam(searchParams.get("category"));
   const updateSearchParams = useUpdateSearchParams();
-  const [activeCategories, setActiveCategories] = useState<LocationCategory[]>(
-    [],
-  );
   const [searchQuery, setSearchQuery] = useState("");
   const [navSnap, setNavSnap] = useState<NavSnap>("collapsed");
   const [collapsedHeight, setCollapsedHeight] = useState(
     INITIAL_COLLAPSED_HEIGHT,
   );
+  const panelBodyRef = useRef<HTMLDivElement>(null);
+  const savedListScrollRef = useRef(0);
 
   const { earthquakes, isPending, isError, isFetching, refetch } =
     useBmkgHazards(mode === "hazard");
 
+  const setActiveCategories = (next: LocationCategory[]) => {
+    updateSearchParams((params) => {
+      if (next.length > 0) params.set("category", next.join(","));
+      else params.delete("category");
+    });
+  };
+
   const selectLocation = (id: string | null) => {
+    const scroller = panelBodyRef.current?.closest(
+      "[data-scroll-viewport], .overflow-y-auto",
+    );
+    if (id && !selectedId && scroller) {
+      savedListScrollRef.current = scroller.scrollTop;
+    }
     updateSearchParams((params) => {
       if (id) params.set("location", id);
       else params.delete("location");
     });
   };
+
+  useEffect(() => {
+    const scroller = panelBodyRef.current?.closest(
+      "[data-scroll-viewport], .overflow-y-auto",
+    );
+    if (!scroller) return;
+    scroller.scrollTop = selectedId ? 0 : savedListScrollRef.current;
+  }, [selectedId]);
 
   const selectAndExpand = (id: string | null) => {
     selectLocation(id);
@@ -110,6 +140,8 @@ export function MapPageClient({
   };
 
   const trimmedQuery = searchQuery.trim().toLocaleLowerCase(locale);
+  const hasActiveFilters =
+    activeCategories.length > 0 || trimmedQuery.length > 0;
   const activeCategorySet = new Set(activeCategories);
   const tourismItems = normalizeLocations(locations);
   const filteredTourism = tourismItems.filter((item) => {
@@ -185,30 +217,34 @@ export function MapPageClient({
           />
         }
       >
-        {selectedItem ? (
-          <LocationDetail
-            key={selectedItem.id}
-            item={selectedItem}
-            onBack={() => selectLocation(null)}
-          />
-        ) : mode === "tourism" ? (
-          <TourismPanel
-            filteredTourism={filteredTourism}
-            selectedId={selectedId}
-            onSelect={selectAndExpand}
-            onResetFilters={resetFilters}
-          />
-        ) : (
-          <HazardPanel
-            isPending={isPending}
-            isError={isError}
-            isFetching={isFetching}
-            hazardItems={hazardItems}
-            selectedId={selectedId}
-            onSelect={selectAndExpand}
-            onRetry={() => refetch()}
-          />
-        )}
+        <div ref={panelBodyRef}>
+          {selectedItem ? (
+            <LocationDetail
+              key={selectedItem.id}
+              item={selectedItem}
+              onBack={() => selectLocation(null)}
+            />
+          ) : mode === "tourism" ? (
+            <TourismPanel
+              filteredTourism={filteredTourism}
+              totalCount={tourismItems.length}
+              hasActiveFilters={hasActiveFilters}
+              selectedId={selectedId}
+              onSelect={selectAndExpand}
+              onResetFilters={resetFilters}
+            />
+          ) : (
+            <HazardPanel
+              isPending={isPending}
+              isError={isError}
+              isFetching={isFetching}
+              hazardItems={hazardItems}
+              selectedId={selectedId}
+              onSelect={selectAndExpand}
+              onRetry={() => refetch()}
+            />
+          )}
+        </div>
       </MapNavPanel>
     </main>
   );

@@ -309,6 +309,13 @@ const archetypes: Record<ArchetypeCode, AnswerScores> = {
 
 export const archetypeCodes = Object.keys(archetypes) as ArchetypeCode[];
 
+export function archetypeTraits(code: ArchetypeCode): Dimension[] {
+  const profile = archetypes[code];
+  return [...dimensions]
+    .sort((a, b) => (profile[b] ?? 0) - (profile[a] ?? 0))
+    .slice(0, 3);
+}
+
 export type DimensionTotals = Record<Dimension, number>;
 
 export type ScoredLocation = {

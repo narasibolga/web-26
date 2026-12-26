@@ -2,9 +2,11 @@
 
 import {
   ArrowLeft01Icon,
+  Copy01Icon,
   ExternalLinkIcon,
   Navigation03Icon,
   Share08Icon,
+  Tick02Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -14,7 +16,7 @@ import {
 import { cn } from "cn";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { LocationImagePlaceholder } from "@/components/location-image-placeholder";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -35,7 +37,12 @@ import {
   VISIT_INFO_LOCALIZED_KEYS,
 } from "@/lib/location-meta";
 
-import { type MapItem, quakeMagnitude, type TourismItem } from "../lib/hazard";
+import {
+  hazardColor,
+  type MapItem,
+  quakeMagnitude,
+  type TourismItem,
+} from "../lib/hazard";
 
 type LocationDetailProps = {
   item: MapItem;
@@ -44,6 +51,25 @@ type LocationDetailProps = {
 
 const ACTION_TILE =
   "h-auto flex-col gap-1.5 rounded-xl py-3 [&_svg:not([class*='size-'])]:size-5";
+
+const WIDE_VISIT_INFO_KEYS = new Set<string>([
+  "menu",
+  "products",
+  "advantages",
+  "suitableFor",
+  "flavor",
+]);
+
+function normalizeIndonesianPhone(raw: string): string | null {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.startsWith("0") && digits.length >= 10) {
+    return `62${digits.slice(1)}`;
+  }
+  if (digits.startsWith("62") && digits.length >= 11) {
+    return digits;
+  }
+  return null;
+}
 
 export function LocationDetail({ item, onBack }: LocationDetailProps) {
   const t = useTranslations("map");
@@ -66,7 +92,7 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
 
   return (
     <div className="flex min-w-0 flex-col bg-background text-foreground">
-      <div className="shrink-0 px-4 pt-1 pb-3">
+      <div className="sticky top-0 z-10 shrink-0 bg-background/95 px-4 pt-1 pb-3 backdrop-blur-sm">
         <Button variant="link" size="none" className="w-fit" onClick={onBack}>
           <HugeiconsIcon icon={ArrowLeft01Icon} size={16} />
           {t("backToList")}
@@ -96,6 +122,7 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
           >
             <HugeiconsIcon
               icon={isHazard ? ExternalLinkIcon : Navigation03Icon}
+              aria-hidden="true"
             />
             {t(isHazard ? "viewInGoogleMaps" : "directions")}
           </a>
@@ -122,6 +149,42 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
         )}
       </div>
     </div>
+  );
+}
+
+function CopyButton({ value }: { value: string }) {
+  const t = useTranslations("map");
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  function handleCopy() {
+    if (!navigator.clipboard?.writeText) return;
+    navigator.clipboard
+      .writeText(value)
+      .then(() => {
+        setCopied(true);
+        clearTimeout(timerRef.current);
+        timerRef.current = setTimeout(() => setCopied(false), 1800);
+      })
+      .catch(() => {});
+  }
+
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon-xs"
+      aria-label={copied ? t("copied") : t("copy")}
+      onClick={handleCopy}
+      className="shrink-0 rounded-full text-muted-foreground hover:text-foreground"
+    >
+      <HugeiconsIcon
+        icon={copied ? Tick02Icon : Copy01Icon}
+        aria-hidden="true"
+      />
+    </Button>
   );
 }
 
@@ -194,24 +257,46 @@ function HazardDetailBody({ quake }: { quake: Earthquake }) {
     locale,
     "quakeDateTime",
   );
+  const coordsText = formatCoord(quake.lat, quake.lng);
   return (
     <dl className="flex flex-col gap-3 font-sans text-base text-muted-foreground tabular-nums">
       <Row label={t("quake.region")} value={quake.region} />
       <Row label={t("quake.magnitude")} value={quake.magnitude.toFixed(1)} />
       <Row label={t("quake.depth")} value={`${quake.depth} km`} />
-      <Row
-        label={t("quake.coordinates")}
-        value={formatCoord(quake.lat, quake.lng)}
-      />
+      <div className="flex flex-col gap-1">
+        <dt className="font-sans text-xs font-medium tracking-tight text-foreground/75 uppercase">
+          {t("quake.coordinates")}
+        </dt>
+        <dd className="flex items-center justify-between gap-2 font-sans text-foreground">
+          <span>{coordsText}</span>
+          <CopyButton value={`${quake.lat}, ${quake.lng}`} />
+        </dd>
+      </div>
       {formattedDateTime && (
         <Row label={t("quake.datetime")} value={formattedDateTime} />
       )}
-      <Row
-        label={t("quake.tsunami")}
-        value={
-          quake.tsunamiPotential ? t("quake.tsunamiYes") : t("quake.tsunamiNo")
-        }
-      />
+      <div className="flex flex-col gap-1">
+        <dt className="font-sans text-xs font-medium tracking-tight text-foreground/75 uppercase">
+          {t("quake.tsunami")}
+        </dt>
+        <dd className="font-sans text-foreground">
+          {quake.tsunamiPotential ? (
+            <span
+              className="inline-flex items-center gap-2 font-medium"
+              style={{ color: hazardColor.red }}
+            >
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full"
+                style={{ backgroundColor: hazardColor.red }}
+              />
+              {t("quake.tsunamiYes")}
+            </span>
+          ) : (
+            t("quake.tsunamiNo")
+          )}
+        </dd>
+      </div>
       {quake.felt && <Row label={t("quake.felt")} value={quake.felt} />}
     </dl>
   );
@@ -227,9 +312,12 @@ function TourismDetailBody({ item }: { item: TourismItem }) {
 
       {item.address && (
         <DetailSection title={t("detail.address")}>
-          <p className="font-sans text-base leading-relaxed text-foreground">
-            {item.address}
-          </p>
+          <div className="flex items-start justify-between gap-2">
+            <p className="font-sans text-base leading-relaxed text-foreground">
+              {item.address}
+            </p>
+            <CopyButton value={item.address} />
+          </div>
         </DetailSection>
       )}
 
@@ -270,17 +358,59 @@ function VisitInfoSection({
   visitInfo: LocalizedVisitInformation;
 }) {
   const t = useTranslations("map");
+  const normalizedPhone = visitInfo.contact
+    ? normalizeIndonesianPhone(visitInfo.contact)
+    : null;
+
   return (
     <DetailSection title={t("detail.plan")}>
       <dl className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
         {VISIT_INFO_LOCALIZED_KEYS.map((key) => {
           const value = visitInfo[key];
           return value ? (
-            <Row key={key} label={t(`detail.${key}`)} value={value} />
+            <Row
+              key={key}
+              label={t(`detail.${key}`)}
+              value={value}
+              className={
+                WIDE_VISIT_INFO_KEYS.has(key) ? "sm:col-span-2" : undefined
+              }
+            />
           ) : null;
         })}
         {visitInfo.contact && (
-          <Row label={t("detail.contact")} value={visitInfo.contact} />
+          <div className="flex flex-col gap-1 sm:col-span-2">
+            <dt className="font-sans text-xs font-medium tracking-tight text-foreground/75 uppercase">
+              {t("detail.contact")}
+            </dt>
+            <dd className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-foreground tabular-nums">
+              {normalizedPhone ? (
+                <>
+                  <a
+                    href={`tel:+${normalizedPhone}`}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {visitInfo.contact}
+                  </a>
+                  <a
+                    href={`https://wa.me/${normalizedPhone}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    {t("whatsapp")}
+                    <HugeiconsIcon
+                      icon={ExternalLinkIcon}
+                      size={12}
+                      aria-hidden="true"
+                    />
+                  </a>
+                </>
+              ) : (
+                visitInfo.contact
+              )}
+            </dd>
+          </div>
         )}
       </dl>
     </DetailSection>
@@ -322,9 +452,17 @@ function ChipList({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-function Row({ label, value }: { label: string; value: string }) {
+function Row({
+  label,
+  value,
+  className,
+}: {
+  label: string;
+  value: string;
+  className?: string;
+}) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className={cn("flex flex-col gap-1", className)}>
       <dt className="font-sans text-xs font-medium tracking-tight text-foreground/75 uppercase">
         {label}
       </dt>

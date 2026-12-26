@@ -4,7 +4,7 @@ import { ArrowLeft01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "cn";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { QuizQuestion } from "@/lib/pathfinder";
@@ -51,25 +51,56 @@ export function QuizScreen({
     headingRef.current?.focus({ preventScroll: true });
   }, [question.id]);
 
+  const handleKeyDown = useEffectEvent((e: KeyboardEvent) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+    if (e.key === "Escape" || e.key === "Backspace") {
+      e.preventDefault();
+      onPrevious();
+      return;
+    }
+    const idx = Number(e.key) - 1;
+    const answer = question.answers[idx];
+    if (idx >= 0 && answer && !leaving) {
+      e.preventDefault();
+      onPick(answer.id);
+    }
+  });
+
+  useEffect(() => {
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   return (
     <>
-      <div className="mb-auto flex items-center justify-between">
-        <Button
-          variant="tertiary"
-          onClick={onPrevious}
-          aria-label={t("previous")}
-          className="size-11"
+      <div className="mb-auto flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <Button
+            variant="tertiary"
+            onClick={onPrevious}
+            aria-label={questionNumber === 1 ? t("backToStart") : t("previous")}
+            className="size-11"
+          >
+            <HugeiconsIcon icon={ArrowLeft01Icon} className="size-5" />
+          </Button>
+          <p className="flex h-11 items-center rounded-full bg-background px-4 font-medium text-foreground tabular-nums">
+            <span aria-hidden="true">
+              {questionNumber}/{total}
+            </span>
+            <span className="sr-only">
+              {t("progress", { n: questionNumber, total })}
+            </span>
+          </p>
+        </div>
+        <div
+          aria-hidden="true"
+          className="h-0.5 w-full overflow-hidden rounded-full bg-white/25"
         >
-          <HugeiconsIcon icon={ArrowLeft01Icon} className="size-5" />
-        </Button>
-        <p className="flex h-11 items-center rounded-full bg-background px-4 font-medium text-foreground tabular-nums">
-          <span aria-hidden="true">
-            {questionNumber}/{total}
-          </span>
-          <span className="sr-only">
-            {t("progress", { n: questionNumber, total })}
-          </span>
-        </p>
+          <div
+            className="h-full origin-left bg-white transition-transform duration-300 ease-out motion-reduce:transition-none"
+            style={{ transform: `scaleX(${questionNumber / total})` }}
+          />
+        </div>
       </div>
 
       {/* The cards stay put between questions; only the text in them changes. */}
@@ -106,8 +137,26 @@ export function QuizScreen({
                         : "bg-background text-foreground hover:bg-white",
                     )}
                   >
-                    <span className={textFade(leaving)}>
-                      {t(`questions.${question.id}.answers.${answer.id}`)}
+                    <span
+                      className={cn(
+                        "flex items-center gap-3",
+                        textFade(leaving),
+                      )}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "hidden size-6 shrink-0 items-center justify-center rounded-md border text-xs tabular-nums lg:inline-flex",
+                          isSelected
+                            ? "border-primary-foreground/30 text-primary-foreground/80"
+                            : "border-foreground/15 text-foreground/50",
+                        )}
+                      >
+                        {position + 1}
+                      </span>
+                      <span>
+                        {t(`questions.${question.id}.answers.${answer.id}`)}
+                      </span>
                     </span>
                     <HugeiconsIcon
                       icon={Tick02Icon}

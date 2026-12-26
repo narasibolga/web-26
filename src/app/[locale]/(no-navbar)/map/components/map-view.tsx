@@ -243,12 +243,12 @@ export function MapView({
 }
 
 const idMapLocale: Record<string, string> = {
-  "NavigationControl.ResetBearing": "Putar utara",
+  "NavigationControl.ResetBearing": "Arahkan ke utara",
   "NavigationControl.ZoomIn": "Perbesar",
   "NavigationControl.ZoomOut": "Perkecil",
-  "AttributionControl.ToggleAttribution": "Beralih atribusi",
+  "AttributionControl.ToggleAttribution": "Info atribusi",
   "FullscreenControl.Enter": "Layar penuh",
   "FullscreenControl.Exit": "Keluar layar penuh",
-  "TerrainControl.Enable": "Aktifkan medan",
-  "TerrainControl.Disable": "Nonaktifkan medan",
+  "TerrainControl.Enable": "Aktifkan kontur 3D",
+  "TerrainControl.Disable": "Nonaktifkan kontur 3D",
 };

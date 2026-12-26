@@ -6,24 +6,34 @@
   "clearSearch": "Hapus pencarian",
   "resizeDrawer": "Ubah ukuran panel",
   "noMatchesTitle": "Tidak ada tempat yang cocok",
-  "noMatchesDescription": "Coba kategori lain, atau hapus filter.",
+  "noMatchesDescription": "Coba kata kunci lain atau hapus filter.",
+  "placesCount": "{total} tempat",
+  "filteredPlacesCount": "{shown} dari {total} tempat",
+  "clear": "Hapus",
   "filterLabel": "{count, plural, =0 {Filter tempat} other {Filter tempat, # dipilih}}",
   "filterBarLabel": "Filter tempat berdasarkan kategori",
   "resetFilter": "Hapus filter",
   "mapLoading": "Memuat peta…",
   "backToList": "Kembali ke daftar",
   "carousel": {
-    "previous": "Gambar sebelumnya",
-    "next": "Gambar berikutnya",
+    "previous": "Foto sebelumnya",
+    "next": "Foto berikutnya",
     "goTo": "Foto {n} dari {total}"
   },
   "viewInGoogleMaps": "Lihat di Google Maps",
   "hazardsLoading": "Memuat data gempa…",
   "hazardsErrorTitle": "Data gempa tidak dapat dimuat",
-  "hazardsErrorDescription": "Sumber data BMKG tidak dapat dijangkau. Coba lagi sebentar lagi.",
+  "hazardsErrorDescription": "Sumber data BMKG tidak dapat dijangkau. Silakan coba beberapa saat lagi.",
   "hazardsRetry": "Coba lagi",
+  "hazardsCount": "{count} terbaru · BMKG",
+  "hazardsRefresh": "Muat ulang data gempa",
+  "legend": {
+    "red": "≥ M6,0 / Tsunami",
+    "yellow": "M5,0–5,9",
+    "green": "< M5,0"
+  },
   "noQuakesTitle": "Tidak ada gempa terbaru",
-  "noQuakesDescription": "BMKG belum melaporkan gempa baru-baru ini.",
+  "noQuakesDescription": "Belum ada laporan gempa terbaru dari BMKG.",
   "mode": {
     "label": "Mode peta",
     "tourism": "Wisata",
@@ -71,7 +81,7 @@
     "flavor": "Cita rasa",
     "featuredProduct": "Produk unggulan",
     "products": "Produk",
-    "advantages": "Keunggulan",
+    "advantages": "Daya tarik",
     "activities": "Aktivitas",
     "facilities": "Fasilitas",
     "notes": "Perlu diketahui"
@@ -80,5 +90,8 @@
   "photoAlt": "{name}, foto {index}",
   "directions": "Rute",
   "share": "Bagikan",
-  "linkCopied": "Tautan disalin"
+  "linkCopied": "Tautan disalin",
+  "copy": "Salin",
+  "copied": "Disalin",
+  "whatsapp": "WhatsApp"
 }

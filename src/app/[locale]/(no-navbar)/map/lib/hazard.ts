@@ -28,7 +28,7 @@ export type HazardItem = MapItemBase & {
 
 export type MapItem = TourismItem | HazardItem;
 
-const hazardColor: Record<Severity, string> = {
+export const hazardColor: Record<Severity, string> = {
   red: "oklch(0.58 0.2 27)",
   yellow: "oklch(0.75 0.15 85)",
   green: "oklch(0.6 0.13 145)",

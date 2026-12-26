@@ -4,8 +4,10 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 import { Container } from "@/components/layout/container";
+import { Button } from "@/components/ui/button";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { Link } from "@/i18n/navigation";
 import type { PathfinderLocationSummary } from "@/lib/location-meta";
 import {
   archetypePhotos,
@@ -240,6 +242,16 @@ function ResultPicks({
           );
         })}
       </ul>
+      <div className="flex justify-center pt-4">
+        <Button
+          variant="outline-foreground"
+          size="lg"
+          render={<Link href="/map" />}
+          className="px-8"
+        >
+          {t("exploreMap")}
+        </Button>
+      </div>
     </Container>
   );
 }

@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PathfinderPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const messages = await getClientMessages(locale, ["pathfinder"]);
+  const messages = await getClientMessages(locale, ["pathfinder", "map"]);
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>

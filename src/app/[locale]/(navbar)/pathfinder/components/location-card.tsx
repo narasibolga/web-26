@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 
 import { LocationImagePlaceholder } from "@/components/location-image-placeholder";
@@ -9,10 +12,12 @@ export function PathfinderLocationCard({
 }: {
   location: PathfinderLocationSummary;
 }) {
+  const tMap = useTranslations("map");
+
   return (
     <Link
       href={`/map?location=${location.id}`}
-      className="group flex flex-col gap-3 rounded-3xl"
+      className="group flex flex-col gap-2.5 rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl">
         {location.image ? (
@@ -31,6 +36,9 @@ export function PathfinderLocationCard({
           />
         )}
       </div>
+      <span className="text-xs font-medium tracking-wider text-foreground/60 uppercase">
+        {tMap(`kategori.${location.category}`)}
+      </span>
       <h3 className="font-serif text-2xl leading-tight">{location.name}</h3>
       <p className="line-clamp-2 text-foreground/70">{location.description}</p>
     </Link>
