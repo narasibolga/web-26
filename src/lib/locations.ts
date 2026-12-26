@@ -42,7 +42,7 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7407041,
     lng: 98.7741551,
     address:
-      "Jl. Com. Yos Sudarso, Kota Beringin, Sibolga Kota, Kota Sibolga, Sumatra Utara",
+      "Jl. Com. Yos Sudarso, Kota Beringin, Sibolga Kota, Kota Sibolga, Sumatera Utara",
     description: {
       en: "Sibolga's former port has become a waterfront recreation area overlooking Tapian Nauli Bay. Its promenade, historic setting, sunset views, and nearby food stalls make it an easy stop in the city center.",
       id: "Bekas pelabuhan Kota Sibolga ini telah menjadi kawasan rekreasi tepi laut yang menghadap Teluk Tapian Nauli. Jalur pejalan kaki, suasana bersejarah, pemandangan matahari terbenam, dan kuliner di sekitarnya menjadikannya tempat singgah yang mudah dijangkau dari pusat kota.",
@@ -87,7 +87,7 @@ const locationSeeds: LocationSeed[] = [
       en: "Pulau Poncan is a small island destination off Sibolga with clear water, beaches, and a relaxed marine atmosphere. Visitors commonly arrive by boat for swimming, snorkeling, fishing, and a day away from the city.",
       id: "Pulau Poncan merupakan destinasi pulau kecil di lepas pantai Sibolga dengan air jernih, pantai, dan suasana bahari yang tenang. Pengunjung umumnya datang dengan perahu untuk berenang, snorkeling, memancing, dan menikmati waktu jauh dari keramaian kota.",
     },
-    address: "Kota Sibolga, Sumatra Utara",
+    address: "Kota Sibolga, Sumatera Utara",
     visitInfo: {
       bestTime: { en: "Morning to midday", id: "Pagi hingga siang hari" },
       visitDuration: { en: "About 3–5 hours", id: "Sekitar 3–5 jam" },
@@ -115,7 +115,7 @@ const locationSeeds: LocationSeed[] = [
     category: "alam-panorama",
     lat: 1.7571859,
     lng: 98.7717777,
-    address: "Mela I, Tapian Nauli, Kabupaten Tapanuli Tengah, Sumatra Utara",
+    address: "Mela I, Tapian Nauli, Kabupaten Tapanuli Tengah, Sumatera Utara",
     description: {
       en: "Bukit Panomboman is a hillside viewpoint with broad views over Sibolga, Tapian Nauli Bay, and the surrounding coastline. The cafés and seating areas make it especially popular near sunset.",
       id: "Bukit Panomboman merupakan titik pandang di perbukitan dengan panorama luas Kota Sibolga, Teluk Tapian Nauli, dan garis pantai di sekitarnya. Kafe dan area duduk membuat tempat ini ramai dikunjungi menjelang matahari terbenam.",
@@ -274,7 +274,8 @@ const locationSeeds: LocationSeed[] = [
     category: "bahari",
     lat: 1.5615309,
     lng: 98.5764404,
-    address: "Kecamatan Tapian Nauli, Kabupaten Tapanuli Tengah, Sumatra Utara",
+    address:
+      "Kecamatan Tapian Nauli, Kabupaten Tapanuli Tengah, Sumatera Utara",
     description: {
       en: "Pulau Kalimantung Na Menek is a small island with white sand, clear water, and a quiet tropical setting. It is commonly visited by boat as part of a marine trip around the Mursala island group.",
       id: "Pulau Kalimantung Na Menek merupakan pulau kecil dengan pasir putih, air jernih, dan suasana tropis yang tenang. Pulau ini umumnya dikunjungi dengan perahu sebagai bagian dari perjalanan bahari di gugusan Kepulauan Mursala.",
@@ -355,7 +356,7 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.6788889,
     lng: 98.8269444,
     address:
-      "Jl. Sibolga - Padang Sidempuan No.92, Kec. Pandan, Kabupaten Tapanuli Tengah, Sumatra Utara",
+      "Jl. Sibolga - Padang Sidempuan No.92, Kec. Pandan, Kabupaten Tapanuli Tengah, Sumatera Utara",
     description: {
       en: "Pantai Pandan is an accessible beach in the Tapanuli Tengah capital area, known for its broad shoreline, gentle waves, and food stalls serving seafood. It is suited to a relaxed stop with family or friends.",
       id: "Pantai Pandan merupakan pantai yang mudah dijangkau di kawasan ibu kota Tapanuli Tengah, dikenal dengan garis pantai yang luas, ombak yang relatif tenang, serta warung yang menyajikan hidangan laut. Tempat ini cocok untuk bersantai bersama keluarga atau teman.",
@@ -399,7 +400,7 @@ const locationSeeds: LocationSeed[] = [
     category: "tematik",
     lat: 1.7378488,
     lng: 98.77666,
-    address: "Pasar Belakang, Sibolga Kota, Kota Sibolga, Sumatra Utara",
+    address: "Pasar Belakang, Sibolga Kota, Kota Sibolga, Sumatera Utara",
     description: {
       en: "Kampung Pelangi is a colorful coastal neighborhood in Sibolga. Painted homes and the Rainbow Bridge create a distinctive walking and photography stop while offering a glimpse of everyday life in a waterfront settlement.",
       id: "Kampung Pelangi merupakan permukiman pesisir berwarna-warni di Sibolga. Rumah-rumah yang dicat cerah dan Jembatan Pelangi menciptakan suasana khas untuk berjalan kaki dan berfoto sambil melihat kehidupan sehari-hari masyarakat pesisir.",
@@ -437,7 +438,8 @@ const locationSeeds: LocationSeed[] = [
     category: "bahari",
     lat: 1.6673976,
     lng: 98.4732718,
-    address: "Kecamatan Tapian Nauli, Kabupaten Tapanuli Tengah, Sumatra Utara",
+    address:
+      "Kecamatan Tapian Nauli, Kabupaten Tapanuli Tengah, Sumatera Utara",
     description: {
       en: "Pulau Mursala is a large island west of Tapanuli Tengah, recognized for its dramatic cliffs, clear sea, and the waterfall that drops toward the ocean. Reaching it requires a boat trip and suitable sea conditions.",
       id: "Pulau Mursala merupakan pulau besar di sebelah barat Tapanuli Tengah yang dikenal dengan tebing dramatis, laut jernih, dan air terjun yang mengalir menuju laut. Perjalanan ke pulau ini memerlukan perahu dan kondisi laut yang mendukung.",
@@ -469,7 +471,7 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.6566578,
     lng: 98.831145,
     address:
-      "Desa Hajoran Indah, Kecamatan Pandan, Kabupaten Tapanuli Tengah, Sumatra Utara",
+      "Desa Hajoran Indah, Kecamatan Pandan, Kabupaten Tapanuli Tengah, Sumatera Utara",
     description: {
       en: "Pantai Batu Gajah is a coastal recreation area in Hajoran Indah whose signature rock formation resembles an elephant. The open shoreline and sea views make it a relaxed stop for families and photographers.",
       id: "Pantai Batu Gajah merupakan kawasan rekreasi pesisir di Hajoran Indah dengan formasi batu khas yang menyerupai gajah. Garis pantai terbuka dan pemandangan laut menjadikannya tempat santai bagi keluarga dan pencinta fotografi.",
@@ -501,10 +503,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7400176,
     lng: 98.7750961,
     address:
-      "Jl. Brigjen Katamso No.51, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara 22522",
+      "Jl. Brigjen Katamso No.51, Pasar Baru, Sibolga Kota, Kota Sibolga, Sumatera Utara 22522",
     description: {
-      en: "A centrally located hotel with straightforward access to Sibolga's commercial area and waterfront. It offers practical facilities for leisure and business stays.",
-      id: "Hotel di pusat kota dengan akses mudah menuju kawasan perdagangan dan tepi laut Sibolga. Fasilitasnya mendukung kebutuhan menginap untuk perjalanan wisata maupun bisnis.",
+      en: "A central hotel within walking distance of Sibolga's shops and waterfront, with an on-site restaurant and 24-hour front desk.",
+      id: "Hotel di pusat kota yang dekat dari pertokoan dan tepi laut Sibolga, dilengkapi restoran serta resepsionis 24 jam.",
     },
     visitInfo: {
       checkIn: { en: "From 2 PM", id: "Mulai pukul 14.00 WIB" },
@@ -525,10 +527,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7407333,
     lng: 98.7767853,
     address:
-      "Jl. Brigjen Katamso No.45-A-B, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara 22521",
+      "Jl. Brigjen Katamso No.45-A-B, Pasar Baru, Sibolga Kota, Kota Sibolga, Sumatera Utara 22521",
     description: {
-      en: "Prima Indah Hotel is a city-center accommodation close to shops, restaurants, and Sibolga's waterfront. Its essential amenities suit short visits and family travel.",
-      id: "Prima Indah Hotel merupakan akomodasi di pusat kota yang dekat dengan pertokoan, rumah makan, dan kawasan tepi laut Sibolga. Fasilitas utamanya sesuai untuk kunjungan singkat maupun perjalanan keluarga.",
+      en: "A city-center stay near Pasar Baru's shops, eateries, and the waterfront, with breakfast included and air-conditioned rooms.",
+      id: "Penginapan di pusat kota dekat pertokoan, rumah makan, dan tepi laut Pasar Baru, lengkap dengan sarapan dan kamar ber-AC.",
     },
     visitInfo: {
       checkIn: { en: "From 2 PM", id: "Mulai pukul 14.00 WIB" },
@@ -540,7 +542,7 @@ const locationSeeds: LocationSeed[] = [
       { en: "Breakfast", id: "Sarapan" },
       { en: "24-hour reception", id: "Resepsionis 24 jam" },
       { en: "Parking", id: "Area parkir" },
-      { en: "Air conditioning", id: "Pendingin ruangan" },
+      { en: "Air conditioning", id: "AC" },
     ],
     name: "Prima Indah Hotel",
   },
@@ -550,10 +552,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.745528,
     lng: 98.780833,
     address:
-      "Jl. DR. F. Lumban Tobing No.15, Huta Tonga-Tonga, Kec. Sibolga Utara, Kota Sibolga, Sumatra Utara 22513",
+      "Jl. Dr. F. Lumban Tobing No.15, Huta Tonga-Tonga, Kec. Sibolga Utara, Kota Sibolga, Sumatera Utara 22513",
     description: {
-      en: "Hotel Sopo Holong provides practical accommodation in northern Sibolga, within reach of the city center. Its room and parking facilities serve solo travelers, families, and small groups.",
-      id: "Hotel Sopo Holong menyediakan akomodasi praktis di Sibolga Utara dengan akses menuju pusat kota. Fasilitas kamar dan parkirnya melayani pelancong individu, keluarga, maupun kelompok kecil.",
+      en: "A quiet hotel in northern Sibolga, a short ride from the city center, with on-site parking and non-smoking rooms.",
+      id: "Hotel tenang di Sibolga Utara yang tak jauh dari pusat kota, dilengkapi area parkir dan kamar bebas rokok.",
     },
     visitInfo: {
       checkIn: { en: "From 2 PM", id: "Mulai pukul 14.00 WIB" },
@@ -563,7 +565,7 @@ const locationSeeds: LocationSeed[] = [
     facilities: [
       { en: "Wi-Fi", id: "Wi-Fi" },
       { en: "Parking", id: "Area parkir" },
-      { en: "Air conditioning", id: "Pendingin ruangan" },
+      { en: "Air conditioning", id: "AC" },
       { en: "Television", id: "Televisi" },
       { en: "Non-smoking area", id: "Area bebas rokok" },
       { en: "Reception", id: "Resepsionis" },
@@ -576,10 +578,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7454883,
     lng: 98.780216,
     address:
-      "Jl. Dr. F. Lumbantobing No.11, Huta Tonga-Tonga, Kec. Sibolga Utara, Kota Sibolga, Sumatra Utara 22512",
+      "Jl. Dr. F. Lumban Tobing No.11, Huta Tonga-Tonga, Kec. Sibolga Utara, Kota Sibolga, Sumatera Utara 22512",
     description: {
-      en: "Satia Hotel is a city hotel with lodging, dining, meeting, and entertainment facilities. Its location in Sibolga Utara gives guests convenient access to the urban area.",
-      id: "Satia Hotel merupakan hotel kota dengan fasilitas menginap, bersantap, pertemuan, dan hiburan. Lokasinya di Sibolga Utara memberikan akses yang mudah menuju kawasan perkotaan.",
+      en: "A full-service hotel in Sibolga Utara with an on-site restaurant, meeting room, and karaoke lounge — plus early noon check-in.",
+      id: "Hotel lengkap di Sibolga Utara dengan restoran, ruang pertemuan, dan karaoke — tersedia check-in sejak pukul 12.00 WIB.",
     },
     visitInfo: {
       checkIn: { en: "From 12 PM", id: "Mulai pukul 12.00 WIB" },
@@ -593,7 +595,7 @@ const locationSeeds: LocationSeed[] = [
       { en: "Parking", id: "Area parkir" },
       { en: "Meeting room", id: "Ruang pertemuan" },
       { en: "Karaoke", id: "Karaoke" },
-      { en: "Air conditioning in every room", id: "AC di setiap kamar" },
+      { en: "Air conditioning", id: "AC" },
     ],
     name: "Satia Hotel",
   },
@@ -603,10 +605,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7402981,
     lng: 98.7800015,
     address:
-      "Jl. Imam Bonjol No.47, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara 22522",
+      "Jl. Imam Bonjol No.47, Pasar Baru, Sibolga Kota, Kota Sibolga, Sumatera Utara 22522",
     description: {
-      en: "A sharia-oriented hotel in central Sibolga with family rooms and facilities for longer or group stays. The property is close to the city's commercial area.",
-      id: "Hotel berkonsep syariah di pusat Sibolga dengan kamar keluarga dan fasilitas untuk kunjungan lebih lama maupun kelompok. Properti ini berada dekat kawasan perdagangan kota.",
+      en: "A sharia-oriented hotel on Jalan Imam Bonjol with family rooms, laundry service, and a meeting room right in central Sibolga.",
+      id: "Hotel berkonsep syariah di Jalan Imam Bonjol dengan kamar keluarga, layanan laundry, dan ruang pertemuan di pusat Sibolga.",
     },
     visitInfo: {
       checkIn: { en: "From 2 PM", id: "Mulai pukul 14.00 WIB" },
@@ -618,9 +620,9 @@ const locationSeeds: LocationSeed[] = [
       { en: "Parking", id: "Area parkir" },
       { en: "Restaurant", id: "Restoran" },
       { en: "24-hour reception", id: "Resepsionis 24 jam" },
-      { en: "Air conditioning", id: "Pendingin ruangan" },
+      { en: "Air conditioning", id: "AC" },
       { en: "Family rooms", id: "Kamar keluarga" },
-      { en: "Laundry", id: "Layanan penatu" },
+      { en: "Laundry", id: "Layanan laundry" },
       { en: "Meeting room", id: "Ruang pertemuan" },
     ],
     name: "Hotel Syariah CN Darussalam",
@@ -631,10 +633,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7408681,
     lng: 98.7778936,
     address:
-      "Jl. S. Parman No.34, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara",
+      "Jl. S. Parman No.34, Pasar Baru, Sibolga Kota, Kota Sibolga, Sumatera Utara",
     description: {
-      en: "Seafood Malaya serves a selection of fresh seafood dishes in central Sibolga. Its varied menu and group-friendly setting make it a practical choice for families and visitors.",
-      id: "Seafood Malaya menyajikan beragam hidangan laut segar di pusat Kota Sibolga. Pilihan menunya yang beragam dan suasana yang sesuai untuk rombongan menjadikannya pilihan praktis bagi keluarga dan wisatawan.",
+      en: "Fresh coastal seafood served family-style in central Sibolga, with generous portions and plenty of room for groups.",
+      id: "Hidangan laut segar ala pesisir di pusat Kota Sibolga, dengan porsi melimpah dan ruang lega untuk keluarga maupun rombongan.",
     },
     visitInfo: {
       openingHours: { en: "10 AM–10 PM*", id: "10.00–22.00 WIB*" },
@@ -653,10 +655,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7388599,
     lng: 98.7775481,
     address:
-      "Jl. KH. Ahmad Dahlan, Aek Manis, Sibolga Selatan, Kota Sibolga, Sumatra Utara",
+      "Jl. KH. Ahmad Dahlan, Aek Manis, Sibolga Selatan, Kota Sibolga, Sumatera Utara",
     description: {
-      en: "A local dinner spot specializing in grilled fish and seafood dishes. Meals are prepared to order and are suited to sharing with family or friends.",
-      id: "Tempat makan lokal yang mengkhususkan diri pada ikan bakar dan hidangan laut. Makanan diolah sesuai pesanan dan cocok dinikmati bersama keluarga atau teman.",
+      en: "An evening grill specializing in fresh fish and coastal seafood cooked to order, best shared around a full table.",
+      id: "Tempat makan malam spesialis ikan bakar dan hidangan laut yang dimasak segar sesuai pesanan — paling nikmat disantap ramai-ramai.",
     },
     visitInfo: {
       openingHours: { en: "5:30–10 PM*", id: "17.30–22.00 WIB*" },
@@ -675,10 +677,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7398676,
     lng: 98.7770463,
     address:
-      "Jl. S. Parman, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara",
+      "Jl. S. Parman, Pasar Baru, Sibolga Kota, Kota Sibolga, Sumatera Utara",
     description: {
-      en: "Ikan Bakar Fukong is an evening eatery known for grilled fish and seafood. Its central location makes it easy to include in a night out around Sibolga.",
-      id: "Ikan Bakar Fukong merupakan tempat makan malam yang dikenal dengan ikan bakar dan hidangan laut. Lokasinya di pusat kota mudah disinggahi saat menjelajahi Sibolga pada malam hari.",
+      en: "A central Pasar Baru dinner staple for charcoal-grilled fish and late-evening seafood.",
+      id: "Tempat makan malam andalan di Pasar Baru untuk menikmati ikan bakar dan hidangan laut hingga larut.",
     },
     visitInfo: {
       openingHours: { en: "5–11 PM*", id: "17.00–23.00 WIB*" },
@@ -696,10 +698,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7399566,
     lng: 98.7806865,
     address:
-      "Jl. Mesjid No.19, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara",
+      "Jl. Mesjid No.19, Pasar Baru, Sibolga Kota, Kota Sibolga, Sumatera Utara",
     description: {
-      en: "Martabak Bang Apoy offers sweet martabak and savory egg martabak as an afternoon and evening snack. The portions are well suited to sharing.",
-      id: "Martabak Bang Apoy menawarkan martabak manis dan martabak telur sebagai camilan sore hingga malam. Porsinya cocok untuk dinikmati bersama.",
+      en: "Thick sweet martabak and crisp savory egg martabak made fresh from afternoon into late evening — easy to split with friends.",
+      id: "Martabak manis tebal dan martabak telur gurih yang dimasak hangat dari sore hingga malam — pas untuk camilan bareng.",
     },
     visitInfo: {
       openingHours: { en: "3–10:30 PM*", id: "15.00–22.30 WIB*" },
@@ -721,10 +723,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7377752,
     lng: 98.7828983,
     address:
-      "Jl. Ahmad Yani, Ps. Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara",
+      "Jl. Ahmad Yani, Pasar Baru, Sibolga Kota, Kota Sibolga, Sumatera Utara",
     description: {
-      en: "RM Minang Nauli serves familiar Minang dishes with a broad selection of side dishes. It is a convenient option for lunch or dinner in central Sibolga.",
-      id: "RM Minang Nauli menyajikan hidangan khas Minang dengan pilihan lauk yang beragam. Rumah makan ini menjadi pilihan yang mudah untuk makan siang atau malam di pusat Sibolga.",
+      en: "Classic Minang rice plates with a wide spread of curries, rendang, and side dishes right on Jalan Ahmad Yani.",
+      id: "Rumah makan khas Minang di Jalan Ahmad Yani dengan deretan lauk rendang, gulai, dan sambal untuk makan siang maupun malam.",
     },
     visitInfo: {
       openingHours: { en: "9 AM–9 PM*", id: "09.00–21.00 WIB*" },
@@ -744,10 +746,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7302375,
     lng: 98.7917313,
     address:
-      "Jl. SM. Raja, Aek Parombunan, Sibolga Selatan, Kota Sibolga, Sumatra Utara",
+      "Jl. SM. Raja, Aek Parombunan, Sibolga Selatan, Kota Sibolga, Sumatera Utara",
     description: {
-      en: "Warung Balam is a casual local restaurant offering seafood dishes for lunch and dinner. Its straightforward setting is suited to families and groups.",
-      id: "Warung Balam merupakan rumah makan lokal yang menyajikan hidangan laut untuk makan siang dan malam. Suasananya yang sederhana cocok bagi keluarga dan rombongan.",
+      en: "A no-fuss local seafood warung along Jalan SM. Raja serving lunch and dinner for families and groups.",
+      id: "Warung hidangan laut sederhana di Jalan SM. Raja yang buka untuk makan siang dan malam bersama keluarga atau rombongan.",
     },
     visitInfo: {
       suitableFor: {
@@ -766,10 +768,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7276139,
     lng: 98.7947179,
     address:
-      "Jl. SM. Raja, Aek Parombunan, Sibolga Selatan, Kota Sibolga, Sumatra Utara",
+      "Jl. SM. Raja, Aek Parombunan, Sibolga Selatan, Kota Sibolga, Sumatera Utara",
     description: {
-      en: "Mie Gomak – Rinda serves the well-known Batak noodle dish with a savory, spiced profile and the distinctive aroma of andaliman. It is a focused stop for visitors seeking a regional specialty.",
-      id: "Mie Gomak – Rinda menyajikan hidangan mi khas Batak dengan cita rasa gurih, berbumbu, dan aroma andaliman yang khas. Tempat ini cocok bagi pengunjung yang ingin mencicipi kuliner daerah.",
+      en: "Batak-style thick noodles tossed in rich spices and fragrant andaliman pepper — a signature afternoon bowl in southern Sibolga.",
+      id: "Mi tebal khas Batak berbalut bumbu gurih dan aroma andaliman yang harum — sajian sore khas di selatan Sibolga.",
     },
     visitInfo: {
       openingHours: { en: "1–6 PM*", id: "13.00–18.00 WIB*" },
@@ -791,10 +793,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7420165,
     lng: 98.775803,
     address:
-      "Jl. MH. Thamrin No.58, Kota Beringin, Sibolga Kota, Kota Sibolga, Sumatra Utara 22521",
+      "Jl. MH. Thamrin No.58, Kota Beringin, Sibolga Kota, Kota Sibolga, Sumatera Utara 22521",
     description: {
-      en: "Keripik Sambal Special is a local souvenir shop offering Sibolga snacks and packaged food products. Its broad selection makes it convenient to gather several regional gifts in one stop.",
-      id: "Keripik Sambal Special merupakan toko oleh-oleh lokal yang menawarkan camilan dan produk pangan kemasan khas Sibolga. Pilihannya yang beragam memudahkan pengunjung membeli beberapa jenis buah tangan dalam satu tempat.",
+      en: "Home of Sibolga's signature chilli crackers alongside dried seafood, sambal, and packaged regional snacks — easy to stock up in one stop.",
+      id: "Pusat keripik sambal khas Sibolga bersama olahan hasil laut, sambal, dan camilan kemasan daerah — praktis untuk borong oleh-oleh sekaligus.",
     },
     visitInfo: {
       openingHours: { en: "8 AM–7 PM*", id: "08.00–19.00 WIB*" },
@@ -821,10 +823,10 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.734294,
     lng: 98.7843109,
     address:
-      "Jl. Ahmad Yani No.88, Aek Manis, Sibolga Selatan, Kota Sibolga, Sumatra Utara",
+      "Jl. Ahmad Yani No.88, Aek Manis, Sibolga Selatan, Kota Sibolga, Sumatera Utara",
     description: {
-      en: "Aroma Prime Bakery & Cake Shop offers fresh bread, pastries, sponge cakes, and celebration cakes. Its varied selection and presentable packaging also make the products suitable as gifts.",
-      id: "Aroma Prime Bakery & Cake Shop menawarkan roti segar, pastry, bolu, dan kue perayaan. Pilihan yang beragam serta kemasan yang menarik membuat produknya juga cocok dijadikan buah tangan.",
+      en: "Freshly baked bread, sponge cakes, and pastries in gift-ready boxes — a popular stop for sweet souvenirs.",
+      id: "Roti hangat, bolu, dan pastry dalam kemasan rapi siap bawa — pilihan populer untuk buah tangan manis.",
     },
     visitInfo: {
       products: {
@@ -844,7 +846,7 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7368282,
     lng: 98.7796908,
     address:
-      "Jl. Ahmad Yani No.129, Aek Manis, Sibolga Selatan, Kota Sibolga, Sumatra Utara",
+      "Jl. Ahmad Yani No.129, Aek Manis, Sibolga Selatan, Kota Sibolga, Sumatera Utara",
     description: {
       en: "A casual coffee and dining stop in central Sibolga, suitable for an evening meal or a relaxed meet-up.",
       id: "Tempat ngopi dan bersantap santai di pusat Sibolga, cocok untuk makan malam atau berkumpul bersama.",
@@ -869,7 +871,7 @@ const locationSeeds: LocationSeed[] = [
     lat: 1.7394966,
     lng: 98.7785804,
     address:
-      "Jl. Imam Bonjol No.70, Pasar Baru, Sibolga Kota, Kota Sibolga, Sumatra Utara",
+      "Jl. Imam Bonjol No.70, Pasar Baru, Sibolga Kota, Kota Sibolga, Sumatera Utara",
     description: {
       en: "A long-hours neighborhood coffee shop for an early cup, an unhurried conversation, or a late-night stop.",
       id: "Kedai kopi dengan jam buka panjang untuk menikmati kopi pagi, mengobrol santai, atau singgah hingga malam.",

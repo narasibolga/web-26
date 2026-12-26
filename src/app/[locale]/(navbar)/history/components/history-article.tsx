@@ -36,11 +36,7 @@ export async function HistoryArticle() {
         currentLabel={tNav("links.history")}
         heading={t("intro.heading")}
         subheading={t("intro.subheading")}
-        paragraphs={[
-          t("intro.paragraphs.0"),
-          t("intro.paragraphs.1"),
-          t("intro.paragraphs.2"),
-        ]}
+        paragraphs={[t("intro.paragraphs.0"), t("intro.paragraphs.1")]}
       />
 
       {eras.map(({ index, image, className }) => (

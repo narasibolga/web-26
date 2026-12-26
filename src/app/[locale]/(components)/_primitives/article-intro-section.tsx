@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { SectionHeading } from "@/app/[locale]/(components)/_primitives/section-heading";
 import { Container } from "@/components/layout/container";
 import { PageBreadcrumb } from "@/components/page-breadcrumb";
@@ -9,6 +11,7 @@ type ArticleIntroSectionProps = {
   heading: string;
   subheading: string;
   paragraphs: string[];
+  children?: ReactNode;
 };
 
 export function ArticleIntroSection({
@@ -18,6 +21,7 @@ export function ArticleIntroSection({
   heading,
   subheading,
   paragraphs,
+  children,
 }: ArticleIntroSectionProps) {
   return (
     <section className="bg-background text-foreground">
@@ -38,6 +42,7 @@ export function ArticleIntroSection({
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
+        {children}
       </Container>
     </section>
   );

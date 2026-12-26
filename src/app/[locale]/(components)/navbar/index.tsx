@@ -86,7 +86,7 @@ export const Navbar = () => {
             <Button
               variant="transparent"
               size="sm"
-              aria-label={t("accessibility.language")}
+              aria-label={t("accessibility.switchLanguage")}
               onClick={() => switchLocale(nextLocale)}
               className="rounded-full border border-white/25 px-3 text-xs tracking-wider text-white/90 hover:bg-white/10"
             >
@@ -117,7 +117,9 @@ export const Navbar = () => {
               render={
                 <Link
                   href="/pathfinder"
-                  aria-current={pathname === "/pathfinder" ? "page" : undefined}
+                  aria-current={
+                    pathname.startsWith("/pathfinder") ? "page" : undefined
+                  }
                 />
               }
               onClick={() => setIsMenuOpen(false)}

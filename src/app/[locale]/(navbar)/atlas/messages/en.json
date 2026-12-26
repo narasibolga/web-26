@@ -16,6 +16,7 @@
     ]
   },
   "actions": {
+    "jumpTo": "Jump to map",
     "viewPdf": "View full map (PDF · {size})",
     "download": "Download"
   },

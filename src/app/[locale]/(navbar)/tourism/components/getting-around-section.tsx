@@ -1,4 +1,9 @@
-import { Bus01Icon, Car01Icon, Taxi02Icon } from "@hugeicons/core-free-icons";
+import {
+  Bus01Icon,
+  Car01Icon,
+  SmartPhone01Icon,
+  Taxi02Icon,
+} from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations } from "next-intl/server";
 
@@ -13,7 +18,7 @@ type Transport = {
   note: string;
 };
 
-const transportIcons = [Taxi02Icon, Bus01Icon, Car01Icon, Car01Icon];
+const transportIcons = [Taxi02Icon, Bus01Icon, Car01Icon, SmartPhone01Icon];
 
 export async function GettingAroundSection() {
   const t = await getTranslations("tourism");

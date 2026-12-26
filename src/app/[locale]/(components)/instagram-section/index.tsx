@@ -1,5 +1,3 @@
-import { Copy01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "cn";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
@@ -49,15 +47,8 @@ export async function InstagramSection() {
               alt={t(`posts.${id}.alt`)}
               fill
               className="object-cover transition-[scale] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              sizes="(max-width: 1024px) 50vw, 25vw"
             />
-            <div className="absolute top-3 right-3 text-white/90 drop-shadow-sm md:top-4 md:right-4">
-              <HugeiconsIcon
-                icon={Copy01Icon}
-                className="size-6 md:size-7"
-                aria-hidden="true"
-              />
-            </div>
           </a>
         ))}
       </div>

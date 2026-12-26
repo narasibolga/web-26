@@ -16,6 +16,7 @@
     ]
   },
   "actions": {
+    "jumpTo": "Loncat ke peta",
     "viewPdf": "Lihat peta lengkap (PDF · {size})",
     "download": "Unduh"
   },

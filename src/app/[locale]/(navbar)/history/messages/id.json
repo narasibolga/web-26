@@ -4,16 +4,15 @@
     "description": "Temukan bagaimana Sibolga tumbuh dari sebuah pelabuhan pulau menjadi kota pelabuhan yang berdiri di pantai barat Sumatera Utara."
   },
   "hero": {
-    "heading": "Sejarah kami",
+    "heading": "Sejarah Sibolga",
     "imageAlt": "Pemandangan panorama Sibolga dan Teluk Tapanuli, sekitar tahun 1928"
   },
   "intro": {
-    "heading": "Sejarah Sibolga",
+    "heading": "Pelabuhan yang dibentuk oleh teluk",
     "subheading": "Dari Poncan Ketek ke Sibolga modern",
     "paragraphs": [
-      "Sebelum kota di daratan berdiri, pusat perdagangan teluk ini berada di Pulau Poncan Ketek, tempat Datuk Bandar mengawasi perdagangan kapur barus, damar, rempah-rempah, dan emas.",
-      "Pada abad ke-19, Belanda memindahkan pelabuhan ke daratan sebagai Bandar Baru. Sibolga menjadi ibu kota Residensi Tapanuli dan mengirim kopi, karet, serta damar hutan ke Eropa.",
-      "Setelah merdeka, Sibolga menjadi Daerah Otonom pada tahun 1946 dan Kotapraja pada tahun 1956. Kini Sibolga adalah kotamadya terkecil di Indonesia, pelabuhan transit menuju Nias, dan rumah bagi banyak budaya."
+      "Terimpit di antara lereng curam Bukit Barisan dan lengkung tenang Teluk Tapanuli, Sibolga tumbuh di titik tempat kapal dapat berlabuh dengan aman di pantai barat Sumatera.",
+      "Selama tiga abad, pusat niaga bergeser dari sebuah pulau kecil ke pelabuhan kolonial di daratan, hingga menjadi kotamadya terkecil di Indonesia yang tetap menghubungkan pedalaman dengan Nias dan Samudra Hindia."
     ]
   },
   "eras": [
@@ -27,8 +26,8 @@
     {
       "year": "1800-an",
       "title": "Residensi Tapanuli Belanda",
-      "description": "Belanda menganggap Poncan Ketek terlalu kecil untuk pelabuhan yang berkembang, sehingga mereka mendirikan Bandar Baru di daratan, Sibolga seperti yang kita kenal sekarang. Kota ini menjadi ibu kota Residensi Tapanuli dan pusat pengiriman kopi, karet, serta damar hutan ke Eropa. Gudang, kantor, dan pemukiman Eropa berjejer di lereng di atas teluk.",
-      "imageAlt": "Pemukiman Eropa Sibolga dan Teluk Tapanuli, 1917",
+      "description": "Belanda menganggap Poncan Ketek terlalu kecil untuk pelabuhan yang berkembang, sehingga mereka mendirikan Bandar Baru di daratan, Sibolga seperti yang kita kenal sekarang. Kota ini menjadi ibu kota Residensi Tapanuli dan pusat pengiriman kopi, karet, serta damar hutan ke Eropa. Gudang, kantor, dan permukiman Eropa berjejer di lereng di atas teluk.",
+      "imageAlt": "Permukiman Eropa Sibolga dan Teluk Tapanuli, 1917",
       "attribution": "Collectie Wereldmuseum / Tropenmuseum"
     },
     {

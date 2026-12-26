@@ -2,7 +2,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import { Container } from "@/components/layout/container";
-import { LocationImagePlaceholder } from "@/components/location-image-placeholder";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { LocationCategory } from "@/lib/location-meta";
@@ -27,7 +26,11 @@ export async function AdventureSection() {
   const exploreLabel = t("explore");
 
   const slides = locations
-    .filter((location) => adventureCategories.has(location.category))
+    .filter(
+      (location) =>
+        adventureCategories.has(location.category) &&
+        location.images.length > 0,
+    )
     .map((location) => ({
       key: location.id,
       content: (
@@ -37,21 +40,13 @@ export async function AdventureSection() {
           className="group flex h-full flex-col gap-4 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground"
         >
           <div className="relative h-72 overflow-hidden rounded-2xl md:h-96 lg:h-[26rem]">
-            {location.images[0] ? (
-              <Image
-                src={location.images[0]}
-                alt={location.name}
-                fill
-                className="object-cover transition-[scale] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-                sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              />
-            ) : (
-              <LocationImagePlaceholder
-                category={location.category}
-                name={location.name}
-                className="h-full w-full"
-              />
-            )}
+            <Image
+              src={location.images[0]}
+              alt={location.name}
+              fill
+              className="object-cover transition-[scale] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+              sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            />
           </div>
 
           <div className="flex flex-1 flex-col gap-2">
