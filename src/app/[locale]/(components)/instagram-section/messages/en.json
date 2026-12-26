@@ -1,10 +1,10 @@
 {
   "heading": "Follow us on Instagram",
-  "button": "Open Instagram",
+  "button": "Follow @narasibolga",
   "posts": {
-    "1": { "alt": "Pantai Sibolga" },
-    "2": { "alt": "Pemandangan alam Sibolga" },
-    "3": { "alt": "Keindahan alam Sumatera Utara" },
-    "4": { "alt": "Kuliner khas Sibolga" }
+    "1": { "alt": "Sibolga beach" },
+    "2": { "alt": "Natural scenery of Sibolga" },
+    "3": { "alt": "Coastal landscape of North Sumatra" },
+    "4": { "alt": "Traditional Sibolga cuisine" }
   }
 }

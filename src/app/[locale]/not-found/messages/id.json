@@ -1,5 +1,10 @@
 {
-  "heading": "Halaman tidak ditemukan",
-  "description": "Periksa alamatnya, atau kembali ke beranda.",
-  "backHome": "Kembali ke beranda"
+  "heading": "Halaman ini tidak ada di peta",
+  "description": "Tautan ini mungkin sudah berpindah atau tidak tersedia. Kembali ke beranda atau jelajahi Sibolga di bawah.",
+  "backHome": "Kembali ke beranda",
+  "links": {
+    "map": "Jelajahi peta",
+    "tourism": "Sehari di Sibolga",
+    "history": "Sejarah"
+  }
 }

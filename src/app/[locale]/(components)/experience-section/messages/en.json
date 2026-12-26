@@ -1,7 +1,7 @@
 {
   "heading": "One coast, two ways to explore",
-  "description": "Follow a ready-made day trip through Sibolga, or find destinations shaped around your mood and interests.",
-  "imageAlt": "Boats on the water",
+  "description": "Follow a ready-made day trip through Sibolga, or find places shaped around how you like to travel.",
+  "imageAlt": "Shoreline at Pantai Pandan in Sibolga",
   "cards": {
     "0": {
       "title": "Plan your day",
@@ -10,8 +10,8 @@
     },
     "1": {
       "title": "Find your place",
-      "description": "Answer a few quick questions and discover the Sibolga destinations that best match your mood and travel style.",
-      "cta": "Take the Pathfinder"
+      "description": "Answer 10 quick questions to match with the Sibolga beaches, hills, and heritage spots that suit you.",
+      "cta": "Start Pathfinder"
     }
   }
 }

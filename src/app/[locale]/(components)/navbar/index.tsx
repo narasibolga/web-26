@@ -47,9 +47,18 @@ export const Navbar = () => {
     });
   }
 
+  const nextLocale: Locale = locale === "en" ? "id" : "en";
+
   return (
     <Dialog open={isMenuOpen} onOpenChange={setIsMenuOpen}>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 w-full bg-linear-to-b from-black/30 to-transparent px-6 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-6 md:px-12 md:pt-[calc(env(safe-area-inset-top)+4rem)] md:pb-16 lg:px-20">
+      <header
+        className={cn(
+          "pointer-events-none fixed inset-x-0 top-0 z-50 w-full bg-linear-to-b from-black/35 to-transparent px-6 pt-[calc(env(safe-area-inset-top)+1.25rem)] pb-5 transition-[padding] duration-200 ease-out motion-reduce:transition-none md:px-12 lg:px-20",
+          hidden
+            ? "md:pt-[calc(env(safe-area-inset-top)+1.5rem)] md:pb-6"
+            : "md:pt-[calc(env(safe-area-inset-top)+2.5rem)] md:pb-10",
+        )}
+      >
         <div className="absolute inset-x-0 top-0 h-full mask-[linear-gradient(to_bottom,black_0%,transparent_100%)] backdrop-blur-xl [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_100%)]" />
         <div className="pointer-events-none relative z-1 flex w-full items-center justify-between">
           <Link href="/" className="pointer-events-auto flex items-center">
@@ -73,7 +82,16 @@ export const Navbar = () => {
             </div>
           </Link>
 
-          <div className="pointer-events-auto flex items-center gap-6">
+          <div className="pointer-events-auto flex items-center gap-3 sm:gap-5">
+            <Button
+              variant="transparent"
+              size="sm"
+              aria-label={t("accessibility.language")}
+              onClick={() => switchLocale(nextLocale)}
+              className="rounded-full border border-white/25 px-3 text-xs tracking-wider text-white/90 hover:bg-white/10"
+            >
+              {nextLocale.toUpperCase()}
+            </Button>
             <DialogTrigger
               render={<Button variant="transparent" aria-label={t("menu")} />}
             >
@@ -82,16 +100,26 @@ export const Navbar = () => {
             </DialogTrigger>
             <Button
               variant="transparent"
-              render={<Link href="/map" />}
+              render={
+                <Link
+                  href="/map"
+                  aria-current={pathname === "/map" ? "page" : undefined}
+                />
+              }
               onClick={() => setIsMenuOpen(false)}
-              className="max-sm:hidden"
+              className="underline-offset-8 aria-[current=page]:underline max-sm:hidden"
             >
               {t("links.map")}
             </Button>
             <Button
               variant="tertiary"
               className="px-6 max-sm:hidden"
-              render={<Link href="/pathfinder" />}
+              render={
+                <Link
+                  href="/pathfinder"
+                  aria-current={pathname === "/pathfinder" ? "page" : undefined}
+                />
+              }
               onClick={() => setIsMenuOpen(false)}
             >
               {t("pathfinder")}
@@ -107,7 +135,7 @@ export const Navbar = () => {
       >
         <DialogTitle className="sr-only">{t("menu")}</DialogTitle>
 
-        <div className="absolute inset-x-0 top-0 flex w-full items-center justify-between px-6 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-6 md:px-12 md:pt-[calc(env(safe-area-inset-top)+4rem)] md:pb-16 lg:px-20">
+        <div className="absolute inset-x-0 top-0 flex w-full items-center justify-between px-6 pt-[calc(env(safe-area-inset-top)+1.25rem)] pb-5 md:px-12 md:pt-[calc(env(safe-area-inset-top)+2.5rem)] md:pb-10 lg:px-20">
           <Link
             href="/"
             onClick={() => setIsMenuOpen(false)}
@@ -130,7 +158,7 @@ export const Navbar = () => {
           >
             <MenuIcon isOpen />
             <span aria-hidden="true" className="max-sm:hidden">
-              {t("menu")}
+              {t("close")}
             </span>
           </DialogClose>
         </div>
@@ -146,7 +174,7 @@ export const Navbar = () => {
             <SegmentedControlItem
               key={loc}
               value={loc}
-              className="h-8 px-4 text-xs tracking-widest text-background/70 data-checked:text-primary"
+              className="h-8 px-4 text-xs tracking-widest text-background/75 data-checked:text-primary"
             >
               {loc === "en"
                 ? t("languages.english")
@@ -165,7 +193,7 @@ export const Navbar = () => {
               href={link.href}
               aria-current={pathname === link.href ? "page" : undefined}
               onClick={() => setIsMenuOpen(false)}
-              className="font-serif text-4xl text-background transition-opacity group-hover:opacity-50 hover:opacity-100 md:text-5xl"
+              className="font-serif text-4xl text-background decoration-1 underline-offset-8 transition-opacity group-hover:opacity-50 hover:opacity-100 aria-[current=page]:underline md:text-5xl"
             >
               {t(`links.${link.key}`)}
             </Link>

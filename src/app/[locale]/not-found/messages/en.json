@@ -1,5 +1,10 @@
 {
-  "heading": "Page not found",
-  "description": "Check the address, or go back to the home page.",
-  "backHome": "Back to home"
+  "heading": "This page isn’t on the map",
+  "description": "The link may have moved or no longer exists. Head back home or explore Sibolga below.",
+  "backHome": "Back to home",
+  "links": {
+    "map": "Explore map",
+    "tourism": "One day in Sibolga",
+    "history": "History"
+  }
 }

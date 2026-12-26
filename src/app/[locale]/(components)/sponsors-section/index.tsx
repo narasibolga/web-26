@@ -18,11 +18,9 @@ export async function SponsorsSection() {
   const t = await getTranslations("sponsors-section");
 
   return (
-    <section className="bg-background py-20 md:py-24">
+    <section className="bg-background">
       <Container className="items-center gap-10 overflow-hidden">
-        <SectionHeading className="text-center text-4xl md:text-5xl">
-          {t("heading")}
-        </SectionHeading>
+        <SectionHeading className="text-center">{t("heading")}</SectionHeading>
 
         <div className="relative w-full">
           <div
@@ -38,14 +36,14 @@ export async function SponsorsSection() {
             {sponsors.map((sponsor) => (
               <div
                 key={sponsor.src}
-                className="relative flex h-40 w-72 shrink-0 items-center justify-center border border-border bg-white px-8 md:h-48 md:w-80"
+                className="relative flex h-28 w-52 shrink-0 items-center justify-center rounded-xl border border-border bg-white px-6 md:h-32 md:w-60"
               >
                 <Image
                   src={sponsor.src}
                   alt={sponsor.alt}
                   width={160}
                   height={80}
-                  className="h-auto max-h-20 w-auto max-w-full object-contain md:max-h-24"
+                  className="h-auto max-h-14 w-auto max-w-full object-contain md:max-h-16"
                 />
               </div>
             ))}

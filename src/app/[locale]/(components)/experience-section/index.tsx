@@ -1,4 +1,4 @@
-import { Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons";
+import { Compass01Icon, Route01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
@@ -15,29 +15,31 @@ export async function ExperienceSection() {
   return (
     <section className="relative overflow-hidden">
       <Image
-        src="/images/port.webp"
+        src="/images/map/pantai-pandan/1.webp"
         alt={t("imageAlt")}
         fill
         className="object-cover"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-black/40" />
+      <div className="absolute inset-0 bg-black/45" />
 
       <Container className="relative z-10 items-center gap-8 text-center text-white">
         <SectionHeading className="max-w-sm text-white">
           {t("heading")}
         </SectionHeading>
-        <p className="max-w-lg font-heading">{t("description")}</p>
+        <p className="max-w-lg text-white/90">{t("description")}</p>
 
         <div className="mt-8 grid w-full max-w-xl grid-cols-1 gap-4 md:grid-cols-2">
           <div className="flex flex-col items-center gap-6 rounded-2xl bg-secondary p-8 text-secondary-foreground">
             <HugeiconsIcon
-              icon={Moon02Icon}
+              icon={Route01Icon}
               className="size-8"
               aria-hidden="true"
             />
             <h3 className="font-serif text-3xl">{t("cards.0.title")}</h3>
-            <p>{t("cards.0.description")}</p>
+            <p className="text-secondary-foreground/85">
+              {t("cards.0.description")}
+            </p>
             <Button className="mt-auto" render={<Link href="/tourism" />}>
               {t("cards.0.cta")}
             </Button>
@@ -45,12 +47,12 @@ export async function ExperienceSection() {
 
           <div className="flex flex-col items-center gap-6 rounded-2xl bg-background p-8 text-foreground">
             <HugeiconsIcon
-              icon={Sun03Icon}
+              icon={Compass01Icon}
               className="size-8"
               aria-hidden="true"
             />
             <h3 className="font-serif text-3xl">{t("cards.1.title")}</h3>
-            <p>{t("cards.1.description")}</p>
+            <p className="text-foreground/80">{t("cards.1.description")}</p>
             <Button
               className="mt-auto"
               variant="outline-foreground"

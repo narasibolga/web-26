@@ -1,17 +1,18 @@
 {
   "brand": "NaraSibolga",
   "menu": "Menu",
+  "close": "Close",
   "logoAlt": "NaraSibolga logo",
   "pathfinder": "Pathfinder",
   "languages": {
     "english": "English",
-    "indonesian": "Indonesian"
+    "indonesian": "Bahasa Indonesia"
   },
   "accessibility": {
     "breadcrumb": "Breadcrumb",
     "closeMenu": "Close menu",
     "language": "Language",
-    "skipToContent": "Skip to main content",
+    "skipToContent": "Skip to content",
     "previousSlide": "Previous slide",
     "nextSlide": "Next slide"
   },

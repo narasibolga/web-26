@@ -1,21 +1,38 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 
-const CARDINALS = [
-  { label: "N", x: 100, y: 32, size: 14, weight: 600 },
-  { label: "S", x: 100, y: 176, size: 12, weight: 500 },
-  { label: "W", x: 28, y: 105, size: 12, weight: 500 },
-  { label: "E", x: 172, y: 105, size: 12, weight: 500 },
+const CARDINALS_BY_LOCALE = {
+  en: [
+    { label: "N", x: 100, y: 32, size: 14, weight: 600 },
+    { label: "S", x: 100, y: 176, size: 12, weight: 500 },
+    { label: "W", x: 28, y: 105, size: 12, weight: 500 },
+    { label: "E", x: 172, y: 105, size: 12, weight: 500 },
+  ],
+  id: [
+    { label: "U", x: 100, y: 32, size: 14, weight: 600 },
+    { label: "S", x: 100, y: 176, size: 12, weight: 500 },
+    { label: "B", x: 28, y: 105, size: 12, weight: 500 },
+    { label: "T", x: 172, y: 105, size: 12, weight: 500 },
+  ],
+} as const;
+
+const RECOVERY_LINKS = [
+  { key: "map", href: "/map" },
+  { key: "tourism", href: "/tourism" },
+  { key: "history", href: "/history" },
 ] as const;
 
 export default async function NotFound() {
+  const locale = await getLocale();
   const t = await getTranslations("not-found");
+  const cardinals =
+    locale === "id" ? CARDINALS_BY_LOCALE.id : CARDINALS_BY_LOCALE.en;
 
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center gap-1 bg-background px-4 text-center md:px-8">
-      <div className="mb-6 text-foreground/20">
+    <main className="flex min-h-svh flex-col items-center justify-center gap-3 bg-background px-4 text-center md:px-8">
+      <div className="mb-4 text-foreground/20">
         <svg
           width="160"
           height="160"
@@ -53,7 +70,7 @@ export default async function NotFound() {
             })}
           </g>
 
-          {CARDINALS.map(({ label, x, y, size, weight }) => (
+          {cardinals.map(({ label, x, y, size, weight }) => (
             <text
               key={label}
               x={x}
@@ -90,19 +107,35 @@ export default async function NotFound() {
         </svg>
       </div>
 
-      <h1 className="font-serif text-5xl leading-tight tracking-tight text-foreground">
+      <h1 className="font-serif text-4xl leading-tight tracking-tight text-foreground md:text-5xl">
         {t("heading")}
       </h1>
 
-      <p className="max-w-md text-foreground/70">{t("description")}</p>
+      <p className="max-w-md text-foreground/75">{t("description")}</p>
 
       <Button
-        variant="secondary"
+        variant="default"
+        size="lg"
         render={<Link href="/" />}
-        className="mt-6 rounded-full border-0 px-8 text-sm font-medium tracking-wide"
+        className="mt-4 rounded-full px-8"
       >
         {t("backHome")}
       </Button>
+
+      <nav
+        aria-label={t("backHome")}
+        className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-foreground/75"
+      >
+        {RECOVERY_LINKS.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          >
+            {t(`links.${link.key}`)}
+          </Link>
+        ))}
+      </nav>
     </main>
   );
 }

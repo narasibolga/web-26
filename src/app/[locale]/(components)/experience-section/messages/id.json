@@ -1,17 +1,17 @@
 {
   "heading": "Satu pesisir, dua cara menjelajah",
-  "description": "Ikuti rencana perjalanan sehari di Sibolga, atau temukan destinasi yang sesuai dengan suasana hati dan minatmu.",
-  "imageAlt": "Perahu di atas air",
+  "description": "Ikuti rute sehari di Sibolga, atau temukan destinasi yang paling cocok dengan gaya perjalananmu.",
+  "imageAlt": "Garis pantai di Pantai Pandan, Sibolga",
   "cards": {
     "0": {
       "title": "Rencanakan harimu",
-      "description": "Ikuti rute sehari yang praktis melalui pantai, panorama pulau, kuliner lokal, dan senja yang menghadap Sibolga.",
+      "description": "Ikuti rute sehari yang praktis melalui pantai, panorama pulau, kuliner lokal, dan pemandangan senja di Teluk Sibolga.",
       "cta": "Lihat rencana perjalanan"
     },
     "1": {
       "title": "Temukan tempatmu",
-      "description": "Jawab beberapa pertanyaan singkat dan temukan destinasi Sibolga yang paling sesuai dengan suasana hati dan gaya perjalananmu.",
-      "cta": "Ikuti Pathfinder"
+      "description": "Jawab 10 pertanyaan singkat untuk menemukan pantai, bukit, dan situs sejarah Sibolga yang sesuai denganmu.",
+      "cta": "Mulai Pathfinder"
     }
   }
 }

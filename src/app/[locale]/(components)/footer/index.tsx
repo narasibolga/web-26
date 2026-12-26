@@ -22,19 +22,24 @@ export async function Footer() {
     <footer id="footer" className="bg-primary text-primary-foreground">
       <Container className="flex flex-col gap-16 py-16 md:py-24">
         <div className="grid gap-12 md:grid-cols-12">
-          <div className="flex h-fit items-center gap-2 md:col-span-3">
-            <Image
-              src="/logo-white.svg"
-              alt={t("logoLabel")}
-              width={60}
-              height={60}
-            />
-            <Image
-              src="/images/kkn-logo.webp"
-              alt={t("partnerLogoLabel")}
-              width={52}
-              height={60}
-            />
+          <div className="flex h-fit flex-col gap-4 md:col-span-3">
+            <div className="flex items-center gap-2">
+              <Image
+                src="/logo-white.svg"
+                alt={t("logoLabel")}
+                width={60}
+                height={60}
+              />
+              <Image
+                src="/images/kkn-logo.webp"
+                alt={t("partnerLogoLabel")}
+                width={52}
+                height={60}
+              />
+            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-background/75">
+              {t("about")}
+            </p>
           </div>
 
           <nav aria-labelledby="footer-nav-heading" className="md:col-span-3">
@@ -44,7 +49,7 @@ export async function Footer() {
             >
               {t("headings.navigation")}
             </h2>
-            <ul className="flex flex-col gap-3">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-3 md:flex md:flex-col">
               {pageLinks.map((link) => (
                 <li key={link.href}>
                   <Button
@@ -64,19 +69,21 @@ export async function Footer() {
             <h2 className="mb-6 text-sm font-semibold tracking-wider text-background/60 uppercase">
               {t("headings.contact")}
             </h2>
-            <div className="flex flex-col gap-3 text-sm tracking-wider text-background uppercase">
-              <p className="leading-relaxed">{t("contact.address")}</p>
+            <div className="flex flex-col gap-3 text-sm text-background">
+              <p className="leading-relaxed whitespace-pre-line text-background/85">
+                {t("contact.address")}
+              </p>
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-fit opacity-80 transition-opacity hover:opacity-100"
+                className="w-fit text-background/85 underline-offset-4 transition-colors hover:text-background hover:underline"
               >
                 @narasibolga
               </a>
               <a
                 href="mailto:narasi.sibolga@gmail.com"
-                className="w-fit opacity-80 transition-opacity hover:opacity-100"
+                className="w-fit text-background/85 underline-offset-4 transition-colors hover:text-background hover:underline"
               >
                 narasi.sibolga@gmail.com
               </a>
@@ -87,7 +94,7 @@ export async function Footer() {
             href="https://ugm.ac.id"
             target="_blank"
             rel="noopener noreferrer"
-            className="group h-fit border border-border/20 transition-colors hover:border-background md:col-span-3"
+            className="group h-fit overflow-hidden rounded-xl border border-border/20 transition-colors hover:border-background md:col-span-3"
           >
             <div className="relative aspect-4/3 w-full overflow-hidden bg-background/10">
               <Image
@@ -98,22 +105,22 @@ export async function Footer() {
                 className="object-cover transition-[scale] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
               />
             </div>
-            <div className="flex items-center justify-between border-t px-4 py-4 transition-colors group-hover:bg-background">
-              <span className="text-sm font-medium tracking-wider text-background/80 uppercase group-hover:text-foreground">
+            <div className="flex items-center justify-between border-t border-border/20 px-4 py-4 transition-colors group-hover:bg-background">
+              <span className="text-sm font-medium tracking-wider text-background/85 uppercase group-hover:text-foreground">
                 {t("partnerCard.label")}
               </span>
               <HugeiconsIcon
                 icon={ExternalLinkIcon}
                 size={16}
-                className="text-background/60 transition-colors group-hover:text-foreground"
+                className="text-background/70 transition-colors group-hover:text-foreground"
                 aria-hidden="true"
               />
             </div>
           </a>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-6 border-t border-background/10 pt-8 md:flex-row md:items-center">
-          <span className="text-xs tracking-wider text-background/60 uppercase">
+        <div className="flex flex-col items-start justify-between gap-6 border-t border-background/15 pt-8 md:flex-row md:items-center">
+          <span className="text-xs tracking-wider text-background/65 uppercase">
             {COPYRIGHT}
           </span>
         </div>

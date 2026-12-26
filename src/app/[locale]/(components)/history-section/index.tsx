@@ -19,7 +19,7 @@ export async function HistorySection() {
         className="object-cover"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-black/35" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/40 to-black/50" />
 
       <Container className="relative z-10 min-h-[50vh] items-center justify-center text-center text-white">
         <SectionHeading className="max-w-xl text-white">
