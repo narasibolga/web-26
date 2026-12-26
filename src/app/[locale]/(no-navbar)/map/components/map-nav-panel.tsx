@@ -173,7 +173,7 @@ export function MapNavPanel({
             </DrawerHeader>
           }
         >
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[calc(env(safe-area-inset-bottom)+1rem)]">
             {children}
           </div>
         </DrawerContent>

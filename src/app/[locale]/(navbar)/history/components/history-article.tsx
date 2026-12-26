@@ -80,7 +80,11 @@ export async function HistoryArticle() {
       <ArticleNextSection
         heading={t("next.heading")}
         links={[
-          { href: "/map", label: t("next.map"), primary: true },
+          {
+            href: "/map?category=sejarah-rekreasi",
+            label: t("next.map"),
+            primary: true,
+          },
           { href: "/atlas", label: t("next.atlas") },
         ]}
       />

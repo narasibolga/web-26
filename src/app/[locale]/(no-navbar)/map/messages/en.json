@@ -49,6 +49,8 @@
   },
   "quake": {
     "region": "Region",
+    "distanceFromSibolga": "Distance from Sibolga",
+    "distanceValue": "~{distance} from Sibolga",
     "magnitude": "Magnitude",
     "depth": "Depth",
     "coordinates": "Coordinates",
@@ -87,7 +89,9 @@
     "advantages": "Why visit",
     "activities": "Things to do",
     "facilities": "Facilities",
-    "notes": "Good to know"
+    "notes": "Good to know",
+    "nearby": "Nearby places",
+    "estimateNote": "*Hours, prices, and access may change — confirm locally."
   },
   "clusterLabel": "{count} places, zoom in",
   "photoAlt": "{name}, photo {index}",

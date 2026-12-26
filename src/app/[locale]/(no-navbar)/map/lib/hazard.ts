@@ -60,19 +60,60 @@ export function normalizeLocations(locs: LocalizedLocation[]): TourismItem[] {
   }));
 }
 
-export function normalizeQuakes(quakes: Earthquake[]): HazardItem[] {
+export function normalizeQuakes(
+  quakes: Earthquake[],
+  locale?: string,
+): HazardItem[] {
   return quakes.map((q) => ({
     id: q.id,
     lat: q.lat,
     lng: q.lng,
-    label: `${quakeMagnitude(q)} · ${q.region || `${q.lat.toFixed(2)}, ${q.lng.toFixed(2)}`}`,
+    label: `${quakeMagnitude(q, locale)} · ${q.region || `${q.lat.toFixed(2)}, ${q.lng.toFixed(2)}`}`,
     mode: "hazard",
     severity: severityForQuake(q),
     quake: q,
   }));
 }
 
-// "M5.2" on its own, as the map pin and the detail heading show it.
-export function quakeMagnitude(q: Earthquake): string {
-  return `M${q.magnitude.toFixed(1)}`;
+export function formatMagnitude(magnitude: number, locale?: string): string {
+  return new Intl.NumberFormat(locale === "id" ? "id-ID" : "en-US", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(magnitude);
+}
+
+// "M5.2" / "M5,2" on its own, as the map pin and the detail heading show it.
+export function quakeMagnitude(q: Earthquake, locale?: string): string {
+  return `M${formatMagnitude(q.magnitude, locale)}`;
+}
+
+const EARTH_RADIUS_KM = 6371;
+
+export function haversineKm(
+  a: { lat: number; lng: number },
+  b: { lat: number; lng: number },
+): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const sinLat = Math.sin(dLat / 2);
+  const sinLng = Math.sin(dLng / 2);
+  const h =
+    sinLat * sinLat +
+    Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * sinLng * sinLng;
+  return 2 * EARTH_RADIUS_KM * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+}
+
+export function formatDistance(km: number, locale: string): string {
+  const tag = locale === "id" ? "id-ID" : "en-US";
+  if (km < 1) {
+    const meters = Math.max(50, Math.round((km * 1000) / 50) * 50);
+    return `${meters} m`;
+  }
+  const decimals = km < 10 ? 1 : 0;
+  const formatted = new Intl.NumberFormat(tag, {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(km);
+  return `${formatted} km`;
 }

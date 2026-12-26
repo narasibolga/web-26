@@ -316,6 +316,13 @@ export function archetypeTraits(code: ArchetypeCode): Dimension[] {
     .slice(0, 3);
 }
 
+export function archetypeTotals(code: ArchetypeCode): DimensionTotals {
+  const profile = archetypes[code];
+  return Object.fromEntries(
+    dimensions.map((d) => [d, profile[d] ?? 0]),
+  ) as DimensionTotals;
+}
+
 export type DimensionTotals = Record<Dimension, number>;
 
 export type ScoredLocation = {

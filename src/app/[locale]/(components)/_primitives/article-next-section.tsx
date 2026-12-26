@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 
 type NextLink = {
-  href: "/map" | "/atlas" | "/history" | "/tourism" | "/gallery";
+  href: string;
   label: string;
   primary?: boolean;
 };

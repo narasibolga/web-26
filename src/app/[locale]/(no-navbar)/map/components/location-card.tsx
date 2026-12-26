@@ -7,8 +7,15 @@ import Image from "next/image";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatLocaleDate } from "@/lib/datetime";
+import { BAY_CENTER } from "@/lib/location-meta";
 
-import { itemColor, itemIcon, type MapItem } from "../lib/hazard";
+import {
+  formatDistance,
+  haversineKm,
+  itemColor,
+  itemIcon,
+  type MapItem,
+} from "../lib/hazard";
 
 type LocationCardProps = {
   item: MapItem;
@@ -25,6 +32,10 @@ export function LocationCard({ item, selected, onSelect }: LocationCardProps) {
   const quakeDate =
     item.mode === "hazard"
       ? formatLocaleDate(item.quake.datetime, locale, "quakeDate")
+      : "";
+  const quakeDistance =
+    item.mode === "hazard"
+      ? formatDistance(haversineKm(item.quake, BAY_CENTER), locale)
       : "";
 
   return (
@@ -67,8 +78,16 @@ export function LocationCard({ item, selected, onSelect }: LocationCardProps) {
             {item.label}
           </span>
           {item.mode === "hazard" ? (
-            <span className="flex items-center gap-1.5 font-sans text-xs text-muted-foreground uppercase">
-              {t(`severity.${item.severity}`)}
+            <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-sans text-xs text-muted-foreground tabular-nums">
+              <span className="uppercase">
+                {t(`severity.${item.severity}`)}
+              </span>
+              {quakeDistance && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{quakeDistance}</span>
+                </>
+              )}
               {quakeDate && (
                 <>
                   <span aria-hidden="true">·</span>

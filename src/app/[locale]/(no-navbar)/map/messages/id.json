@@ -49,6 +49,8 @@
   },
   "quake": {
     "region": "Wilayah",
+    "distanceFromSibolga": "Jarak dari Sibolga",
+    "distanceValue": "~{distance} dari Sibolga",
     "magnitude": "Magnitudo",
     "depth": "Kedalaman",
     "coordinates": "Koordinat",
@@ -87,7 +89,9 @@
     "advantages": "Daya tarik",
     "activities": "Aktivitas",
     "facilities": "Fasilitas",
-    "notes": "Perlu diketahui"
+    "notes": "Perlu diketahui",
+    "nearby": "Tempat terdekat",
+    "estimateNote": "*Jam buka, harga, dan akses dapat berubah — pastikan kembali di lokasi."
   },
   "clusterLabel": "{count} tempat, perbesar",
   "photoAlt": "{name}, foto {index}",

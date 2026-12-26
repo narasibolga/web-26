@@ -1,6 +1,12 @@
 import { describe, expect, it } from "bun:test";
 
-import { matchArchetype, rankLocations, tallyScores } from "./scoring";
+import {
+  archetypeCodes,
+  archetypeTotals,
+  matchArchetype,
+  rankLocations,
+  tallyScores,
+} from "./scoring";
 
 describe("tallyScores", () => {
   it("returns zero totals when selections is empty", () => {
@@ -77,6 +83,13 @@ describe("rankLocations", () => {
     for (const item of result) {
       expect(item.matchedTraits.length).toBeGreaterThan(0);
       expect(item.matchedTraits.length).toBeLessThanOrEqual(2);
+    }
+  });
+
+  it("ranks curated picks for every archetype via archetypeTotals", () => {
+    for (const code of archetypeCodes) {
+      const picks = rankLocations(archetypeTotals(code), 6);
+      expect(picks.length).toBe(6);
     }
   });
 });

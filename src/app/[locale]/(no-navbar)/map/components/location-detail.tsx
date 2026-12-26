@@ -42,12 +42,16 @@ import { useShare } from "@/hooks/use-share";
 import type { Earthquake } from "@/lib/bmkg";
 import { formatLocaleDate } from "@/lib/datetime";
 import {
+  BAY_CENTER,
   formatCoord,
   type LocalizedVisitInformation,
   VISIT_INFO_LOCALIZED_KEYS,
 } from "@/lib/location-meta";
 
 import {
+  formatDistance,
+  formatMagnitude,
+  haversineKm,
   hazardColor,
   type MapItem,
   quakeMagnitude,
@@ -56,6 +60,8 @@ import {
 
 type LocationDetailProps = {
   item: MapItem;
+  allTourism?: TourismItem[];
+  onSelectLocation?: (id: string) => void;
   onBack: () => void;
 };
 
@@ -81,24 +87,31 @@ function normalizeIndonesianPhone(raw: string): string | null {
   return null;
 }
 
-export function LocationDetail({ item, onBack }: LocationDetailProps) {
+export function LocationDetail({
+  item,
+  allTourism = [],
+  onSelectLocation,
+  onBack,
+}: LocationDetailProps) {
   const t = useTranslations("map");
+  const locale = useLocale();
   const { share, copied } = useShare();
+  const [viewerOpen, setViewerOpen] = useState(false);
   const destination = `${item.lat},${item.lng}`;
   const isHazard = item.mode === "hazard";
 
-  const heading = isHazard ? quakeMagnitude(item.quake) : item.label;
+  const heading = isHazard ? quakeMagnitude(item.quake, locale) : item.label;
   const tag = isHazard
     ? t(`severity.${item.severity}`)
     : t(`kategori.${item.category}`);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !e.defaultPrevented) onBack();
+      if (e.key === "Escape" && !e.defaultPrevented && !viewerOpen) onBack();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onBack]);
+  }, [onBack, viewerOpen]);
 
   return (
     <div className="flex min-w-0 flex-col bg-background text-foreground">
@@ -110,7 +123,9 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
       </div>
 
       <div className="flex min-w-0 flex-col gap-4 px-4 pb-6">
-        {!isHazard && <DetailMedia item={item} />}
+        {!isHazard && (
+          <DetailMedia item={item} onViewerOpenChange={setViewerOpen} />
+        )}
 
         <header className="flex flex-col gap-2">
           <h2 className="font-serif text-3xl leading-tight wrap-break-word text-foreground tabular-nums">
@@ -155,7 +170,11 @@ export function LocationDetail({ item, onBack }: LocationDetailProps) {
         {isHazard ? (
           <HazardDetailBody quake={item.quake} />
         ) : (
-          <TourismDetailBody item={item} />
+          <TourismDetailBody
+            item={item}
+            allTourism={allTourism}
+            onSelectLocation={onSelectLocation}
+          />
         )}
       </div>
     </div>
@@ -198,12 +217,23 @@ function CopyButton({ value }: { value: string }) {
   );
 }
 
-function DetailMedia({ item }: { item: TourismItem }) {
+function DetailMedia({
+  item,
+  onViewerOpenChange,
+}: {
+  item: TourismItem;
+  onViewerOpenChange: (open: boolean) => void;
+}) {
   const t = useTranslations("map");
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const viewerOpen = viewerIndex !== null;
   const activeIndex = viewerIndex ?? 0;
   const total = item.images.length;
+
+  function setViewer(next: number | null) {
+    setViewerIndex(next);
+    onViewerOpenChange(next !== null);
+  }
 
   useShortcut(
     "ArrowLeft",
@@ -229,7 +259,7 @@ function DetailMedia({ item }: { item: TourismItem }) {
                     type="button"
                     aria-haspopup="dialog"
                     aria-label={`${t("carousel.openFull")}: ${t("photoAlt", { name: item.label, index: i + 1 })}`}
-                    onClick={() => setViewerIndex(i)}
+                    onClick={() => setViewer(i)}
                     className="group relative block aspect-4/3 w-full overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
                   >
                     <Image
@@ -290,7 +320,7 @@ function DetailMedia({ item }: { item: TourismItem }) {
         <Dialog
           open={viewerOpen}
           onOpenChange={(open) => {
-            if (!open) setViewerIndex(null);
+            if (!open) setViewer(null);
           }}
         >
           <DialogContent
@@ -383,10 +413,18 @@ function HazardDetailBody({ quake }: { quake: Earthquake }) {
     "quakeDateTime",
   );
   const coordsText = formatCoord(quake.lat, quake.lng);
+  const distanceText = formatDistance(haversineKm(quake, BAY_CENTER), locale);
   return (
     <dl className="flex flex-col gap-3 font-sans text-base text-muted-foreground tabular-nums">
       <Row label={t("quake.region")} value={quake.region} />
-      <Row label={t("quake.magnitude")} value={quake.magnitude.toFixed(1)} />
+      <Row
+        label={t("quake.distanceFromSibolga")}
+        value={t("quake.distanceValue", { distance: distanceText })}
+      />
+      <Row
+        label={t("quake.magnitude")}
+        value={formatMagnitude(quake.magnitude, locale)}
+      />
       <Row label={t("quake.depth")} value={`${quake.depth} km`} />
       <div className="flex flex-col gap-1">
         <dt className="font-sans text-xs font-medium tracking-tight text-foreground/75 uppercase">
@@ -427,8 +465,27 @@ function HazardDetailBody({ quake }: { quake: Earthquake }) {
   );
 }
 
-function TourismDetailBody({ item }: { item: TourismItem }) {
+function TourismDetailBody({
+  item,
+  allTourism,
+  onSelectLocation,
+}: {
+  item: TourismItem;
+  allTourism: TourismItem[];
+  onSelectLocation?: (id: string) => void;
+}) {
   const t = useTranslations("map");
+  const locale = useLocale();
+  const nearby = onSelectLocation
+    ? allTourism
+        .filter((other) => other.id !== item.id)
+        .map((other) => ({
+          other,
+          km: haversineKm(item, other),
+        }))
+        .sort((a, b) => a.km - b.km)
+        .slice(0, 3)
+    : [];
   return (
     <>
       <p className="font-sans text-base leading-relaxed text-foreground/80">
@@ -473,6 +530,34 @@ function TourismDetailBody({ item }: { item: TourismItem }) {
           </ul>
         </DetailSection>
       )}
+
+      {nearby.length > 0 && onSelectLocation && (
+        <DetailSection title={t("detail.nearby")}>
+          <ul className="flex flex-col gap-1">
+            {nearby.map(({ other, km }) => (
+              <li key={other.id}>
+                <button
+                  type="button"
+                  onClick={() => onSelectLocation(other.id)}
+                  className="flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                  <span className="flex min-w-0 flex-col">
+                    <span className="truncate font-sans text-sm font-medium text-foreground">
+                      {other.label}
+                    </span>
+                    <span className="font-sans text-xs text-muted-foreground">
+                      {t(`kategori.${other.category}`)}
+                    </span>
+                  </span>
+                  <span className="shrink-0 font-sans text-xs text-muted-foreground tabular-nums">
+                    {formatDistance(km, locale)}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </DetailSection>
+      )}
     </>
   );
 }
@@ -486,6 +571,9 @@ function VisitInfoSection({
   const normalizedPhone = visitInfo.contact
     ? normalizeIndonesianPhone(visitInfo.contact)
     : null;
+  const hasEstimate = VISIT_INFO_LOCALIZED_KEYS.some((key) =>
+    visitInfo[key]?.includes("*"),
+  );
 
   return (
     <DetailSection title={t("detail.plan")}>
@@ -538,6 +626,11 @@ function VisitInfoSection({
           </div>
         )}
       </dl>
+      {hasEstimate && (
+        <p className="font-sans text-xs text-muted-foreground">
+          {t("detail.estimateNote")}
+        </p>
+      )}
     </DetailSection>
   );
 }

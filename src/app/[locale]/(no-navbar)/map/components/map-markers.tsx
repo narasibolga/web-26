@@ -129,7 +129,7 @@ export function MapMarkers({
         longitude={item.lng}
         latitude={item.lat}
         anchor="bottom"
-        style={isActive ? { zIndex: 1 } : undefined}
+        style={isActive ? { zIndex: 2 } : undefined}
         // The 44px hit area is taller than the 32px dot; shift it so the
         // dot still sits on the point.
         offset={[0, 6]}
@@ -140,7 +140,7 @@ export function MapMarkers({
       >
         <button
           type="button"
-          className="group relative flex size-11 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="group relative flex size-11 items-center justify-center rounded-full outline-none hover:z-10 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-primary"
           aria-pressed={isActive}
           aria-label={item.label}
         >
@@ -160,14 +160,16 @@ export function MapMarkers({
           >
             <HugeiconsIcon icon={icon} size={dot.iconSize} />
           </span>
-          {isActive && (
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-full mt-2 max-w-48 truncate rounded-full border border-foreground/10 bg-background px-2.5 py-1 font-sans text-[0.8125rem] font-semibold text-foreground shadow-md"
-            >
-              {item.mode === "hazard" ? quakeMagnitude(item.quake) : item.label}
-            </span>
-          )}
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-full mt-2 max-w-48 truncate rounded-full border border-foreground/10 bg-background px-2.5 py-1 font-sans text-[0.8125rem] font-semibold text-foreground shadow-md transition-opacity duration-150 motion-reduce:transition-none ${
+              isActive
+                ? "opacity-100"
+                : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+            }`}
+          >
+            {item.mode === "hazard" ? quakeMagnitude(item.quake) : item.label}
+          </span>
         </button>
       </Marker>
     );

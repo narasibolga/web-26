@@ -19,7 +19,7 @@ type Cafe = {
 };
 
 const CAFE_LOCATION_IDS: Record<string, string> = {
-  "Matahari Coffee & Resto": "matahari-coffee-and-resto",
+  "Matahari Coffee and Resto": "matahari-coffee-and-resto",
   "Kedai Kopi Bahagia": "kedai-kopi-bahagia",
 };
 

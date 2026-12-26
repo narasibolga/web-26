@@ -3,6 +3,9 @@ import { describe, expect, it } from "bun:test";
 import type { Earthquake } from "@/lib/bmkg";
 
 import {
+  formatDistance,
+  formatMagnitude,
+  haversineKm,
   normalizeLocations,
   normalizeQuakes,
   severityForQuake,
@@ -93,5 +96,31 @@ describe("normalizeLocations", () => {
     expect(items[0].category).toBe("bahari");
     expect(items[0].address).toBe("Jl. Example No. 1");
     expect(items[0].visitInfo?.admission).toBe("Free");
+  });
+});
+
+describe("distance and magnitude formatting", () => {
+  it("computes haversine distance accurately", () => {
+    expect(
+      haversineKm({ lat: 1.74, lng: 98.78 }, { lat: 1.74, lng: 98.78 }),
+    ).toBe(0);
+    const km = haversineKm(
+      { lat: 1.7431, lng: 98.7833 },
+      { lat: 1.6626, lng: 98.5269 },
+    );
+    expect(km).toBeGreaterThan(25);
+    expect(km).toBeLessThan(35);
+  });
+
+  it("formats sub-km distances in meters and longer distances in km", () => {
+    expect(formatDistance(0.32, "en")).toBe("300 m");
+    expect(formatDistance(2.4, "en")).toBe("2.4 km");
+    expect(formatDistance(2.4, "id")).toBe("2,4 km");
+    expect(formatDistance(142.3, "en")).toBe("142 km");
+  });
+
+  it("formats magnitudes according to locale", () => {
+    expect(formatMagnitude(5.2, "en")).toBe("5.2");
+    expect(formatMagnitude(5.2, "id")).toBe("5,2");
   });
 });

@@ -149,12 +149,19 @@ export function MapPageClient({
       return false;
     }
     if (!trimmedQuery) return true;
-    return `${item.label} ${item.address ?? ""}`
+    return [
+      item.label,
+      item.address ?? "",
+      item.description,
+      t(`kategori.${item.category}`),
+      ...(item.activities ?? []),
+    ]
+      .join(" ")
       .toLocaleLowerCase(locale)
       .includes(trimmedQuery);
   });
 
-  const hazardItems = normalizeQuakes(earthquakes);
+  const hazardItems = normalizeQuakes(earthquakes, locale);
   const items = mode === "tourism" ? filteredTourism : hazardItems;
   const selectedItem = items.find((i) => i.id === selectedId) ?? null;
 
@@ -193,7 +200,12 @@ export function MapPageClient({
             />
             <FilterMenu
               activeCategories={activeCategories}
-              onChangeCategories={setActiveCategories}
+              onChangeCategories={(next) => {
+                setActiveCategories(next);
+                if (next.length > 0 && navSnap === "collapsed") {
+                  setNavSnap("middle");
+                }
+              }}
               onReset={() => setActiveCategories([])}
             />
           </>
@@ -222,6 +234,8 @@ export function MapPageClient({
             <LocationDetail
               key={selectedItem.id}
               item={selectedItem}
+              allTourism={tourismItems}
+              onSelectLocation={selectAndExpand}
               onBack={() => selectLocation(null)}
             />
           ) : mode === "tourism" ? (

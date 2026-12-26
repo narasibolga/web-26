@@ -22,9 +22,9 @@ type MapItem = { name: string; href: string };
 const STOP_LOCATION_IDS = [
   "pantai-pandan",
   "pulau-mursala",
+  "bukit-panomboman",
   "seafood-malaya",
   "keripik-sambal-special",
-  "bukit-panomboman",
 ] as const;
 
 export async function PlanningSection() {
