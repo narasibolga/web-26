@@ -39,7 +39,7 @@ export function CopyNumberButton({
       size="icon-xs"
       aria-label={copied ? copiedLabel : `${copyLabel}: ${number}`}
       onClick={handleCopy}
-      className="shrink-0 rounded-full text-foreground/60 hover:text-foreground"
+      className="shrink-0 rounded-full text-primary/60 hover:text-primary"
     >
       <HugeiconsIcon
         icon={copied ? Tick02Icon : Copy01Icon}

@@ -30,11 +30,11 @@ export async function GettingAroundSection() {
       className="scroll-mt-20 bg-background text-foreground"
       containerClassName="gap-12 md:gap-16"
     >
-      <SectionHeading className="max-w-3xl text-balance">
+      <SectionHeading className="max-w-3xl text-balance text-primary">
         {t("transport.heading")}
       </SectionHeading>
 
-      <div className="grid gap-px overflow-hidden rounded-3xl bg-border md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-px overflow-hidden rounded-xl border border-primary/15 bg-primary/15 md:grid-cols-2 lg:grid-cols-4">
         {transports.map((item, index) => (
           <article
             key={item.name}
@@ -42,24 +42,24 @@ export async function GettingAroundSection() {
           >
             <HugeiconsIcon
               icon={transportIcons[index] ?? Car01Icon}
-              className="mb-10 size-9"
+              className="mb-10 size-9 text-primary"
               strokeWidth={1.2}
               aria-hidden="true"
             />
-            <h3 className="font-serif text-3xl">{item.name}</h3>
+            <h3 className="font-serif text-3xl text-primary">{item.name}</h3>
             <dl className="mt-6 flex flex-col gap-4 text-sm">
               <DetailRow
                 label={t("transport.coverage")}
                 value={item.coverage}
-                labelClassName="text-muted-foreground"
+                labelClassName="text-primary/80"
               />
               <DetailRow
                 label={t("transport.payment")}
                 value={item.payment}
-                labelClassName="text-muted-foreground"
+                labelClassName="text-primary/80"
               />
             </dl>
-            <p className="mt-auto border-t border-border pt-5 text-sm leading-6 text-foreground/60">
+            <p className="mt-auto border-t border-primary/15 pt-5 text-sm leading-6 text-foreground/70">
               {item.note}
             </p>
           </article>

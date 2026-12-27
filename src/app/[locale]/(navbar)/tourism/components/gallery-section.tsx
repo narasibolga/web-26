@@ -13,7 +13,7 @@ export async function GallerySection() {
   const slides = galleryImages.map(({ src, altKey }) => ({
     key: src,
     content: (
-      <article className="relative aspect-3/2 overflow-hidden rounded-2xl">
+      <article className="relative aspect-3/2 overflow-hidden rounded-xl">
         <Image
           src={src}
           alt={t(`gallery.images.${altKey}`)}
@@ -27,13 +27,12 @@ export async function GallerySection() {
 
   return (
     <Section containerClassName="items-center gap-5 text-center">
-      <SectionHeading className="max-w-2xl text-balance">
+      <SectionHeading className="max-w-2xl text-balance text-primary">
         {t("gallery.heading")}
       </SectionHeading>
       <CardCarousel
         items={slides}
         className="mt-8 w-full"
-        controlButtonClassName="bg-transparent hover:bg-foreground/10"
         previousLabel={tNav("accessibility.previousSlide")}
         nextLabel={tNav("accessibility.nextSlide")}
       />

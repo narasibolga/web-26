@@ -55,7 +55,7 @@ export async function Footer() {
                   <Button
                     variant="link"
                     size="xs"
-                    className="h-auto w-fit p-0 text-sm tracking-wider text-background uppercase"
+                    className="h-auto w-fit p-0 text-sm tracking-wider text-background uppercase focus-visible:border-background focus-visible:ring-background/75"
                     render={<Link href={link.href} />}
                   >
                     {t(`links.${link.key}`)}
@@ -94,7 +94,7 @@ export async function Footer() {
             href="https://ugm.ac.id"
             target="_blank"
             rel="noopener noreferrer"
-            className="group h-fit overflow-hidden rounded-xl border border-border/20 transition-colors hover:border-background md:col-span-3"
+            className="group h-fit overflow-hidden rounded-xl border border-background/20 transition-colors hover:border-background md:col-span-3"
           >
             <div className="relative aspect-4/3 w-full overflow-hidden bg-background/10">
               <Image
@@ -105,14 +105,14 @@ export async function Footer() {
                 className="object-cover transition-[scale] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
               />
             </div>
-            <div className="flex items-center justify-between border-t border-border/20 px-4 py-4 transition-colors group-hover:bg-background">
-              <span className="text-sm font-medium tracking-wider text-background/85 uppercase group-hover:text-foreground">
+            <div className="flex items-center justify-between border-t border-background/20 px-4 py-4 transition-colors group-hover:bg-background">
+              <span className="text-sm font-medium tracking-wider text-background/85 uppercase group-hover:text-primary">
                 {t("partnerCard.label")}
               </span>
               <HugeiconsIcon
                 icon={ExternalLinkIcon}
                 size={16}
-                className="text-background/70 transition-colors group-hover:text-foreground"
+                className="text-background/70 transition-colors group-hover:text-primary"
                 aria-hidden="true"
               />
             </div>

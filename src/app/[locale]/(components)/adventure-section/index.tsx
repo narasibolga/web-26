@@ -37,9 +37,9 @@ export async function AdventureSection() {
         <Link
           href={{ pathname: "/map", query: { location: location.id } }}
           aria-label={`${exploreLabel}: ${location.name}`}
-          className="group flex h-full flex-col gap-4 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground"
+          className="group flex h-full flex-col gap-4 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground"
         >
-          <div className="relative h-72 overflow-hidden rounded-2xl md:h-96 lg:h-[26rem]">
+          <div className="relative h-72 overflow-hidden rounded-xl md:h-96 lg:h-[26rem]">
             <Image
               src={location.images[0]}
               alt={location.name}

@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
@@ -10,17 +11,20 @@ const eras = [
   {
     index: 0,
     image: "/images/fort-tapanoeli-poncan-ketek.webp",
-    className: "bg-secondary text-secondary-foreground",
+    className: "bg-surface-tint text-foreground",
+    accentClassName: "text-primary",
   },
   {
     index: 1,
     image: "/images/sibolga-european-quarter-1917.webp",
     className: "bg-primary text-primary-foreground",
+    accentClassName: "text-primary-foreground",
   },
   {
     index: 2,
     image: "/images/sibolga-1900s.webp",
     className: "bg-background text-foreground",
+    accentClassName: "text-primary",
   },
 ] as const;
 
@@ -39,20 +43,27 @@ export async function HistoryArticle() {
         paragraphs={[t("intro.paragraphs.0"), t("intro.paragraphs.1")]}
       />
 
-      {eras.map(({ index, image, className }) => (
+      {eras.map(({ index, image, className, accentClassName }) => (
         <section className={className} key={index}>
           <Container className="items-center gap-8 py-24 text-center md:py-32">
             <div className="flex max-w-xl flex-col items-center gap-3">
-              <p className="text-sm tracking-widest uppercase">
+              <p
+                className={cn(
+                  "text-xs font-medium tracking-[0.16em] uppercase opacity-75",
+                  accentClassName,
+                )}
+              >
                 {t(`eras.${index}.year`)}
               </p>
-              <SectionHeading className="max-[22rem]:text-4xl">
+              <SectionHeading
+                className={cn("max-[22rem]:text-4xl", accentClassName)}
+              >
                 {t(`eras.${index}.title`)}
               </SectionHeading>
             </div>
 
             <figure className="w-full max-w-2xl">
-              <div className="relative aspect-3/2 overflow-hidden rounded-lg">
+              <div className="relative aspect-3/2 overflow-hidden rounded-xl">
                 <Image
                   src={image}
                   alt={t(`eras.${index}.imageAlt`)}

@@ -25,7 +25,7 @@ function MenuContent({
       sideOffset={sideOffset}
       collisionPadding={collisionPadding}
       className={cn(
-        "z-50 flex max-h-(--available-height) min-w-56 origin-(--transform-origin) flex-col overflow-y-auto rounded-2xl border border-foreground/10 bg-background p-1.5 text-sm text-foreground shadow-lg transition-[opacity,scale] duration-150 ease-out outline-none data-ending-style:pointer-events-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-opacity",
+        "z-50 flex max-h-(--available-height) min-w-56 origin-(--transform-origin) flex-col overflow-y-auto rounded-2xl border border-primary/15 bg-background p-1.5 text-sm text-foreground shadow-lg transition-[opacity,scale] duration-150 ease-out outline-none data-ending-style:pointer-events-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-opacity",
         className,
       )}
       {...props}
@@ -34,7 +34,7 @@ function MenuContent({
 }
 
 const menuItemClassName =
-  "flex min-h-10 cursor-(--cursor-interactive) items-center gap-2.5 rounded-xl px-2.5 outline-none select-none data-disabled:opacity-50 data-highlighted:bg-muted [&_svg]:shrink-0";
+  "flex min-h-10 cursor-(--cursor-interactive) items-center gap-2.5 rounded-xl px-2.5 outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-tint [&_svg]:shrink-0";
 
 function MenuItem({
   className,
@@ -84,7 +84,7 @@ function MenuSeparator({
 }: React.ComponentProps<typeof MenuPrimitive.MenuSeparator>) {
   return (
     <MenuPrimitive.MenuSeparator
-      className={cn("-mx-1.5 my-1.5 h-px bg-foreground/10", className)}
+      className={cn("-mx-1.5 my-1.5 h-px bg-primary/15", className)}
       {...props}
     />
   );

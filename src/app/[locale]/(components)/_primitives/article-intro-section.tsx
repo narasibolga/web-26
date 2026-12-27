@@ -33,8 +33,8 @@ export function ArticleIntroSection({
           className="mb-8"
         />
 
-        <SectionHeading className="max-w-lg">{heading}</SectionHeading>
-        <p className="max-w-md text-xs tracking-wide text-muted-foreground uppercase">
+        <SectionHeading className="max-w-lg text-primary">{heading}</SectionHeading>
+        <p className="max-w-md text-xs font-medium tracking-[0.14em] text-primary/80 uppercase">
           {subheading}
         </p>
         <div className="mt-6 flex max-w-prose flex-col gap-6 text-left leading-relaxed md:text-lg md:leading-8">

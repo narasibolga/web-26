@@ -13,7 +13,14 @@ export function DetailRow({
 }) {
   return (
     <div className={className}>
-      <dt className={cn("text-xs uppercase", labelClassName)}>{label}</dt>
+      <dt
+        className={cn(
+          "text-xs font-medium tracking-[0.12em] uppercase",
+          labelClassName,
+        )}
+      >
+        {label}
+      </dt>
       <dd className="mt-1 font-heading leading-6">{value}</dd>
     </div>
   );

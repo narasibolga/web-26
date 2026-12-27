@@ -134,7 +134,7 @@ export function TourismPanel({
           <button
             type="button"
             onClick={onResetFilters}
-            className="font-medium text-foreground underline-offset-4 hover:underline"
+            className="rounded-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-primary"
           >
             {t("clear")}
           </button>
@@ -150,7 +150,7 @@ export function TourismPanel({
                 type="button"
                 aria-label={t("removeFilter", { category: label })}
                 onClick={() => onRemoveCategory(category)}
-                className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 font-sans text-xs font-medium text-primary transition-colors hover:bg-primary/20"
+                className="inline-flex items-center gap-1 rounded-full border border-primary/15 bg-surface-tint px-3 py-1 font-sans text-[11px] font-medium tracking-[0.08em] text-primary uppercase transition-colors outline-none hover:bg-primary/15 focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <span>{label}</span>
                 <HugeiconsIcon

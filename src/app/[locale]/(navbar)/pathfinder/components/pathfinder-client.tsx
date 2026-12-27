@@ -228,36 +228,43 @@ function ResultPicks({
   locationSummaries: Record<string, PathfinderLocationSummary>;
 }) {
   const t = useTranslations("pathfinder");
+  const tMap = useTranslations("map");
   return (
-    <Container
-      id="your-picks"
-      className="max-w-none scroll-mt-20 gap-10 px-6 md:px-12 lg:px-20"
-    >
-      <SectionHeading>{t("yourPicks")}</SectionHeading>
-      <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {picks.map((result) => {
-          const location = locationSummaries[result.locationId];
-          if (!location) return null;
-          return (
-            <li key={result.locationId}>
-              <PathfinderLocationCard
-                location={location}
-                matchedTraits={result.matchedTraits}
-              />
-            </li>
-          );
-        })}
-      </ul>
-      <div className="flex justify-center pt-4">
-        <Button
-          variant="outline-foreground"
-          size="lg"
-          render={<Link href="/map" />}
-          className="px-8"
-        >
-          {t("exploreMap")}
-        </Button>
-      </div>
-    </Container>
+    <section id="your-picks" className="scroll-mt-20 bg-surface-tint">
+      <Container className="max-w-none gap-10 px-6 py-24 md:px-12 md:py-32 lg:px-20">
+        <SectionHeading className="text-primary">{t("yourPicks")}</SectionHeading>
+        <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {picks.map((result) => {
+            const location = locationSummaries[result.locationId];
+            if (!location) return null;
+            const traitsLabel =
+              result.matchedTraits.length > 0
+                ? result.matchedTraits
+                    .map((dim) => t(`traits.${dim}` as const))
+                    .join(" · ")
+                : undefined;
+            return (
+              <li key={result.locationId}>
+                <PathfinderLocationCard
+                  location={location}
+                  categoryLabel={tMap(`kategori.${location.category}`)}
+                  traitsLabel={traitsLabel}
+                />
+              </li>
+            );
+          })}
+        </ul>
+        <div className="flex justify-center pt-4">
+          <Button
+            variant="outline-foreground"
+            size="lg"
+            render={<Link href="/map" />}
+            className="px-8"
+          >
+            {t("exploreMap")}
+          </Button>
+        </div>
+      </Container>
+    </section>
   );
 }

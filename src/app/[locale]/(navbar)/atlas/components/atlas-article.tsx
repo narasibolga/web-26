@@ -17,8 +17,9 @@ const maps = [
     image: "/images/atlas/slope.webp",
     pdf: "/maps/atlas/slope-map.pdf",
     sizeMb: 4.1,
-    className: "bg-secondary text-secondary-foreground",
-    buttonVariant: "tertiary" as const,
+    className: "bg-surface-tint text-foreground",
+    headingClassName: "text-primary",
+    buttonVariant: "default" as const,
   },
   {
     index: 1,
@@ -27,6 +28,7 @@ const maps = [
     pdf: "/maps/atlas/land-use-map.pdf",
     sizeMb: 4.1,
     className: "bg-primary text-primary-foreground",
+    headingClassName: "text-primary-foreground",
     buttonVariant: "tertiary" as const,
   },
   {
@@ -36,6 +38,7 @@ const maps = [
     pdf: "/maps/atlas/flora-distribution-map.pdf",
     sizeMb: 4.3,
     className: "bg-background text-foreground",
+    headingClassName: "text-primary",
     buttonVariant: "outline-foreground" as const,
   },
   {
@@ -44,8 +47,9 @@ const maps = [
     image: "/images/atlas/landslide.webp",
     pdf: "/maps/atlas/landslide-map.pdf",
     sizeMb: 3.9,
-    className: "bg-secondary text-secondary-foreground",
-    buttonVariant: "tertiary" as const,
+    className: "bg-surface-tint text-foreground",
+    headingClassName: "text-primary",
+    buttonVariant: "default" as const,
   },
 ] as const;
 
@@ -79,7 +83,7 @@ export async function AtlasArticle() {
             <a
               key={id}
               href={`#${id}`}
-              className="rounded-full border border-border px-3.5 py-1.5 text-sm text-foreground/80 transition-colors hover:border-foreground/40 hover:text-foreground"
+              className="rounded-full border border-primary/25 px-4 py-1.5 text-xs font-medium tracking-[0.1em] text-primary uppercase transition-colors outline-none hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary"
             >
               {t(`maps.${index}.title`)}
             </a>
@@ -88,7 +92,16 @@ export async function AtlasArticle() {
       </ArticleIntroSection>
 
       {maps.map(
-        ({ index, id, image, pdf, sizeMb, className, buttonVariant }) => {
+        ({
+          index,
+          id,
+          image,
+          pdf,
+          sizeMb,
+          className,
+          headingClassName,
+          buttonVariant,
+        }) => {
           const title = t(`maps.${index}.title`);
           const size = `${sizeFormat.format(sizeMb)} MB`;
           const viewLabel = t("actions.viewPdf", { size });
@@ -99,7 +112,9 @@ export async function AtlasArticle() {
               key={index}
             >
               <Container className="items-center gap-8 py-24 text-center md:py-32">
-                <SectionHeading className="max-w-xl">{title}</SectionHeading>
+                <SectionHeading className={cn("max-w-xl", headingClassName)}>
+                  {title}
+                </SectionHeading>
 
                 <figure className="w-full max-w-5xl">
                   <a
@@ -107,7 +122,7 @@ export async function AtlasArticle() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${viewLabel}: ${title}`}
-                    className="group relative block aspect-[842/595] overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-current"
+                    className="group relative block aspect-[842/595] overflow-hidden rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-current"
                   >
                     <Image
                       src={image}

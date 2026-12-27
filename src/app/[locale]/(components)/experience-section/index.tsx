@@ -30,7 +30,7 @@ export async function ExperienceSection() {
         <p className="max-w-lg text-white/90">{t("description")}</p>
 
         <div className="mt-8 grid w-full max-w-xl grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="flex flex-col items-center gap-6 rounded-2xl bg-secondary p-8 text-secondary-foreground">
+          <div className="flex flex-col items-center gap-6 rounded-xl bg-secondary p-8 text-secondary-foreground">
             <HugeiconsIcon
               icon={Route01Icon}
               className="size-8"
@@ -45,13 +45,15 @@ export async function ExperienceSection() {
             </Button>
           </div>
 
-          <div className="flex flex-col items-center gap-6 rounded-2xl bg-background p-8 text-foreground">
+          <div className="flex flex-col items-center gap-6 rounded-xl bg-background p-8 text-foreground">
             <HugeiconsIcon
               icon={Compass01Icon}
-              className="size-8"
+              className="size-8 text-primary"
               aria-hidden="true"
             />
-            <h3 className="font-serif text-3xl">{t("cards.1.title")}</h3>
+            <h3 className="font-serif text-3xl text-primary">
+              {t("cards.1.title")}
+            </h3>
             <p className="text-foreground/80">{t("cards.1.description")}</p>
             <Button
               className="mt-auto"

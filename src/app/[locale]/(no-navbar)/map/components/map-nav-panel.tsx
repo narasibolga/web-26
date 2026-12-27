@@ -80,11 +80,11 @@ export function MapNavPanel({
   };
 
   const searchInput = showSearch && (
-    <div className="relative flex h-9 w-full min-w-0 items-center rounded-4xl border border-foreground/30 bg-background shadow-xs transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30">
+    <div className="relative flex h-10 w-full min-w-0 items-center rounded-full border border-primary/20 bg-background shadow-xs transition-[border-color,box-shadow] focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/15">
       <HugeiconsIcon
         icon={Search01Icon}
         aria-hidden="true"
-        className="pointer-events-none ml-3 size-4 shrink-0 text-muted-foreground"
+        className="pointer-events-none ml-3.5 size-4 shrink-0 text-primary/60"
       />
       <InputPrimitive
         type="search"
@@ -119,7 +119,7 @@ export function MapNavPanel({
   if (isDesktop) {
     return (
       <div className="pointer-events-none absolute top-4 bottom-4 left-4 z-20 w-[360px]">
-        <div className="pointer-events-auto flex h-full flex-col overflow-hidden rounded-2xl border border-foreground/15 bg-background shadow-md">
+        <div className="pointer-events-auto flex h-full flex-col overflow-hidden rounded-2xl border border-primary/15 bg-background shadow-md">
           <div className="flex shrink-0 items-center justify-between gap-2 p-3">
             {homeButton}
             {modeSwitch}
@@ -161,7 +161,7 @@ export function MapNavPanel({
         driver="pointer"
       >
         <DrawerContent
-          className="border-border bg-background text-foreground"
+          className="border-primary/15 bg-background text-foreground"
           handleLabel={t("resizeDrawer")}
           // Rendered open beside the map, so it shouldn't pull focus (and a
           // focus ring) onto its handle.

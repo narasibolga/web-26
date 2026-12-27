@@ -1,29 +1,24 @@
-"use client";
-
-import { useTranslations } from "next-intl";
 import Image from "next/image";
 
 import { LocationImagePlaceholder } from "@/components/location-image-placeholder";
 import { Link } from "@/i18n/navigation";
 import type { PathfinderLocationSummary } from "@/lib/location-meta";
-import type { Dimension } from "@/lib/pathfinder";
 
 export function PathfinderLocationCard({
   location,
-  matchedTraits = [],
+  categoryLabel,
+  traitsLabel,
 }: {
   location: PathfinderLocationSummary;
-  matchedTraits?: Dimension[];
+  categoryLabel: string;
+  traitsLabel?: string;
 }) {
-  const tMap = useTranslations("map");
-  const tPathfinder = useTranslations("pathfinder");
-
   return (
     <Link
       href={`/map?location=${location.id}`}
-      className="group flex flex-col gap-2.5 rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="group flex flex-col gap-3 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
-      <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl">
+      <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl">
         {location.image ? (
           <Image
             src={location.image}
@@ -41,19 +36,17 @@ export function PathfinderLocationCard({
         )}
       </div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-        <span className="text-xs font-medium tracking-wider text-foreground/60 uppercase">
-          {tMap(`kategori.${location.category}`)}
+        <span className="text-[11px] font-medium tracking-[0.12em] text-primary/80 uppercase">
+          {categoryLabel}
         </span>
-        {matchedTraits.length > 0 && (
-          <span className="text-xs text-muted-foreground">
-            {matchedTraits
-              .map((dim) => tPathfinder(`traits.${dim}` as const))
-              .join(" · ")}
-          </span>
+        {traitsLabel && (
+          <span className="text-xs text-muted-foreground">{traitsLabel}</span>
         )}
       </div>
-      <h3 className="font-serif text-2xl leading-tight">{location.name}</h3>
-      <p className="line-clamp-2 text-foreground/70">{location.description}</p>
+      <h3 className="font-serif text-2xl leading-tight text-primary">
+        {location.name}
+      </h3>
+      <p className="line-clamp-2 text-foreground/75">{location.description}</p>
     </Link>
   );
 }

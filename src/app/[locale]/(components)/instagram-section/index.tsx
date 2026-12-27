@@ -40,7 +40,7 @@ export async function InstagramSection() {
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative block aspect-square overflow-hidden rounded-2xl md:rounded-3xl"
+            className="group relative block aspect-square overflow-hidden rounded-xl"
           >
             <Image
               src={`/images/instagram/${id}.webp`}

@@ -27,8 +27,8 @@ export async function HistorySection() {
         </SectionHeading>
 
         <Button
-          variant="secondary"
-          className="mt-8 border-white bg-transparent px-8 text-white uppercase hover:bg-white/10"
+          variant="outline"
+          className="mt-8 px-8"
           render={<Link href="/history" />}
         >
           {t("button")}

@@ -114,7 +114,7 @@ export function GalleryClient() {
             return (
               <TabsContent key={key} value={key} className="min-h-[40svh]">
                 {weekPhotos.length === 0 ? (
-                  <div className="mx-auto max-w-md rounded-xs transition-opacity duration-200 ease-out starting:opacity-0">
+                  <div className="mx-auto max-w-md transition-opacity duration-200 ease-out starting:opacity-0">
                     <Empty>
                       <EmptyHeader>
                         <EmptyMedia>
@@ -139,7 +139,7 @@ export function GalleryClient() {
                           setLightboxOpen(true);
                         }}
                         onContextMenu={(e) => e.preventDefault()}
-                        className="group relative block w-full overflow-hidden rounded-sm bg-muted outline-none select-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="group relative block w-full overflow-hidden rounded-xl bg-surface-tint outline-none select-none focus-visible:ring-2 focus-visible:ring-primary"
                         style={{ aspectRatio: photo.aspect }}
                       >
                         <Image

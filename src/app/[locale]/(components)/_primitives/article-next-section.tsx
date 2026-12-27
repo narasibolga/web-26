@@ -16,9 +16,9 @@ export function ArticleNextSection({
   links: NextLink[];
 }) {
   return (
-    <section className="border-t border-border bg-background text-foreground">
+    <section className="border-t border-primary/15 bg-background text-foreground">
       <Container className="items-center gap-6 py-16 text-center md:py-20">
-        <p className="font-serif text-2xl text-foreground md:text-3xl">
+        <p className="font-serif text-2xl text-primary md:text-3xl">
           {heading}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">

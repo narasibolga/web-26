@@ -25,14 +25,14 @@ export function formatCoord(lat: number, lng: number): string {
 }
 
 export const categoryMeta = {
-  bahari: { color: "oklch(0.58 0.14 220)", icon: BeachIcon },
-  tematik: { color: "oklch(0.6 0.16 335)", icon: PaintBoardIcon },
-  "alam-panorama": { color: "oklch(0.52 0.1 140)", icon: MountainIcon },
-  "sejarah-rekreasi": { color: "oklch(0.58 0.09 60)", icon: LandmarkIcon },
-  akomodasi: { color: "oklch(0.55 0.13 285)", icon: Hotel01Icon },
-  kuliner: { color: "oklch(0.62 0.16 35)", icon: RestaurantIcon },
-  kafe: { color: "oklch(0.57 0.11 72)", icon: CafeIcon },
-  "oleh-oleh": { color: "oklch(0.66 0.12 85)", icon: GiftIcon },
+  bahari: { color: "oklch(0.46 0.09 215)", icon: BeachIcon },
+  tematik: { color: "oklch(0.48 0.09 15)", icon: PaintBoardIcon },
+  "alam-panorama": { color: "oklch(0.40 0.08 160)", icon: MountainIcon },
+  "sejarah-rekreasi": { color: "oklch(0.46 0.07 62)", icon: LandmarkIcon },
+  akomodasi: { color: "oklch(0.44 0.07 265)", icon: Hotel01Icon },
+  kuliner: { color: "oklch(0.50 0.11 40)", icon: RestaurantIcon },
+  kafe: { color: "oklch(0.43 0.06 52)", icon: CafeIcon },
+  "oleh-oleh": { color: "oklch(0.54 0.09 82)", icon: GiftIcon },
 } satisfies Record<string, { color: string; icon: IconSvgElement }>;
 
 export type LocationCategory = keyof typeof categoryMeta;

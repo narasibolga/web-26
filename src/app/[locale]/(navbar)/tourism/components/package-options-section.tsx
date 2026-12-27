@@ -23,7 +23,7 @@ export async function PackageOptionsSection() {
   return (
     <Section
       id="packages"
-      className="scroll-mt-20 bg-foreground text-background"
+      className="scroll-mt-20 bg-primary-deep text-primary-foreground"
       containerClassName="gap-12 md:gap-16"
     >
       <SectionHeading className="max-w-xl text-balance">

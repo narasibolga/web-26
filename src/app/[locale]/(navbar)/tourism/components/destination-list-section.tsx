@@ -61,7 +61,9 @@ export async function DestinationListSection() {
                   : "bg-secondary text-secondary-foreground",
               )}
             >
-              <p className="text-sm uppercase">{destination.label}</p>
+              <p className="text-xs font-medium tracking-[0.14em] uppercase opacity-80">
+                {destination.label}
+              </p>
               <h3 className="font-serif text-4xl tracking-tighter md:text-5xl">
                 {destination.name}
               </h3>

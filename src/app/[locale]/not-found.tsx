@@ -32,7 +32,7 @@ export default async function NotFound() {
 
   return (
     <main className="flex min-h-svh flex-col items-center justify-center gap-3 bg-background px-4 text-center md:px-8">
-      <div className="mb-4 text-foreground/20">
+      <div className="mb-4 text-primary/20">
         <svg
           width="160"
           height="160"
@@ -107,7 +107,7 @@ export default async function NotFound() {
         </svg>
       </div>
 
-      <h1 className="font-serif text-4xl leading-tight tracking-tight text-foreground md:text-5xl">
+      <h1 className="font-serif text-4xl leading-tight tracking-tight text-primary md:text-5xl">
         {t("heading")}
       </h1>
 
@@ -124,13 +124,13 @@ export default async function NotFound() {
 
       <nav
         aria-label={t("backHome")}
-        className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-foreground/75"
+        className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium tracking-[0.12em] text-primary/75 uppercase"
       >
         {RECOVERY_LINKS.map((link) => (
           <Link
             key={link.href}
             href={link.href}
-            className="underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            className="underline-offset-4 transition-colors hover:text-primary hover:underline"
           >
             {t(`links.${link.key}`)}
           </Link>

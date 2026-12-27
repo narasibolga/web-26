@@ -45,8 +45,10 @@ export function ResultScreen({
       <p className="max-w-xl text-lg leading-relaxed md:text-xl">
         {t(`archetypes.${resolved.code}.blurb` as const)}
       </p>
-      <p className="text-white/80">{traits.join(" · ")}</p>
-      <div className="flex flex-wrap items-center gap-2">
+      <p className="text-xs font-medium tracking-[0.14em] text-white/85 uppercase">
+        {traits.join(" · ")}
+      </p>
+      <div className="flex flex-wrap items-center gap-3">
         <Button
           variant="tertiary"
           className="h-12 px-6"
@@ -67,17 +69,13 @@ export function ResultScreen({
             </span>
           </span>
         </Button>
-        <Button
-          variant="transparent"
-          className="h-12 px-4 text-white hover:bg-white/15"
-          onClick={onRetake}
-        >
+        <Button variant="outline" className="h-12 px-6" onClick={onRetake}>
           {t("retake")}
         </Button>
       </div>
       <a
         href="#your-picks"
-        className="inline-flex items-center gap-1.5 text-sm text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
+        className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.12em] text-white/85 uppercase underline-offset-4 transition-colors hover:text-white hover:underline"
       >
         <span>{t("seePicks")}</span>
         <HugeiconsIcon

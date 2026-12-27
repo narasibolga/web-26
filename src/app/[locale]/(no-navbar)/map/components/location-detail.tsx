@@ -65,8 +65,7 @@ type LocationDetailProps = {
   onBack: () => void;
 };
 
-const ACTION_TILE =
-  "h-auto flex-col gap-1.5 rounded-xl py-3 [&_svg:not([class*='size-'])]:size-5";
+const ACTION_TILE = "flex-auto gap-2 rounded-full";
 
 const WIDE_VISIT_INFO_KEYS = new Set<string>([
   "menu",
@@ -127,14 +126,16 @@ export function LocationDetail({
           <DetailMedia item={item} onViewerOpenChange={setViewerOpen} />
         )}
 
-        <header className="flex flex-col gap-2">
-          <h2 className="font-serif text-3xl leading-tight wrap-break-word text-foreground tabular-nums">
+        <header className="flex flex-col gap-1.5">
+          <span className="font-sans text-[11px] font-medium tracking-[0.14em] text-primary/80 uppercase">
+            {tag}
+          </span>
+          <h2 className="font-serif text-3xl leading-tight wrap-break-word text-primary tabular-nums">
             {heading}
           </h2>
-          <span className="font-sans text-sm text-foreground/80">{tag}</span>
         </header>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="flex flex-wrap gap-2.5">
           <a
             href={
               isHazard
@@ -143,7 +144,7 @@ export function LocationDetail({
             }
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants({ size: "none" }), ACTION_TILE)}
+            className={cn(buttonVariants(), ACTION_TILE)}
           >
             <HugeiconsIcon
               icon={isHazard ? ExternalLinkIcon : Navigation03Icon}
@@ -152,12 +153,8 @@ export function LocationDetail({
             {t(isHazard ? "viewInGoogleMaps" : "directions")}
           </a>
           <Button
-            variant="ghost"
-            size="none"
-            className={cn(
-              ACTION_TILE,
-              "bg-foreground/5 hover:bg-foreground/10",
-            )}
+            variant="outline-foreground"
+            className={ACTION_TILE}
             onClick={() => share({ title: heading, url: window.location.href })}
           >
             <HugeiconsIcon icon={Share08Icon} aria-hidden="true" />
@@ -207,7 +204,7 @@ function CopyButton({ value }: { value: string }) {
       size="icon-xs"
       aria-label={copied ? t("copied") : t("copy")}
       onClick={handleCopy}
-      className="shrink-0 rounded-full text-muted-foreground hover:text-foreground"
+      className="shrink-0 rounded-full text-primary/65 hover:text-primary"
     >
       <HugeiconsIcon
         icon={copied ? Tick02Icon : Copy01Icon}
@@ -250,7 +247,7 @@ function DetailMedia({
   if (total > 0) {
     return (
       <>
-        <div className="shrink-0 overflow-hidden rounded-xl bg-muted">
+        <div className="shrink-0 overflow-hidden rounded-xl bg-surface-tint">
           <Carousel loop aria-label={item.label}>
             <CarouselContent className="me-0">
               {item.images.map((src, i) => (
@@ -292,12 +289,12 @@ function DetailMedia({
                 <CarouselPrevious
                   label={t("carousel.previous")}
                   variant="secondary"
-                  className="left-2 border-border bg-background text-foreground shadow-md hover:bg-muted"
+                  className="left-2 border-primary/20 bg-background text-primary shadow-md hover:bg-surface-tint"
                 />
                 <CarouselNext
                   label={t("carousel.next")}
                   variant="secondary"
-                  className="right-2 border-border bg-background text-foreground shadow-md hover:bg-muted"
+                  className="right-2 border-primary/20 bg-background text-primary shadow-md hover:bg-surface-tint"
                 />
                 <CarouselIndicatorGroup className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/35 px-2 py-1.5 backdrop-blur-sm">
                   {item.images.map((src, i) => (
@@ -427,7 +424,7 @@ function HazardDetailBody({ quake }: { quake: Earthquake }) {
       />
       <Row label={t("quake.depth")} value={`${quake.depth} km`} />
       <div className="flex flex-col gap-1">
-        <dt className="font-sans text-xs font-medium tracking-tight text-foreground/75 uppercase">
+        <dt className="font-sans text-[11px] font-medium tracking-[0.12em] text-primary/80 uppercase">
           {t("quake.coordinates")}
         </dt>
         <dd className="flex items-center justify-between gap-2 font-sans text-foreground">
@@ -439,7 +436,7 @@ function HazardDetailBody({ quake }: { quake: Earthquake }) {
         <Row label={t("quake.datetime")} value={formattedDateTime} />
       )}
       <div className="flex flex-col gap-1">
-        <dt className="font-sans text-xs font-medium tracking-tight text-foreground/75 uppercase">
+        <dt className="font-sans text-[11px] font-medium tracking-[0.12em] text-primary/80 uppercase">
           {t("quake.tsunami")}
         </dt>
         <dd className="font-sans text-foreground">
@@ -539,13 +536,13 @@ function TourismDetailBody({
                 <button
                   type="button"
                   onClick={() => onSelectLocation(other.id)}
-                  className="flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-surface-tint/55 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   <span className="flex min-w-0 flex-col">
-                    <span className="truncate font-sans text-sm font-medium text-foreground">
+                    <span className="truncate font-serif text-base text-primary">
                       {other.label}
                     </span>
-                    <span className="font-sans text-xs text-muted-foreground">
+                    <span className="font-sans text-[11px] font-medium tracking-[0.1em] text-primary/80 uppercase">
                       {t(`kategori.${other.category}`)}
                     </span>
                   </span>
@@ -593,7 +590,7 @@ function VisitInfoSection({
         })}
         {visitInfo.contact && (
           <div className="flex flex-col gap-1 sm:col-span-2">
-            <dt className="font-sans text-xs font-medium tracking-tight text-foreground/75 uppercase">
+            <dt className="font-sans text-[11px] font-medium tracking-[0.12em] text-primary/80 uppercase">
               {t("detail.contact")}
             </dt>
             <dd className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-foreground tabular-nums">
@@ -644,9 +641,9 @@ function DetailSection({
 }) {
   return (
     <section className="flex flex-col gap-4">
-      <Separator />
+      <Separator className="bg-primary/15" />
       <div className="flex flex-col gap-3">
-        <h3 className="font-serif text-lg text-foreground">{title}</h3>
+        <h3 className="font-serif text-xl text-primary">{title}</h3>
         {children}
       </div>
     </section>
@@ -660,7 +657,7 @@ function ChipList({ title, items }: { title: string; items: string[] }) {
         {items.map((item) => (
           <li
             key={item}
-            className="rounded-2xl bg-muted px-3 py-1.5 font-sans text-sm leading-snug text-foreground"
+            className="rounded-full border border-primary/15 bg-surface-tint px-3.5 py-1.5 font-sans text-xs font-medium leading-snug text-primary"
           >
             {item}
           </li>
@@ -681,7 +678,7 @@ function Row({
 }) {
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <dt className="font-sans text-xs font-medium tracking-tight text-foreground/75 uppercase">
+      <dt className="font-sans text-[11px] font-medium tracking-[0.12em] text-primary/80 uppercase">
         {label}
       </dt>
       <dd className="font-sans text-foreground">{value}</dd>

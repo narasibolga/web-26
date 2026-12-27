@@ -31,7 +31,7 @@ export async function UsefulContactsSection() {
         {t("contacts.heading")}
       </SectionHeading>
 
-      <ul className="divide-y divide-foreground/10 rounded-3xl bg-primary-foreground px-6 py-2 text-foreground sm:px-8">
+      <ul className="divide-y divide-primary/15 rounded-xl bg-primary-foreground px-6 py-2 text-foreground sm:px-8">
         {contacts.map((contact) => (
           <li
             key={contact.name}
@@ -50,7 +50,7 @@ export async function UsefulContactsSection() {
                       href={href}
                       target={isExternal ? "_blank" : undefined}
                       rel={isExternal ? "noopener noreferrer" : undefined}
-                      className="flex items-center gap-3 py-2 text-xl leading-7 font-medium tabular-nums underline-offset-4 hover:underline"
+                      className="flex items-center gap-3 py-2 text-xl leading-7 font-medium text-primary tabular-nums underline-offset-4 hover:underline"
                     >
                       {number}
                       <HugeiconsIcon

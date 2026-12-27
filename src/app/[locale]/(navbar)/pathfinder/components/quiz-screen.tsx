@@ -76,16 +76,17 @@ export function QuizScreen({
       <div className="mb-auto flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <Button
-            variant="tertiary"
+            variant="outline"
             onClick={onPrevious}
             aria-label={questionNumber === 1 ? t("backToStart") : t("previous")}
-            className="size-11"
+            className="size-11 border-white/35 bg-black/25 p-0 text-white backdrop-blur-sm hover:bg-white/15"
           >
             <HugeiconsIcon icon={ArrowLeft01Icon} className="size-5" />
           </Button>
-          <p className="flex h-11 items-center rounded-full bg-background px-4 font-medium text-foreground tabular-nums">
+          <p className="rounded-full border border-white/25 bg-black/25 px-3.5 py-1.5 text-xs font-medium tracking-[0.18em] text-white/90 uppercase tabular-nums backdrop-blur-sm">
             <span aria-hidden="true">
-              {questionNumber}/{total}
+              {String(questionNumber).padStart(2, "0")} /{" "}
+              {String(total).padStart(2, "0")}
             </span>
             <span className="sr-only">
               {t("progress", { n: questionNumber, total })}
@@ -115,7 +116,7 @@ export function QuizScreen({
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="text-[2rem] leading-[1.1] font-medium tracking-tight text-balance outline-none md:text-5xl"
+              className="font-serif text-[2.25rem] leading-[1.08] font-normal tracking-tighter text-balance outline-none md:text-5xl"
             >
               {t(`questions.${question.id}.prompt`)}
             </h1>
@@ -131,25 +132,25 @@ export function QuizScreen({
                     aria-pressed={isSelected}
                     onClick={() => onPick(answer.id)}
                     className={cn(
-                      "flex min-h-14 w-full items-center justify-between gap-4 rounded-2xl px-5 py-3 text-left text-lg leading-snug font-medium transition-[background-color,color,scale] duration-150 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-white active:scale-[0.98] motion-reduce:transition-colors",
+                      "flex min-h-14 w-full items-center justify-between gap-4 rounded-xl border px-5 py-3.5 text-left text-base leading-snug font-medium backdrop-blur-sm transition-[background-color,border-color,color,scale] duration-200 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-white active:scale-[0.98] motion-reduce:transition-colors md:text-lg",
                       isSelected
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-background text-foreground hover:bg-white",
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-white/25 bg-background/92 text-primary hover:border-background hover:bg-background",
                     )}
                   >
                     <span
                       className={cn(
-                        "flex items-center gap-3",
+                        "flex items-center gap-3.5",
                         textFade(leaving),
                       )}
                     >
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "hidden size-6 shrink-0 items-center justify-center rounded-md border text-xs tabular-nums lg:inline-flex",
+                          "hidden size-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-medium tabular-nums lg:inline-flex",
                           isSelected
-                            ? "border-primary-foreground/30 text-primary-foreground/80"
-                            : "border-foreground/15 text-foreground/50",
+                            ? "border-primary-foreground/35 text-primary-foreground/85"
+                            : "border-primary/25 text-primary/65",
                         )}
                       >
                         {position + 1}

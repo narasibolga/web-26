@@ -60,7 +60,7 @@ export default async function ProgramsPage({ params }: Props) {
             currentLabel={tNav("links.programs")}
             className="mb-8"
           />
-          <div className="mx-auto min-h-[40svh] max-w-md rounded-xs">
+          <div className="mx-auto min-h-[40svh] max-w-md">
             <Empty>
               <EmptyHeader>
                 <EmptyMedia>

@@ -169,7 +169,7 @@ export function MapPageClient({
     <main
       // Lifts the map credits above the collapsed drawer on mobile.
       style={{ "--map-bottom-inset": `${collapsedHeight}px` }}
-      className="relative flex min-h-0 flex-1 flex-col overflow-hidden [&_.maplibregl-ctrl-attrib]:mt-4! max-lg:[&_.maplibregl-ctrl-bottom-right]:bottom-(--map-bottom-inset)! [&_.maplibregl-ctrl-group]:overflow-hidden [&_.maplibregl-ctrl-group]:rounded-xl! [&_.maplibregl-ctrl-group]:border [&_.maplibregl-ctrl-group]:border-foreground/10 [&_.maplibregl-ctrl-group]:bg-background! [&_.maplibregl-ctrl-group]:shadow-md! [&_.maplibregl-ctrl-group_button]:size-9!"
+      className="relative flex min-h-0 flex-1 flex-col overflow-hidden [&_.maplibregl-ctrl-attrib]:mt-4! max-lg:[&_.maplibregl-ctrl-bottom-right]:bottom-(--map-bottom-inset)! [&_.maplibregl-ctrl-group]:overflow-hidden [&_.maplibregl-ctrl-group]:rounded-xl! [&_.maplibregl-ctrl-group]:border [&_.maplibregl-ctrl-group]:border-primary/15 [&_.maplibregl-ctrl-group]:bg-background! [&_.maplibregl-ctrl-group]:shadow-md! [&_.maplibregl-ctrl-group_button]:size-9!"
     >
       <h1 className="sr-only">{t("title")}</h1>
       <MapView
@@ -279,7 +279,7 @@ function BackHomeButton({ className }: { className?: string }) {
       aria-label={t("backHome")}
       render={<Link href="/" />}
       className={cn(
-        "pointer-events-auto size-11 shrink-0 rounded-full border border-border bg-background text-foreground shadow-sm",
+        "pointer-events-auto size-11 shrink-0 rounded-full border border-primary/20 bg-background text-primary shadow-sm hover:bg-surface-tint",
         className,
       )}
     >
@@ -291,9 +291,11 @@ function BackHomeButton({ className }: { className?: string }) {
 function CategoryBadge({
   category,
   size = "sm",
+  active = false,
 }: {
   category: LocationCategory;
   size?: "sm" | "md";
+  active?: boolean;
 }) {
   const { color, icon } = categoryMeta[category];
   return (
@@ -302,6 +304,7 @@ function CategoryBadge({
       className={cn(
         "flex shrink-0 items-center justify-center rounded-full text-background",
         size === "md" ? "size-6" : "mr-1 size-5",
+        active && "ring-1 ring-primary-foreground/45",
       )}
       style={{ backgroundColor: color }}
     >
@@ -344,7 +347,7 @@ function FilterMenu({
             variant="outline-foreground"
             size="icon"
             aria-label={t("filterLabel", { count })}
-            className="pointer-events-auto relative ml-auto size-11 shrink-0 rounded-full border-border bg-background shadow-sm lg:hidden"
+            className="pointer-events-auto relative ml-auto size-11 shrink-0 rounded-full border-primary/20 bg-background text-primary shadow-sm hover:bg-surface-tint hover:text-primary aria-expanded:bg-surface-tint aria-expanded:text-primary lg:hidden"
           />
         }
       >
@@ -352,7 +355,7 @@ function FilterMenu({
         {count > 0 && (
           <span
             aria-hidden="true"
-            className="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-foreground font-sans text-[0.6875rem] font-semibold text-background tabular-nums"
+            className="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-primary font-sans text-[0.6875rem] font-semibold text-primary-foreground tabular-nums ring-2 ring-background"
           >
             {count}
           </span>
@@ -403,18 +406,13 @@ function FilterBar({ activeCategories, onChangeCategories }: FilterBarProps) {
             value={cat}
             aria-label={t(`kategori.${cat}`)}
             className={cn(
-              "h-9 shrink-0 gap-1 rounded-full border border-border bg-background px-2.5 text-sm font-medium text-foreground normal-case shadow-md hover:bg-muted aria-pressed:bg-background sm:h-8 sm:ps-1.5 sm:pe-3",
-              isActive && "ring-1",
-            )}
-            style={
+              "h-8 shrink-0 gap-1.5 rounded-full border ps-1.5 pe-3.5 text-xs font-medium tracking-[0.08em] uppercase shadow-sm",
               isActive
-                ? {
-                    boxShadow: `0 0 0 2px ${categoryMeta[cat].color}, 0 1px 2px 0 rgb(0 0 0 / 0.05)`,
-                  }
-                : undefined
-            }
+                ? "border-primary bg-primary text-primary-foreground hover:border-primary-deep hover:bg-primary-deep hover:text-primary-foreground aria-pressed:bg-primary aria-pressed:hover:bg-primary-deep"
+                : "border-primary/20 bg-background text-primary hover:bg-surface-tint hover:text-primary",
+            )}
           >
-            <CategoryBadge category={cat} />
+            <CategoryBadge category={cat} active={isActive} />
             {t(`kategori.${cat}`)}
           </ToggleGroupItem>
         );
@@ -440,7 +438,7 @@ function ModeSwitch({ mode, onSwitch, className }: ModeSwitchProps) {
     >
       <SegmentedControlIndicator />
       {(["tourism", "hazard"] as const).map((m) => (
-        <SegmentedControlItem key={m} value={m} className="normal-case">
+        <SegmentedControlItem key={m} value={m}>
           {t(`mode.${m}`)}
         </SegmentedControlItem>
       ))}

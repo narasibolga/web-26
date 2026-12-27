@@ -20,7 +20,9 @@ export async function SponsorsSection() {
   return (
     <section className="bg-background">
       <Container className="items-center gap-10 overflow-hidden">
-        <SectionHeading className="text-center">{t("heading")}</SectionHeading>
+        <SectionHeading className="text-center text-primary">
+          {t("heading")}
+        </SectionHeading>
 
         <div className="relative w-full">
           <div

@@ -7,7 +7,6 @@ import { notFound } from "next/navigation";
 
 import { SectionHeading } from "@/app/[locale]/(components)/_primitives/section-heading";
 import { Container } from "@/components/layout/container";
-import { LocationImagePlaceholder } from "@/components/location-image-placeholder";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -23,6 +22,7 @@ import {
 import { resolveScene } from "@/lib/pathfinder/resolve-scenes";
 import { SITE_URL } from "@/lib/site";
 
+import { PathfinderLocationCard } from "../components/location-card";
 import { SceneShell } from "../components/scene-shell";
 
 type Props = { params: Promise<{ locale: Locale; type: string }> };
@@ -99,7 +99,9 @@ export default async function SharedResultPage({ params }: Props) {
           <p className="max-w-xl text-lg leading-relaxed md:text-xl">
             {t(`archetypes.${code}.blurb` as const)}
           </p>
-          <p className="text-white/80">{traits.join(" · ")}</p>
+          <p className="text-xs font-medium tracking-[0.14em] text-white/85 uppercase">
+            {traits.join(" · ")}
+          </p>
           <p className="text-lg font-medium">{t("sharedPrompt")}</p>
           <Button
             variant="tertiary"
@@ -111,7 +113,7 @@ export default async function SharedResultPage({ params }: Props) {
           {picks.length > 0 && (
             <a
               href="#archetype-picks"
-              className="inline-flex items-center gap-1.5 text-sm text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.12em] text-white/85 uppercase underline-offset-4 transition-colors hover:text-white hover:underline"
             >
               <span>{t("seePicks")}</span>
               <HugeiconsIcon
@@ -125,72 +127,44 @@ export default async function SharedResultPage({ params }: Props) {
       </SceneShell>
 
       {picks.length > 0 && (
-        <Container
-          id="archetype-picks"
-          className="max-w-none scroll-mt-20 gap-10 px-6 md:px-12 lg:px-20"
-        >
-          <SectionHeading>{t("yourPicks")}</SectionHeading>
-          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {picks.map((result) => {
-              const location = locationSummaries[result.locationId];
-              if (!location) return null;
-              return (
-                <li key={result.locationId}>
-                  <Link
-                    href={`/map?location=${location.id}`}
-                    className="group flex flex-col gap-2.5 rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  >
-                    <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl">
-                      {location.image ? (
-                        <Image
-                          src={location.image}
-                          alt=""
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover transition-[scale] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-                        />
-                      ) : (
-                        <LocationImagePlaceholder
-                          category={location.category}
-                          name={location.name}
-                          className="h-full w-full"
-                        />
-                      )}
-                    </div>
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                      <span className="text-xs font-medium tracking-wider text-foreground/60 uppercase">
-                        {tMap(`kategori.${location.category}`)}
-                      </span>
-                      {result.matchedTraits.length > 0 && (
-                        <span className="text-xs text-muted-foreground">
-                          {result.matchedTraits
-                            .map((dim) => t(`traits.${dim}` as const))
-                            .join(" · ")}
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="font-serif text-2xl leading-tight">
-                      {location.name}
-                    </h3>
-                    <p className="line-clamp-2 text-foreground/70">
-                      {location.description}
-                    </p>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="flex justify-center pt-4">
-            <Button
-              variant="outline-foreground"
-              size="lg"
-              render={<Link href="/map" />}
-              className="px-8"
-            >
-              {t("exploreMap")}
-            </Button>
-          </div>
-        </Container>
+        <section id="archetype-picks" className="scroll-mt-20 bg-surface-tint">
+          <Container className="max-w-none gap-10 px-6 py-24 md:px-12 md:py-32 lg:px-20">
+            <SectionHeading className="text-primary">
+              {t("yourPicks")}
+            </SectionHeading>
+            <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {picks.map((result) => {
+                const location = locationSummaries[result.locationId];
+                if (!location) return null;
+                const traitsLabel =
+                  result.matchedTraits.length > 0
+                    ? result.matchedTraits
+                        .map((dim) => t(`traits.${dim}` as const))
+                        .join(" · ")
+                    : undefined;
+                return (
+                  <li key={result.locationId}>
+                    <PathfinderLocationCard
+                      location={location}
+                      categoryLabel={tMap(`kategori.${location.category}`)}
+                      traitsLabel={traitsLabel}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="flex justify-center pt-4">
+              <Button
+                variant="outline-foreground"
+                size="lg"
+                render={<Link href="/map" />}
+                className="px-8"
+              >
+                {t("exploreMap")}
+              </Button>
+            </div>
+          </Container>
+        </section>
       )}
     </>
   );

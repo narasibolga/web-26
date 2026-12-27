@@ -53,13 +53,19 @@ export const Navbar = () => {
     <Dialog open={isMenuOpen} onOpenChange={setIsMenuOpen}>
       <header
         className={cn(
-          "pointer-events-none fixed inset-x-0 top-0 z-50 w-full bg-linear-to-b from-black/35 to-transparent px-6 pt-[calc(env(safe-area-inset-top)+1.25rem)] pb-5 transition-[padding] duration-200 ease-out motion-reduce:transition-none md:px-12 lg:px-20",
+          "pointer-events-none fixed inset-x-0 top-0 z-50 w-full px-6 pt-[calc(env(safe-area-inset-top)+1.25rem)] pb-5 transition-[padding,background-color,box-shadow] duration-300 ease-out motion-reduce:transition-none md:px-12 lg:px-20",
           hidden
-            ? "md:pt-[calc(env(safe-area-inset-top)+1.5rem)] md:pb-6"
+            ? "pointer-events-auto bg-primary/95 shadow-sm backdrop-blur-md md:pt-[calc(env(safe-area-inset-top)+1.25rem)] md:pb-5"
             : "md:pt-[calc(env(safe-area-inset-top)+2.5rem)] md:pb-10",
         )}
       >
-        <div className="absolute inset-x-0 top-0 h-full mask-[linear-gradient(to_bottom,black_0%,transparent_100%)] backdrop-blur-xl [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_100%)]" />
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-x-0 top-0 h-full bg-linear-to-b from-black/35 to-transparent mask-[linear-gradient(to_bottom,black_0%,transparent_100%)] backdrop-blur-xl transition-opacity duration-300 ease-out [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_100%)] motion-reduce:transition-none",
+            hidden ? "opacity-0" : "opacity-100",
+          )}
+        />
         <div className="pointer-events-none relative z-1 flex w-full items-center justify-between">
           <Link href="/" className="pointer-events-auto flex items-center">
             <Image
@@ -70,19 +76,14 @@ export const Navbar = () => {
             />
             <div
               aria-hidden="true"
-              className={cn(
-                "ml-3 flex items-center gap-3 transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",
-                hidden
-                  ? "-translate-x-4 opacity-0 motion-reduce:translate-x-0"
-                  : "translate-x-0 opacity-100",
-              )}
+              className="ml-3 flex items-center gap-3 max-lg:hidden"
             >
               <span className="h-5 w-px bg-white/40" />
               <Image src="/logo-text.svg" alt="" width={160} height={29} />
             </div>
           </Link>
 
-          <div className="pointer-events-auto flex items-center gap-3 sm:gap-5">
+          <div className="pointer-events-auto flex items-center gap-2 sm:gap-3 lg:gap-4">
             <Button
               variant="transparent"
               size="sm"
@@ -93,7 +94,13 @@ export const Navbar = () => {
               {nextLocale.toUpperCase()}
             </Button>
             <DialogTrigger
-              render={<Button variant="transparent" aria-label={t("menu")} />}
+              render={
+                <Button
+                  variant="transparent"
+                  aria-label={t("menu")}
+                  className="px-2.5"
+                />
+              }
             >
               <MenuIcon isOpen={isMenuOpen} />
               <span className="max-sm:hidden">{t("menu")}</span>
@@ -107,7 +114,7 @@ export const Navbar = () => {
                 />
               }
               onClick={() => setIsMenuOpen(false)}
-              className="underline-offset-8 aria-[current=page]:underline max-sm:hidden"
+              className="px-2.5 underline-offset-8 aria-[current=page]:underline max-sm:hidden"
             >
               {t("links.map")}
             </Button>
@@ -176,7 +183,7 @@ export const Navbar = () => {
             <SegmentedControlItem
               key={loc}
               value={loc}
-              className="h-8 px-4 text-xs tracking-widest text-background/75 data-checked:text-primary"
+              className="h-8 px-4 text-xs tracking-widest text-background/75 focus-visible:ring-background data-checked:text-primary"
             >
               {loc === "en"
                 ? t("languages.english")
@@ -204,7 +211,7 @@ export const Navbar = () => {
 
         <Button
           variant="secondary"
-          className="mt-12 rounded-full border-0 px-6 text-sm font-medium tracking-wide"
+          className="mt-12 border-0 px-6"
           render={
             <Link href="/pathfinder" onClick={() => setIsMenuOpen(false)} />
           }

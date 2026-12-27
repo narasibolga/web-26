@@ -103,7 +103,7 @@ export function MapMarkers({
             <span
               aria-hidden="true"
               className={cn(
-                "flex items-center justify-center rounded-full bg-foreground/85 px-2 font-sans text-sm font-semibold text-background tabular-nums shadow-md ring-2 ring-background transition-transform duration-150 ease-out hover:scale-110 motion-reduce:transition-none",
+                "flex items-center justify-center rounded-full bg-primary px-2 font-sans text-sm font-semibold text-primary-foreground tabular-nums shadow-md ring-2 ring-background transition-transform duration-150 ease-out hover:scale-110 motion-reduce:transition-none",
                 group.items.length >= 25
                   ? "h-12 min-w-12 text-base"
                   : group.items.length >= 10
@@ -162,7 +162,7 @@ export function MapMarkers({
           </span>
           <span
             aria-hidden="true"
-            className={`pointer-events-none absolute top-full mt-2 max-w-48 truncate rounded-full border border-foreground/10 bg-background px-2.5 py-1 font-sans text-[0.8125rem] font-semibold text-foreground shadow-md transition-opacity duration-150 motion-reduce:transition-none ${
+            className={`pointer-events-none absolute top-full mt-2 max-w-48 truncate rounded-full border border-primary/15 bg-background px-3 py-1 font-sans text-xs font-medium text-primary shadow-md transition-opacity duration-150 motion-reduce:transition-none ${
               isActive
                 ? "opacity-100"
                 : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"

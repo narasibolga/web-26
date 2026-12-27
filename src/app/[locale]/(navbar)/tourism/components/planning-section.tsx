@@ -39,7 +39,7 @@ export async function PlanningSection() {
     return {
       key: stop.href,
       content: (
-        <article className="relative h-80 overflow-hidden rounded-2xl md:h-104">
+        <article className="relative h-80 overflow-hidden rounded-xl md:h-104">
           <Image
             src={
               planningStopImageSources[index] ??
@@ -95,7 +95,10 @@ export async function PlanningSection() {
       containerClassName="items-center gap-10 text-foreground md:gap-14"
     >
       <div className="max-w-2xl text-center">
-        <SectionHeading id="planning-heading" className="text-balance">
+        <SectionHeading
+          id="planning-heading"
+          className="text-balance text-primary"
+        >
           {t("planning.heading")}
         </SectionHeading>
       </div>
@@ -107,10 +110,10 @@ export async function PlanningSection() {
               <div
                 key={item.name}
                 className={cn(
-                  "flex flex-col items-center gap-3 rounded-2xl p-8 text-center",
+                  "flex flex-col items-center gap-3 rounded-xl p-8 text-center",
                   index === 0
                     ? "bg-secondary text-secondary-foreground"
-                    : "bg-white text-foreground",
+                    : "border border-primary/15 bg-surface-tint text-primary",
                 )}
               >
                 <HugeiconsIcon
@@ -121,7 +124,7 @@ export async function PlanningSection() {
                 <dt className="font-serif text-3xl leading-tight">
                   {item.name}
                 </dt>
-                <dd className="max-w-sm leading-7 opacity-75">{item.detail}</dd>
+                <dd className="max-w-sm leading-7 opacity-80">{item.detail}</dd>
                 <dd className="mt-auto w-full border-t border-current/15 pt-4 font-heading text-lg">
                   {item.price}
                 </dd>
@@ -136,7 +139,7 @@ export async function PlanningSection() {
         >
           <h3
             id="stops-heading"
-            className="mt-3 max-w-2xl text-center font-serif text-3xl tracking-tight sm:text-4xl md:text-5xl"
+            className="mt-3 max-w-2xl text-center font-serif text-3xl tracking-tight text-primary sm:text-4xl md:text-5xl"
           >
             {t("maps.heading")}
           </h3>

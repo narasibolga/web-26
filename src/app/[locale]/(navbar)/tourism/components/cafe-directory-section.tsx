@@ -58,22 +58,22 @@ export async function CafeDirectorySection() {
                 <DetailRow
                   label={t("cafes.hours")}
                   value={cafe.hours}
-                  labelClassName="text-secondary-foreground/75"
+                  labelClassName="text-secondary-foreground/85"
                 />
                 <DetailRow
                   label={t("cafes.price")}
                   value={cafe.price}
-                  labelClassName="text-secondary-foreground/75"
+                  labelClassName="text-secondary-foreground/85"
                 />
                 <DetailRow
                   label={t("cafes.suitableFor")}
                   value={cafe.suitableFor}
                   className="col-span-2"
-                  labelClassName="text-secondary-foreground/75"
+                  labelClassName="text-secondary-foreground/85"
                 />
               </dl>
               {(cafe.contact || cafe.social || locationId) && (
-                <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 border-t border-secondary-foreground/15 pt-4 font-heading text-sm">
+                <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 border-t border-secondary-foreground/15 pt-4 text-xs font-medium tracking-[0.12em] uppercase">
                   {cafe.contact && (
                     <a
                       href={toTelHref(cafe.contact)}

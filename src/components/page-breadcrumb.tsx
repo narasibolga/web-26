@@ -22,11 +22,11 @@ export function PageBreadcrumb({
       aria-label={ariaLabel}
       className={cn("flex justify-center uppercase", className)}
     >
-      <ol className="flex flex-wrap items-center gap-1.5 text-sm wrap-break-word text-muted-foreground sm:gap-2.5">
+      <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium tracking-[0.12em] wrap-break-word text-primary/75 sm:gap-2.5">
         <li className="inline-flex items-center gap-1.5">
           <Link
             href="/"
-            className="cursor-(--cursor-interactive) transition-colors hover:text-foreground"
+            className="cursor-(--cursor-interactive) transition-colors hover:text-primary"
           >
             {homeLabel}
           </Link>
@@ -35,7 +35,7 @@ export function PageBreadcrumb({
           <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
         </li>
         <li className="inline-flex items-center gap-1.5">
-          <span aria-current="page" className="font-normal text-foreground">
+          <span aria-current="page" className="text-primary">
             {currentLabel}
           </span>
         </li>
